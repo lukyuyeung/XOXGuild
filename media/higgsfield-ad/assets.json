@@ -1,0 +1,47 @@
+{
+  "base_url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/",
+  "reference": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/xox-brand-reference.jpg",
+  "assets": [
+    {
+      "file": "logo.webp",
+      "label": "XOX logo",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/logo.webp"
+    },
+    {
+      "file": "xox-hub-alpha.webp",
+      "label": "XOX interstellar hub",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/xox-hub-alpha.webp"
+    },
+    {
+      "file": "carrier-neutral.webp",
+      "label": "Neutral flagship",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/carrier-neutral.webp"
+    },
+    {
+      "file": "carrier-bunny.webp",
+      "label": "Bunny Warriors flagship",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/carrier-bunny.webp"
+    },
+    {
+      "file": "energy-capsule.webp",
+      "label": "Guild reward energy capsule",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/energy-capsule.webp"
+    },
+    {
+      "file": "l-community-world.webp",
+      "label": "L community world",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/l-community-world.webp"
+    },
+    {
+      "file": "bunny-sphere.webp",
+      "label": "Bunny community world",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/bunny-sphere.webp"
+    },
+    {
+      "file": "battle-broadcast-stage.webp",
+      "label": "Battle broadcast background",
+      "url": "https://raw.githubusercontent.com/lukyuyeung/XOXGuild/main/media/higgsfield-ad/battle-broadcast-stage.webp"
+    }
+  ],
+  "usage": "Reference media for XOX Guild promotional production; not application source."
+}
