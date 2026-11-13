@@ -1,0 +1,36 @@
+# XOX v84 design review — 2026-11-13 Hong Kong
+
+Scope: editorial design review, not an independent award or live service certification. Production metadata confirms v84 and source commit 66b78521d4a538cb15e653399c70ec9577de81cf. That exact source was cloned and rendered locally with system Chromium. The production host returned proxy HTTP 403; no production screenshot claim. No website changes were made.
+
+Methods: Anthropic frontend-design skill and freshly fetched Vercel Web Interface Guidelines; repository AGENTS.md and persistent XOX Home art direction. Previously installed skill files are absent in this new executor. Examined 390px and 1440px screenshots of Home, Explore, My Guild, battle detail, research, forum, rewards, rankings, Create step 1, Vault, public profile, Universe and both community interiors. Additional 360/768px EN/ZH/JA/KO checks on My Guild and research found no document horizontal overflow. These do not certify all locales/pages or complete motion behavior. An invalid #/create and #/arena fallback was excluded from scoring; #/create/1 was inspected separately. Screenshots use reduced motion and fresh browser-local demo data.
+
+Editorial scores: overall about 7/10; Home 8; original ship/emblem art 8.5; My Guild 6.5; Universe/community 7; Explore 7.5; Create 6.5; Battle detail 7; rewards 7; research 6; Vault 6.5; forum 6.5; rankings 6.5.
+
+## Concrete findings
+
+1. Guild Vault navigation text actually computes to 8px, while adjacent desktop tab labels compute to 14px. Span/badge styling conflicts with the nested .mg-nav-long/.mg-nav-short labels. my-guild-refinement.js:14 and my-guild-refinement.css:17,28. Fix the shared navigation component rather than adding a new per-route override.
+2. My Guild desktop reward rail wraps Locked as Locke/d. single-pass.css:7-8: fixed grid tracks and overflow-wrap:anywhere need a compact rail variant; not smaller text. Existing 1–10 window concept is sound; show it within an obvious independently scrollable track while keeping next major chest stable.
+3. Chat launcher visibly overlaps opponent identity in My Guild mobile, reward controls and Explore Apply area at relevant scroll positions. Keep the user-requested persistent launcher, but reserve space and define one overlay placement policy, including dialog portals and safe areas.
+4. Missions rail clips its check-in control at the lower edge and is not clearly scrollable. Show a useful compact mission summary and one explicit action; expanded content in drawer.
+5. Home desktop recommendation rows are roughly 200px tall for a name, tier, membership, eligibility and volume. The main column continues far below the rewards rail, leaving a large empty right region. Aim for compact 112–136px rows and a deliberate rail ending/continuation.
+6. Mobile My Guild places a large hero, separate rank/XP band, four tabs, two utility buttons and pinned announcement ahead of the battle. The primary battle begins near y=720 on a 390x844 viewport. Condense identity to roughly 210–240px, integrate progress with identity, reduce utility prominence and make the battle summary discoverable earlier.
+7. Mobile research shrinks six stock nodes into one row; node labels use 9px supporting text. No horizontal overflow is not usable responsive design. Use market -> industry -> stocks drilldown with the selected path retained and details in a bottom sheet. Desktop can keep the full tree. Build coherent market/industry node art, lit/locked materials and research confirmation motion rather than generic clipped rectangles.
+8. Vault remains visually distinct: bright cyan full-width strategy CTAs, many tiny chips and repeated equal cards. Use compact analyst/strategy rows, one restrained primary action, coherent performance numbers and one selected-strategy detail area.
+9. Create step 1 uses a bright blue selection treatment and a separate stitched cover/card Live Preview. The phone preview sits far below the active inputs; action bar can cover material at particular scroll positions. Use Home ice/champagne selected states; phone compact persistent preview access, desktop full preview. Preserve six emblems as 3x2 and original ratios.
+10. Battle detail has better-dimensional art but many equal bordered sections; tiny all-caps labels dilute priority. Keep one battle hero; consistent prize-pool amount treatment, live volume and countdown. Compact personal contribution; contributor details on demand. Milestones need explicit achieved/next/locked hierarchy rather than uniformly lit nodes.
+11. Universe mobile full-map fit leaves substantial empty top/bottom and makes worlds small. Start with a composed neighborhood around hub + revealed communities; retain pan/zoom and full map. Community visuals are stronger, but selected Guild needs stronger roster emphasis and names must be primary, especially L's three same-country entries. Preserve different Bunny waterfront and L Korean environment.
+12. Forum is functionally useful but empty state reads as bare text over star wallpaper. Use a restrained readable content surface and coherent pinned/thread rows; seeded examples only if explicitly labelled demo. No need for a large new illustration.
+13. Rankings mobile repeats top-three cards again in tall list rows; condense lower rows, keep gold/silver/bronze podium identities. Separate rank frame, numeric Guild Level and ranking position in consistent slots.
+14. Footer/support block produces excessive quiet vertical tail on mobile. Consolidate prototype/help/demo links; retain necessary local-demo honesty but avoid repeated explanation paragraphs at every tier.
+15. Some external-link/trade icons render as missing glyphs. Replace with an approved consistent SVG icon set, not emoji or decorative pseudo logos.
+
+## Shared design target
+Navy atmosphere #07121d/#102131; titanium separators #526779; ivory text #e4edf3; operational ice #b1d4e3; rewards champagne #d7c297. One coherent page scene, local masks behind operational text, lighter use of framed cards. Original ships/emblems/covers/chests and official XOX logo retained. Manrope display + Inter data. Suggested readable body14–16px, essential metadata12px+, desktop headings28–36px/mobile24–28px; important amounts28–40px with tabular numerals. Do not shrink translated names to fit. Explicitly differentiate competitive rank, Guild Level/XP, GP and volume reward milestones.
+
+## Work order
+P0 shared defects: navigation typography, missing glyphs, Chat collision, rail clipping/wrapping.
+P1 My Guild composition: mobile next action and coherent desktop columns; compact mission/rewards components shared with Home.
+P2 Research/Vault/rewards: deliberately designed product surfaces and reusable original art.
+P3 Universe initial framing, community roster, Create preview, rankings density and footer.
+
+Acceptance: actual 360/390/430/768/1440/1920px screenshots and interactions; EN/ZH/JA/KO, long names, populated/empty/locked/claimable states; active/next/no battle; keyboard focus, touch targets, safe areas and reduced motion. No overlay collision; no split words for status; readable metrics; original asset proportions; working local interactions. No 9/10 claim based only on DOM tests.

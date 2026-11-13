@@ -1,0 +1,8 @@
+467eb5171337dd148ee43269c99bc8f6631285ba 2026-11-13T02:49:50Z Arrange Missions and Guild rewards side by side in the desktop right utility area
+f3d80961a91b49c2a5bf7b10278a718650502155 2026-11-13T02:39:30Z Add Vietnam community world and transparent flagship with dedicated river harbour
+899c8c2b8294fa3156e06c069c3f9ce90120c4c3 2026-11-13T01:10:44Z Refine Guild Vault strategy hierarchy and responsive Home-aligned styling
+d42e1493fef37544c0471a062029ad0a426b4986 2026-11-13T01:02:05Z Clarify seasonal reward targets and connect member GP contributions to Fleet Research
+ad9bcb753eba4a1c881b9616bf42c6b700b78500 2026-11-13T00:30:33Z Build six-market Fleet Research with 245 permanent progression nodes and original reactor art
+010bb73c2b73a5f5051069dc2885ffede2c251cd 2026-11-12T23:54:13Z Remove rejected full-width Chat dock and restore compact launcher
+76cf82ec3a096322526e397c1609bc50f5e3a0d5 2026-11-12T23:32:37Z Unify navigation craft and prioritize mobile Guild battle with readable utility rails
+66b78521d4a538cb15e653399c70ec9577de81cf 2026-11-12T17:20:29Z Complete Guild discussion drafts, reviewed chat excerpts and public research identity

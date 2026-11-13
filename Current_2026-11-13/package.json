@@ -1,0 +1,11 @@
+{
+  "name": "xox-guild-handoff",
+  "private": true,
+  "version": "0.90.1",
+  "scripts": {
+    "test:handoff": "node tests/guild-craft.cjs && node tests/research-atlas.cjs && node tests/reward-research-bridge.cjs && node tests/vault-craft.cjs && node tests/vietnam-community.cjs && node tests/community-console.cjs && node tests/community-hull-regression.cjs && node tests/public-guild.cjs && node tests/single-pass.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
