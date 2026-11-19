@@ -1,0 +1,1202 @@
+[
+  {
+    "name": "arrival-station.png",
+    "url": "assets/arrival-station.png",
+    "kind": "new",
+    "label": "首次入場：透明太空站",
+    "bytes": 1689795,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "arrival-flagship.png",
+    "url": "assets/arrival-flagship.png",
+    "kind": "new",
+    "label": "首次入場：透明旗艦",
+    "bytes": 1929069,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "arrival-background.png",
+    "url": "assets/arrival-background.png",
+    "kind": "new",
+    "label": "首次入場：星空地球背景",
+    "bytes": 1951772,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "battle-b-background.png",
+    "url": "assets/battle-b-background.png",
+    "kind": "other",
+    "label": "battle b background",
+    "bytes": 1459506,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "battle-b-tug.png",
+    "url": "assets/battle-b-tug.png",
+    "kind": "other",
+    "label": "battle b tug",
+    "bytes": 1855359,
+    "image": true,
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "name": "battle-broadcast-stage.png",
+    "url": "assets/battle-broadcast-stage.png",
+    "kind": "other",
+    "label": "battle broadcast stage",
+    "bytes": 1796697,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "battle-detail-backdrop.png",
+    "url": "assets/battle-detail-backdrop.png",
+    "kind": "other",
+    "label": "battle detail backdrop",
+    "bytes": 1510660,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "battle-responsive-concept.png",
+    "url": "assets/battle-responsive-concept.png",
+    "kind": "other",
+    "label": "battle responsive concept",
+    "bytes": 1911430,
+    "image": true,
+    "width": 1671,
+    "height": 941
+  },
+  {
+    "name": "battle-standby.png",
+    "url": "assets/battle-standby.png",
+    "kind": "other",
+    "label": "battle standby",
+    "bytes": 2051855,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "bunny-emblem.svg",
+    "url": "assets/bunny-emblem.svg",
+    "kind": "guild",
+    "label": "bunny emblem",
+    "bytes": 410,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "bunny-flagship.png",
+    "url": "assets/bunny-flagship.png",
+    "kind": "ships",
+    "label": "bunny flagship",
+    "bytes": 1826491,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "bunny-sphere.png",
+    "url": "assets/bunny-sphere.png",
+    "kind": "worlds",
+    "label": "bunny sphere",
+    "bytes": 1515185,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "carrier-bunny.png",
+    "url": "assets/carrier-bunny.png",
+    "kind": "ships",
+    "label": "carrier bunny",
+    "bytes": 1690227,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "carrier-cruise.png",
+    "url": "assets/carrier-cruise.png",
+    "kind": "ships",
+    "label": "carrier cruise",
+    "bytes": 1620007,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "carrier-neutral.png",
+    "url": "assets/carrier-neutral.png",
+    "kind": "ships",
+    "label": "carrier neutral",
+    "bytes": 1619317,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "carrier-vietnam.png",
+    "url": "assets/carrier-vietnam.png",
+    "kind": "ships",
+    "label": "carrier vietnam",
+    "bytes": 2169144,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "chat-icons.svg",
+    "url": "assets/chat-icons.svg",
+    "kind": "other",
+    "label": "chat icons",
+    "bytes": 788,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "chest-opening-frames.png",
+    "url": "assets/chest-opening-frames.png",
+    "kind": "rewards",
+    "label": "chest opening frames",
+    "bytes": 1341574,
+    "image": true,
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "name": "combat-clash-atlas.png",
+    "url": "assets/combat-clash-atlas.png",
+    "kind": "other",
+    "label": "combat clash atlas",
+    "bytes": 2284808,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "combat-energy-atlas.png",
+    "url": "assets/combat-energy-atlas.png",
+    "kind": "other",
+    "label": "combat energy atlas",
+    "bytes": 1293057,
+    "image": true,
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "name": "community-bunny-harbor.png",
+    "url": "assets/community-bunny-harbor.png",
+    "kind": "worlds",
+    "label": "community bunny harbor",
+    "bytes": 2371245,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "community-bunny-waterfront.png",
+    "url": "assets/community-bunny-waterfront.png",
+    "kind": "worlds",
+    "label": "community bunny waterfront",
+    "bytes": 2433492,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "community-harbor.png",
+    "url": "assets/community-harbor.png",
+    "kind": "worlds",
+    "label": "community harbor",
+    "bytes": 1653937,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "community-l-command.png",
+    "url": "assets/community-l-command.png",
+    "kind": "other",
+    "label": "community l command",
+    "bytes": 2325749,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "community-orbital-harbor.png",
+    "url": "assets/community-orbital-harbor.png",
+    "kind": "worlds",
+    "label": "community orbital harbor",
+    "bytes": 2024158,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "community-vietnam-harbour.png",
+    "url": "assets/community-vietnam-harbour.png",
+    "kind": "worlds",
+    "label": "community vietnam harbour",
+    "bytes": 2271413,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "covers-approved.png",
+    "url": "assets/covers-approved.png",
+    "kind": "guild",
+    "label": "covers approved",
+    "bytes": 2893763,
+    "image": true,
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "name": "covers-interstellar.png",
+    "url": "assets/covers-interstellar.png",
+    "kind": "guild",
+    "label": "covers interstellar",
+    "bytes": 1728012,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "covers.png",
+    "url": "assets/covers.png",
+    "kind": "guild",
+    "label": "covers",
+    "bytes": 3419718,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "emblems-approved.png",
+    "url": "assets/emblems-approved.png",
+    "kind": "guild",
+    "label": "emblems approved",
+    "bytes": 1793743,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "emblems.png",
+    "url": "assets/emblems.png",
+    "kind": "guild",
+    "label": "emblems",
+    "bytes": 1876292,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "energy-capsule.png",
+    "url": "assets/energy-capsule.png",
+    "kind": "other",
+    "label": "energy capsule",
+    "bytes": 1694500,
+    "image": true,
+    "width": 1670,
+    "height": 941
+  },
+  {
+    "name": "find-your-guild-banner.png",
+    "url": "assets/find-your-guild-banner.png",
+    "kind": "other",
+    "label": "find your guild banner",
+    "bytes": 2068965,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "SOURCES.txt",
+    "url": "assets/flags/SOURCES.txt",
+    "kind": "flags",
+    "label": "SOURCES",
+    "bytes": 374,
+    "image": false,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "ae.svg",
+    "url": "assets/flags/ae.svg",
+    "kind": "flags",
+    "label": "ae",
+    "bytes": 201,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "au.svg",
+    "url": "assets/flags/au.svg",
+    "kind": "flags",
+    "label": "au",
+    "bytes": 1310,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "br.svg",
+    "url": "assets/flags/br.svg",
+    "kind": "flags",
+    "label": "br",
+    "bytes": 4126,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "ca.svg",
+    "url": "assets/flags/ca.svg",
+    "kind": "flags",
+    "label": "ca",
+    "bytes": 622,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "ch.svg",
+    "url": "assets/flags/ch.svg",
+    "kind": "flags",
+    "label": "ch",
+    "bytes": 163,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "cn.svg",
+    "url": "assets/flags/cn.svg",
+    "kind": "flags",
+    "label": "cn",
+    "bytes": 532,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "de.svg",
+    "url": "assets/flags/de.svg",
+    "kind": "flags",
+    "label": "de",
+    "bytes": 161,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "dk.svg",
+    "url": "assets/flags/dk.svg",
+    "kind": "flags",
+    "label": "dk",
+    "bytes": 222,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "es.svg",
+    "url": "assets/flags/es.svg",
+    "kind": "flags",
+    "label": "es",
+    "bytes": 50150,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "fi.svg",
+    "url": "assets/flags/fi.svg",
+    "kind": "flags",
+    "label": "fi",
+    "bytes": 233,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "fr.svg",
+    "url": "assets/flags/fr.svg",
+    "kind": "flags",
+    "label": "fr",
+    "bytes": 176,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "gb.svg",
+    "url": "assets/flags/gb.svg",
+    "kind": "flags",
+    "label": "gb",
+    "bytes": 528,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "hk.svg",
+    "url": "assets/flags/hk.svg",
+    "kind": "flags",
+    "label": "hk",
+    "bytes": 928,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "id.svg",
+    "url": "assets/flags/id.svg",
+    "kind": "flags",
+    "label": "id",
+    "bytes": 134,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "in.svg",
+    "url": "assets/flags/in.svg",
+    "kind": "flags",
+    "label": "in",
+    "bytes": 763,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "it.svg",
+    "url": "assets/flags/it.svg",
+    "kind": "flags",
+    "label": "it",
+    "bytes": 176,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "jp.svg",
+    "url": "assets/flags/jp.svg",
+    "kind": "flags",
+    "label": "jp",
+    "bytes": 166,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "kr.svg",
+    "url": "assets/flags/kr.svg",
+    "kind": "flags",
+    "label": "kr",
+    "bytes": 552,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "mo.svg",
+    "url": "assets/flags/mo.svg",
+    "kind": "flags",
+    "label": "mo",
+    "bytes": 2286,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "mx.svg",
+    "url": "assets/flags/mx.svg",
+    "kind": "flags",
+    "label": "mx",
+    "bytes": 159739,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "my.svg",
+    "url": "assets/flags/my.svg",
+    "kind": "flags",
+    "label": "my",
+    "bytes": 579,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "nl.svg",
+    "url": "assets/flags/nl.svg",
+    "kind": "flags",
+    "label": "nl",
+    "bytes": 176,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "no.svg",
+    "url": "assets/flags/no.svg",
+    "kind": "flags",
+    "label": "no",
+    "bytes": 244,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "nz.svg",
+    "url": "assets/flags/nz.svg",
+    "kind": "flags",
+    "label": "nz",
+    "bytes": 1744,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "ph.svg",
+    "url": "assets/flags/ph.svg",
+    "kind": "flags",
+    "label": "ph",
+    "bytes": 952,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "pl.svg",
+    "url": "assets/flags/pl.svg",
+    "kind": "flags",
+    "label": "pl",
+    "bytes": 143,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "pt.svg",
+    "url": "assets/flags/pt.svg",
+    "kind": "flags",
+    "label": "pt",
+    "bytes": 11566,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "sa.svg",
+    "url": "assets/flags/sa.svg",
+    "kind": "flags",
+    "label": "sa",
+    "bytes": 20672,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "se.svg",
+    "url": "assets/flags/se.svg",
+    "kind": "flags",
+    "label": "se",
+    "bytes": 216,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "sg.svg",
+    "url": "assets/flags/sg.svg",
+    "kind": "flags",
+    "label": "sg",
+    "bytes": 997,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "th.svg",
+    "url": "assets/flags/th.svg",
+    "kind": "flags",
+    "label": "th",
+    "bytes": 179,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "tr.svg",
+    "url": "assets/flags/tr.svg",
+    "kind": "flags",
+    "label": "tr",
+    "bytes": 288,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "tw.svg",
+    "url": "assets/flags/tw.svg",
+    "kind": "flags",
+    "label": "tw",
+    "bytes": 483,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "us.svg",
+    "url": "assets/flags/us.svg",
+    "kind": "flags",
+    "label": "us",
+    "bytes": 742,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "vn.svg",
+    "url": "assets/flags/vn.svg",
+    "kind": "flags",
+    "label": "vn",
+    "bytes": 459,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "za.svg",
+    "url": "assets/flags/za.svg",
+    "kind": "flags",
+    "label": "za",
+    "bytes": 531,
+    "image": true,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "fleet-theme-choices.png",
+    "url": "assets/fleet-theme-choices.png",
+    "kind": "other",
+    "label": "fleet theme choices",
+    "bytes": 2246450,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "guild-cover-0.webp",
+    "url": "assets/guild-cover-0.webp",
+    "kind": "guild",
+    "label": "guild cover 0",
+    "bytes": 30976,
+    "image": true,
+    "width": 713,
+    "height": 260
+  },
+  {
+    "name": "guild-cover-1.webp",
+    "url": "assets/guild-cover-1.webp",
+    "kind": "guild",
+    "label": "guild cover 1",
+    "bytes": 32842,
+    "image": true,
+    "width": 712,
+    "height": 260
+  },
+  {
+    "name": "guild-cover-2.webp",
+    "url": "assets/guild-cover-2.webp",
+    "kind": "guild",
+    "label": "guild cover 2",
+    "bytes": 23154,
+    "image": true,
+    "width": 710,
+    "height": 260
+  },
+  {
+    "name": "guild-cover-3.webp",
+    "url": "assets/guild-cover-3.webp",
+    "kind": "guild",
+    "label": "guild cover 3",
+    "bytes": 17716,
+    "image": true,
+    "width": 713,
+    "height": 260
+  },
+  {
+    "name": "guild-cover-4.webp",
+    "url": "assets/guild-cover-4.webp",
+    "kind": "guild",
+    "label": "guild cover 4",
+    "bytes": 16532,
+    "image": true,
+    "width": 712,
+    "height": 260
+  },
+  {
+    "name": "guild-cover-5.webp",
+    "url": "assets/guild-cover-5.webp",
+    "kind": "guild",
+    "label": "guild cover 5",
+    "bytes": 32710,
+    "image": true,
+    "width": 710,
+    "height": 260
+  },
+  {
+    "name": "guild-growth-atlas.png",
+    "url": "assets/guild-growth-atlas.png",
+    "kind": "other",
+    "label": "guild growth atlas",
+    "bytes": 2123056,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "guild-honours-atlas.png",
+    "url": "assets/guild-honours-atlas.png",
+    "kind": "guild",
+    "label": "guild honours atlas",
+    "bytes": 2223879,
+    "image": true,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "name": "guild-id-plate.png",
+    "url": "assets/guild-id-plate.png",
+    "kind": "other",
+    "label": "guild id plate",
+    "bytes": 2476347,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "guild-level-plates.png",
+    "url": "assets/guild-level-plates.png",
+    "kind": "guild",
+    "label": "guild level plates",
+    "bytes": 1553232,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "guild-orbit-banner.png",
+    "url": "assets/guild-orbit-banner.png",
+    "kind": "other",
+    "label": "guild orbit banner",
+    "bytes": 1489975,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "guild-workspace-background.png",
+    "url": "assets/guild-workspace-background.png",
+    "kind": "other",
+    "label": "guild workspace background",
+    "bytes": 1301466,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "hero-approved.png",
+    "url": "assets/hero-approved.png",
+    "kind": "other",
+    "label": "hero approved",
+    "bytes": 1981843,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "hero.png",
+    "url": "assets/hero.png",
+    "kind": "other",
+    "label": "hero",
+    "bytes": 2105689,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "inter.woff2",
+    "url": "assets/inter.woff2",
+    "kind": "fonts",
+    "label": "inter",
+    "bytes": 23664,
+    "image": false,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "join-arrival.png",
+    "url": "assets/join-arrival.png",
+    "kind": "other",
+    "label": "join arrival",
+    "bytes": 1788406,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "l-community-concept.png",
+    "url": "assets/l-community-concept.png",
+    "kind": "other",
+    "label": "l community concept",
+    "bytes": 2214526,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "l-community-world.png",
+    "url": "assets/l-community-world.png",
+    "kind": "worlds",
+    "label": "l community world",
+    "bytes": 1756411,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "logo.png",
+    "url": "assets/logo.png",
+    "kind": "guild",
+    "label": "logo",
+    "bytes": 19482,
+    "image": true,
+    "width": 505,
+    "height": 163
+  },
+  {
+    "name": "manrope-OFL.txt",
+    "url": "assets/manrope-OFL.txt",
+    "kind": "other",
+    "label": "manrope OFL",
+    "bytes": 4387,
+    "image": false,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "manrope.woff2",
+    "url": "assets/manrope.woff2",
+    "kind": "fonts",
+    "label": "manrope",
+    "bytes": 24836,
+    "image": false,
+    "width": null,
+    "height": null
+  },
+  {
+    "name": "milestone-socket.png",
+    "url": "assets/milestone-socket.png",
+    "kind": "other",
+    "label": "milestone socket",
+    "bytes": 1596493,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "my-guild-concept.png",
+    "url": "assets/my-guild-concept.png",
+    "kind": "other",
+    "label": "my guild concept",
+    "bytes": 1982295,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "orbit-planet.png",
+    "url": "assets/orbit-planet.png",
+    "kind": "other",
+    "label": "orbit planet",
+    "bytes": 2429999,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "personal-badges.png",
+    "url": "assets/personal-badges.png",
+    "kind": "other",
+    "label": "personal badges",
+    "bytes": 2666515,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "preset-symbols.png",
+    "url": "assets/preset-symbols.png",
+    "kind": "other",
+    "label": "preset symbols",
+    "bytes": 1770514,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "rank-frames-elite.png",
+    "url": "assets/rank-frames-elite.png",
+    "kind": "guild",
+    "label": "rank frames elite",
+    "bytes": 1805567,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "rank-frames.png",
+    "url": "assets/rank-frames.png",
+    "kind": "guild",
+    "label": "rank frames",
+    "bytes": 2038194,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "ranking-medals.png",
+    "url": "assets/ranking-medals.png",
+    "kind": "guild",
+    "label": "ranking medals",
+    "bytes": 1562654,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "ranking-orbital-crests.png",
+    "url": "assets/ranking-orbital-crests.png",
+    "kind": "guild",
+    "label": "ranking orbital crests",
+    "bytes": 1559251,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "report-homecoming.png",
+    "url": "assets/report-homecoming.png",
+    "kind": "other",
+    "label": "report homecoming",
+    "bytes": 1692412,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "research-market-modules.png",
+    "url": "assets/research-market-modules.png",
+    "kind": "rewards",
+    "label": "research market modules",
+    "bytes": 2647009,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "season-pass-chests.png",
+    "url": "assets/season-pass-chests.png",
+    "kind": "rewards",
+    "label": "season pass chests",
+    "bytes": 2176208,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "starmap-depth.png",
+    "url": "assets/starmap-depth.png",
+    "kind": "worlds",
+    "label": "starmap depth",
+    "bytes": 1722746,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "trader-identity-atlas.png",
+    "url": "assets/trader-identity-atlas.png",
+    "kind": "other",
+    "label": "trader identity atlas",
+    "bytes": 1233109,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "trader-profile-cover.png",
+    "url": "assets/trader-profile-cover.png",
+    "kind": "guild",
+    "label": "trader profile cover",
+    "bytes": 1818481,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "universe-hero.png",
+    "url": "assets/universe-hero.png",
+    "kind": "worlds",
+    "label": "universe hero",
+    "bytes": 1785595,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "unknown-world.png",
+    "url": "assets/unknown-world.png",
+    "kind": "worlds",
+    "label": "unknown world",
+    "bytes": 1556270,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "vietnam-world.png",
+    "url": "assets/vietnam-world.png",
+    "kind": "worlds",
+    "label": "vietnam world",
+    "bytes": 1824137,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "world-approved.png",
+    "url": "assets/world-approved.png",
+    "kind": "worlds",
+    "label": "world approved",
+    "bytes": 2261713,
+    "image": true,
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "name": "world.webp",
+    "url": "assets/world.webp",
+    "kind": "worlds",
+    "label": "world",
+    "bytes": 730892,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "xox-hub-alpha.png",
+    "url": "assets/xox-hub-alpha.png",
+    "kind": "other",
+    "label": "xox hub alpha",
+    "bytes": 1092545,
+    "image": true,
+    "width": 1671,
+    "height": 941
+  },
+  {
+    "name": "xox-hub.png",
+    "url": "assets/xox-hub.png",
+    "kind": "other",
+    "label": "xox hub",
+    "bytes": 1905151,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "exec-070ea65d-b607-4347-99f3-32d01060af16.png",
+    "url": "review-originals/exec-070ea65d-b607-4347-99f3-32d01060af16.png",
+    "kind": "originals",
+    "label": "exec 070ea65d b607 4347 99f3 32d01060af16",
+    "bytes": 1824137,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "exec-4dd661ec-60c3-428d-9912-a31294f6a39d.png",
+    "url": "review-originals/exec-4dd661ec-60c3-428d-9912-a31294f6a39d.png",
+    "kind": "originals",
+    "label": "exec 4dd661ec 60c3 428d 9912 a31294f6a39d",
+    "bytes": 1961904,
+    "image": true,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "name": "exec-a015f9df-3346-4a2a-b532-7ff2870b6736.png",
+    "url": "review-originals/exec-a015f9df-3346-4a2a-b532-7ff2870b6736.png",
+    "kind": "originals",
+    "label": "exec a015f9df 3346 4a2a b532 7ff2870b6736",
+    "bytes": 2169144,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "exec-ac00f1d2-a39d-40b2-b230-4d567f715078.png",
+    "url": "review-originals/exec-ac00f1d2-a39d-40b2-b230-4d567f715078.png",
+    "kind": "originals",
+    "label": "exec ac00f1d2 a39d 40b2 b230 4d567f715078",
+    "bytes": 2281754,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "name": "exec-c7c3ab55-0bed-4ff3-b302-584523ce975c.png",
+    "url": "review-originals/exec-c7c3ab55-0bed-4ff3-b302-584523ce975c.png",
+    "kind": "originals",
+    "label": "exec c7c3ab55 0bed 4ff3 b302 584523ce975c",
+    "bytes": 2647009,
+    "image": true,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "exec-dfbdfd50-94a1-4adb-8658-0c4e31759bca.png",
+    "url": "review-originals/exec-dfbdfd50-94a1-4adb-8658-0c4e31759bca.png",
+    "kind": "originals",
+    "label": "exec dfbdfd50 94a1 4adb 8658 0c4e31759bca",
+    "bytes": 2271413,
+    "image": true,
+    "width": 1672,
+    "height": 941
+  }
+]

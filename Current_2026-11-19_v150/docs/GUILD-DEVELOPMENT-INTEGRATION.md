@@ -1,0 +1,21 @@
+# v117 — Guild development in the application
+
+User authorizes skills, saved configuration slots, XOX-assigned missions and public Guild identity/records. Flagship appearance work is explicitly deferred.
+
+Primary action: prepare and save the next battle configuration. Existing Fleet route becomes Battle Configuration; no second research mode. Same native Home starfield/module art, Manrope/Inter and ice/champagne. Three independent direction columns on desktop, left direction rail and one focused tree on phone. Details on hover/focus/tap; no inspector. Guild shell/title stays native. Public records use framed titanium surfaces/quiet rows and actual covers/emblems; no new generic art.
+
+Rules: 1–99 Guild Level => same shared number of allocation points. Core5 ranks (+0.2% each), branch3 (+0.5%), subgroup2 (+0.75%), stock3 (+1%). Direct-parent gates core3/5 -> branch, branch2/3 -> subgroup, subgroup1/2 -> stock. Full path13 points/x1.07, first stock7 points/x1.0335. Each family128 available ranks, not an arbitrary50 completion cap; 99 points forces choices across families. Multipliers are configuration calculations; existing raw volume, fees/prizes and historical match scores remain untouched. GP does not buy skills. Legacy research GP/history retained as records, not refunded/deleted/reinterpreted.
+
+Guild-scoped presets: slots Lv1=3, Lv10=4, Lv25=5, Lv50=6, Lv75=7, Lv99=8. Leader/deputy edit, members read. Save-as/load/update/delete with confirmation; applied snapshot independent of presets. Apply validates current actor/context/Level/gates/target. Scheduled match uses actual start as deadline; waiting configuration has no fabricated timer. Match start freezes last applied config, later drafts cannot change it. Already-live battles with no prior applied config receive no retroactive skills. Local storage only, same as existing application; no multiplayer backend claims. Old prototype presets are not silently copied into a real Guild.
+
+XOX programme: existing daily3 and weekly3 slots, no leader selection. Level unlocks a larger task pool, not more daily chores. Deterministic weekly focus rotation offers battle participation from Lv10, listed-equity focus from Lv25, commodity focus from Lv50. Window/roster/Level assignments frozen for period; current task target survives later Level/roster changes. Existing rewards/validation receipts retained; new focus progress uses only included executions inside period from active roster. No reward from opening/viewing. Explicit demo sample/validation only. Task descriptions and future unlocks in all4 languages. Existing Arena remains separate.
+
+Public profile: permanent Level/XP, actual earned Guild honours (up to existing featured3), level milestones, archived season awards, settled battle records. Show empty/unpublished honestly; label authored demo baseline rather than inventing match dates/opponents. Public data projection must not call mutating ghGroup/gxSync/ghUnlocks or disclose presets/drafts/member orders/rewards. Add public links from owned Guild and member Guild card. No invented Level for external Guilds without source data.
+
+Checks: pure rank/gate/refund/precision/budget/slot/window models; application navigation/role/context/storage rollback/reload/lock/preset isolation/task assignment/progress/public privacy/four languages; relevant existing regression suites. Browser/CUA tools currently absent: no pixel QA claims.
+
+## Validation completed
+- `npm run test:guild-development` and `test:skill-design`: pass, including fractional effects, multi-rank gates, slots/capacity, role changes, guild isolation, quota rollback, current-match freezing, task windows and public privacy.
+- Existing Home (five suites), personal Profile (three), Guild layout (three), sheets (two), Battles/community (three), weekly matching/battle depth (three), public Guild: pass.
+- The old refinement check for a `.gn-building` placeholder is updated to require the actual `[data-gd-skill-link]` in the same collapsed options location; all previous layout/notice/source/permission checks retained.
+- Both new scoped CSS files parse successfully. JS syntax and whitespace checks pass. This is source/DOM evidence, not visual/browser verification.

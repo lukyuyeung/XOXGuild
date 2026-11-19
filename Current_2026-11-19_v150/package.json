@@ -1,0 +1,34 @@
+{
+  "name": "xox-guild-handoff",
+  "private": true,
+  "version": "0.90.1",
+  "scripts": {
+    "test:handoff": "node tests/guild-craft.cjs && node tests/research-atlas.cjs && node tests/reward-research-bridge.cjs && node tests/vault-craft.cjs && node tests/vietnam-community.cjs && node tests/community-console.cjs && node tests/community-hull-regression.cjs && node tests/public-guild.cjs && node tests/single-pass.cjs",
+    "test:home": "node tests/mobile-first-home.cjs && node tests/home-compact-battle.cjs && node tests/desktop-home.cjs && node tests/single-pass.cjs && node tests/personal-rewards-popup.cjs",
+    "test:surfaces": "node tests/surface-materials.cjs",
+    "test:guild-layout": "node tests/guild-utility-layout.cjs && node tests/my-guild-refinement.cjs && node tests/guild-density.cjs",
+    "test:profile": "node tests/trader-profile.cjs && node tests/profile-personal.cjs && node tests/profile-demo.cjs",
+    "test:guild-sheets": "node tests/mobile-guild-sheets.cjs && node tests/guild-utility-layout.cjs",
+    "test:battles-community": "node tests/battles-community-polish.cjs && node tests/arena-regression.cjs && node tests/guild-density.cjs",
+    "test:weekly-matches": "node tests/guild-match-core.cjs && node tests/guild-match-ui.cjs && node tests/guild-battle-depth.cjs",
+    "test:skill-design": "node tests/skill-tree-design-core.cjs && node tests/skill-tree-design-ui.cjs",
+    "test:guild-development": "node tests/guild-development-core.cjs && node tests/guild-development-ui.cjs",
+    "test:guild-identity": "node tests/guild-identity-checkin.cjs",
+    "test:skill-navigation": "node tests/skill-navigation-regression.cjs",
+    "test:crypto": "node tests/crypto-fourth-direction.cjs",
+    "test:skill-battle": "node tests/skill-battle-core.cjs && node tests/skill-battle-ui.cjs && node tests/skill-balance-page.cjs",
+    "test:demo-journey": "node tests/demo-journey-core.cjs && node tests/demo-journey-ui.cjs && node tests/three-way-study.cjs",
+    "test:welcome": "node tests/welcome-design.cjs",
+    "test:guild-start": "node tests/welcome-design.cjs && node tests/guild-start-admission.cjs && node tests/guild-start-design.cjs",
+    "test:guild-onboarding": "node tests/guild-battle-rewards.cjs && node tests/guild-onboarding.cjs && node tests/guild-onboarding-state.cjs && node tests/guild-onboarding-resume.cjs && node tests/guild-identity-checkin.cjs",
+    "test:battle-room": "node tests/guild-battle-room.cjs && node tests/guild-onboarding.cjs",
+    "test:battle-mobile": "node tests/guild-battle-mobile.cjs && node tests/guild-onboarding.cjs",
+    "test:battle-desktop": "node tests/guild-battle-room.cjs && node tests/guild-battle-mobile.cjs && node tests/guild-onboarding.cjs",
+    "test:battle-cycle": "node tests/guild-battle-cycle.cjs",
+    "test:startup": "node tests/startup.cjs",
+    "test:dialogs": "node tests/dialog-consistency.cjs && node tests/personal-rewards-popup.cjs && node tests/mobile-guild-sheets.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

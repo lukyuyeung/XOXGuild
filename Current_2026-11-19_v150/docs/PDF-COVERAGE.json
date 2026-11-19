@@ -1,0 +1,656 @@
+{
+  "sources": {
+    "guild": {
+      "title": "XOX 公會系統規則與技術需求整合版",
+      "sections": 59,
+      "file": "rules-2.txt"
+    },
+    "arena": {
+      "title": "Phase 3：Guild Arena 完整功能規則",
+      "sections": 36,
+      "file": "rules-1.txt"
+    },
+    "management": {
+      "title": "XOX 公會長副會長權限",
+      "sections": 4,
+      "file": "rules-3.txt"
+    }
+  },
+  "coverage": [
+    {
+      "id": "g-foundation",
+      "source": "guild",
+      "sections": [
+        1,
+        2,
+        3,
+        12,
+        45,
+        46
+      ],
+      "state": "demo",
+      "title": [
+        "Valid volume & core principles",
+        "有效量及核心原則",
+        "有効取引高・基本原則",
+        "유효 거래량·핵심 원칙"
+      ],
+      "target": "rules"
+    },
+    {
+      "id": "g-membership",
+      "source": "guild",
+      "sections": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "state": "demo",
+      "title": [
+        "Membership, roles, admission & removal",
+        "會籍、角色、入會及移除",
+        "所属・権限・加入・除名",
+        "소속·권한·가입·제명"
+      ],
+      "target": "members"
+    },
+    {
+      "id": "g-level",
+      "source": "guild",
+      "sections": [
+        10,
+        11,
+        25,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34
+      ],
+      "state": "demo",
+      "title": [
+        "Tier progression, retention, cooldown & probation",
+        "段位、保級、冷卻及觀察期",
+        "ランク・維持・待機・猶予",
+        "등급·유지·대기·유예"
+      ],
+      "target": "progression"
+    },
+    {
+      "id": "g-rank",
+      "source": "guild",
+      "sections": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "state": "demo",
+      "title": [
+        "Guild, member & war rankings",
+        "公會、個人及公會戰排名",
+        "ギルド・メンバー・戦績順位",
+        "길드·멤버·길드전 순위"
+      ],
+      "target": "members"
+    },
+    {
+      "id": "g-tasks",
+      "source": "guild",
+      "sections": [
+        17
+      ],
+      "state": "demo",
+      "title": [
+        "Platform tasks & member contributions",
+        "平台任務及成員貢獻",
+        "運営タスク・メンバー貢献",
+        "플랫폼 임무·멤버 기여"
+      ],
+      "target": "overview"
+    },
+    {
+      "id": "g-weekly",
+      "source": "guild",
+      "sections": [
+        18,
+        19,
+        20,
+        21,
+        35
+      ],
+      "state": "demo",
+      "title": [
+        "Assigned battles & matching eligibility",
+        "系統對戰及配對資格",
+        "割当対戦・マッチング条件",
+        "배정 대전·매칭 자격"
+      ],
+      "target": "matching"
+    },
+    {
+      "id": "g-prizes",
+      "source": "guild",
+      "sections": [
+        22,
+        23,
+        24
+      ],
+      "state": "demo",
+      "title": [
+        "Prize milestones & automatic allocation",
+        "獎池里程碑及自動分配",
+        "賞金段階・自動配分",
+        "상금 마일스톤·자동 배분"
+      ],
+      "target": "weekly"
+    },
+    {
+      "id": "g-queues",
+      "source": "guild",
+      "sections": [
+        26,
+        27,
+        31
+      ],
+      "state": "demo",
+      "title": [
+        "Promotion / retention queues & no-opponent paths",
+        "晉級／保級配對及無對手流程",
+        "昇格・維持キュー・未成立時の処理",
+        "승급·유지 큐·상대 부재 처리"
+      ],
+      "target": "matching"
+    },
+    {
+      "id": "g-cadence",
+      "source": "guild",
+      "sections": [
+        36
+      ],
+      "state": "planned",
+      "title": [
+        "Daily, weekly, monthly & quarterly cadence",
+        "每日、每週、每月及季度節奏",
+        "日・週・月・四半期の日程",
+        "일·주·월·분기 일정"
+      ],
+      "target": "calendar"
+    },
+    {
+      "id": "g-benefits",
+      "source": "guild",
+      "sections": [
+        37
+      ],
+      "state": "planned",
+      "title": [
+        "Lucky Draw, Fee Pass, NFT, exposure & custom pages",
+        "抽獎、Fee Pass、NFT、曝光及自訂頁",
+        "抽選・Fee Pass・NFT・露出・専用ページ",
+        "추첨·Fee Pass·NFT·노출·전용 페이지"
+      ],
+      "target": "progression"
+    },
+    {
+      "id": "g-vault",
+      "source": "guild",
+      "sections": [
+        38
+      ],
+      "state": "planned",
+      "title": [
+        "Real-asset Vault & high-privilege funds management",
+        "真資產 Vault 及高權限資金管理",
+        "実資産Vault・高権限の資金管理",
+        "실제 자산 Vault·고권한 자금 관리"
+      ],
+      "target": "progression"
+    },
+    {
+      "id": "g-honors",
+      "source": "guild",
+      "sections": [
+        39
+      ],
+      "state": "demo",
+      "title": [
+        "Personal titles, Arena badges & verified honours",
+        "個人稱號、Arena 勳章及核實榮譽",
+        "個人称号・Arenaバッジ・検証済み栄誉",
+        "개인 칭호·Arena 배지·검증 명예"
+      ],
+      "target": "titles"
+    },
+    {
+      "id": "g-pages",
+      "source": "guild",
+      "sections": [
+        40,
+        41,
+        42
+      ],
+      "state": "demo",
+      "title": [
+        "Guild workspace, management & mobile journeys",
+        "公會工作台、管理及手機流程",
+        "ギルド画面・管理・モバイル導線",
+        "길드 화면·관리·모바일 흐름"
+      ],
+      "target": "manage"
+    },
+    {
+      "id": "g-backend",
+      "source": "guild",
+      "sections": [
+        43,
+        58
+      ],
+      "state": "integration",
+      "title": [
+        "Server identity, volume, risk, accounting & audit",
+        "伺服器身份、交易量、風控、會計及審計",
+        "サーバー認証・取引高・リスク・会計・監査",
+        "서버 인증·거래량·위험·회계·감사"
+      ],
+      "target": "rules"
+    },
+    {
+      "id": "g-phases",
+      "source": "guild",
+      "sections": [
+        44
+      ],
+      "state": "planned",
+      "title": [
+        "MVP and Phase 2/3 boundaries",
+        "MVP 及 Phase 2／3 範圍",
+        "MVP・Phase2/3の範囲",
+        "MVP·Phase2/3 범위"
+      ],
+      "target": "progression"
+    },
+    {
+      "id": "g-reserve",
+      "source": "guild",
+      "sections": [
+        47,
+        49,
+        50,
+        51,
+        56,
+        57
+      ],
+      "state": "demo",
+      "title": [
+        "Reserve accounting, private claims & ledger",
+        "儲備會計、私人 Claim 及帳本",
+        "積立会計・個人Claim・台帳",
+        "적립 회계·개인 Claim·원장"
+      ],
+      "target": "reserve"
+    },
+    {
+      "id": "g-split",
+      "source": "guild",
+      "sections": [
+        48
+      ],
+      "state": "demo",
+      "title": [
+        "Weekly GP: 75% personal / 25% reserve",
+        "每週 GP：75% 個人／25% 儲備",
+        "週間GP：75%個人・25%積立",
+        "주간 GP: 75% 개인·25% 적립"
+      ],
+      "target": "allocations"
+    },
+    {
+      "id": "g-exit",
+      "source": "guild",
+      "sections": [
+        52,
+        53,
+        54
+      ],
+      "state": "demo",
+      "title": [
+        "Exit / kick multipliers, restrictions & reasons",
+        "退出／移除倍率、限制及原因",
+        "退会・除名係数・制限・理由",
+        "퇴회·제명 배수·제한·사유"
+      ],
+      "target": "members"
+    },
+    {
+      "id": "g-tge",
+      "source": "guild",
+      "sections": [
+        55,
+        59
+      ],
+      "state": "demo",
+      "title": [
+        "TGE settlement, snapshot, release & new pool",
+        "TGE 結算、快照、分配及新池",
+        "TGE精算・スナップショット・分配・新プール",
+        "TGE 정산·스냅샷·배분·새 풀"
+      ],
+      "target": "tge"
+    },
+    {
+      "id": "a-basics",
+      "source": "arena",
+      "sections": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        36
+      ],
+      "state": "demo",
+      "title": [
+        "Challenges, formats, lineups, timing & lobby",
+        "挑戰、形式、陣容、時間及大廳",
+        "挑戦・形式・メンバー・時刻・ロビー",
+        "도전·형식·명단·시간·로비"
+      ],
+      "target": "arena"
+    },
+    {
+      "id": "a-scoring",
+      "source": "arena",
+      "sections": [
+        8,
+        9,
+        10
+      ],
+      "state": "demo",
+      "title": [
+        "Volume, PnL, trades, Best of 3 & market scope",
+        "交易量、PnL、筆數、三項綜合及市場",
+        "取引高・PnL・約定数・Best of 3・市場",
+        "거래량·PnL·체결·Best of 3·시장"
+      ],
+      "target": "arena"
+    },
+    {
+      "id": "a-filtering",
+      "source": "arena",
+      "sections": [
+        8,
+        9,
+        26,
+        34
+      ],
+      "state": "integration",
+      "title": [
+        "Execution risk filters, position / mark snapshots & catalog",
+        "成交風控、持倉／標價快照及市場目錄",
+        "約定リスク・ポジション/価格スナップショット・市場一覧",
+        "체결 위험·포지션/가격 스냅샷·시장 목록"
+      ],
+      "target": "rules"
+    },
+    {
+      "id": "a-payout",
+      "source": "arena",
+      "sections": [
+        12,
+        13,
+        14
+      ],
+      "state": "demo",
+      "title": [
+        "5% net-fee pool, GP stakes & metric weights",
+        "5% 淨費用獎池、GP 押注及權重",
+        "5%純手数料プール・GPステーク・比率",
+        "5% 순수수료 풀·GP 스테이크·비율"
+      ],
+      "target": "arena"
+    },
+    {
+      "id": "a-reserve",
+      "source": "arena",
+      "sections": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        23
+      ],
+      "state": "demo",
+      "title": [
+        "Reserve, NAV, units, tenure & private claim estimates",
+        "儲備、NAV、單位、年資及私人估算",
+        "積立・NAV・持分・在籍・個人試算",
+        "적립·NAV·지분·재직·개인 추정"
+      ],
+      "target": "reserve"
+    },
+    {
+      "id": "a-exit",
+      "source": "arena",
+      "sections": [
+        20,
+        21,
+        22
+      ],
+      "state": "demo",
+      "title": [
+        "Departure compensation & active-battle locks",
+        "離隊補償及對戰期間鎖定",
+        "退会補償・対戦中ロック",
+        "탈퇴 보상·대전 중 잠금"
+      ],
+      "target": "members"
+    },
+    {
+      "id": "a-tge",
+      "source": "arena",
+      "sections": [
+        24
+      ],
+      "state": "demo",
+      "title": [
+        "TGE freeze, immutable snapshot & post-TGE reserve",
+        "TGE 暫停、固定快照及新儲備",
+        "TGE停止・固定スナップショット・新積立",
+        "TGE 중지·고정 스냅샷·새 적립"
+      ],
+      "target": "tge"
+    },
+    {
+      "id": "a-weekly",
+      "source": "arena",
+      "sections": [
+        25,
+        26,
+        27
+      ],
+      "state": "demo",
+      "title": [
+        "Weekly priority, conflict cancellation & lifecycle states",
+        "每週戰優先、衝突取消及狀態",
+        "週間対戦優先・競合取消・状態遷移",
+        "주간 대전 우선·충돌 취소·상태 전이"
+      ],
+      "target": "arena"
+    },
+    {
+      "id": "a-ranking",
+      "source": "arena",
+      "sections": [
+        28,
+        29
+      ],
+      "state": "demo",
+      "title": [
+        "Arena ranking, streaks, upset & season honours",
+        "Arena 排名、連勝、逆襲及賽季榮譽",
+        "Arena順位・連勝・番狂わせ・シーズン栄誉",
+        "Arena 순위·연승·이변·시즌 명예"
+      ],
+      "target": "arena-rank"
+    },
+    {
+      "id": "a-tasks",
+      "source": "arena",
+      "sections": [
+        30
+      ],
+      "state": "demo",
+      "title": [
+        "Seven integrated weekly Arena task types",
+        "七種整合式每週 Arena 任務",
+        "統合された7種の週次Arenaミッション",
+        "통합 주간 Arena 임무 7종"
+      ],
+      "target": "overview"
+    },
+    {
+      "id": "a-detail",
+      "source": "arena",
+      "sections": [
+        31
+      ],
+      "state": "demo",
+      "title": [
+        "Battle detail, contribution rank & scoring evidence",
+        "對戰詳情、貢獻排名及計分依據",
+        "対戦詳細・貢献順位・集計根拠",
+        "대전 상세·기여 순위·집계 근거"
+      ],
+      "target": "arena"
+    },
+    {
+      "id": "a-notices",
+      "source": "arena",
+      "sections": [
+        32
+      ],
+      "state": "demo",
+      "title": [
+        "Timed, lineup, lead-change & reward notifications",
+        "倒數、陣容、領先及獎勵通知",
+        "時刻・メンバー・リード変更・報酬通知",
+        "시간·명단·선두 변경·보상 알림"
+      ],
+      "target": "notifications"
+    },
+    {
+      "id": "a-share",
+      "source": "arena",
+      "sections": [
+        33
+      ],
+      "state": "demo",
+      "title": [
+        "Challenge / Live / Result cards, MVP & Rematch",
+        "挑戰／即時／結果卡、MVP 及再戰",
+        "挑戦/ライブ/結果カード・MVP・再戦",
+        "도전/라이브/결과 카드·MVP·재대전"
+      ],
+      "target": "arena"
+    },
+    {
+      "id": "a-spotlights",
+      "source": "arena",
+      "sections": [
+        33
+      ],
+      "state": "planned",
+      "title": [
+        "Comeback and campaign spotlights need verified history",
+        "逆轉及宣傳焦點須有核實歷史",
+        "逆転・キャンペーン特集には検証履歴が必要",
+        "역전·캠페인 특집은 검증 이력 필요"
+      ],
+      "target": "arena"
+    },
+    {
+      "id": "a-excluded",
+      "source": "arena",
+      "sections": [
+        35
+      ],
+      "state": "excluded",
+      "title": [
+        "No betting, USDT stakes, counteroffers or custom metrics",
+        "不開投注、USDT 押注、還價或自訂指標",
+        "賭け・USDTステーク・再提案・任意指標は除外",
+        "베팅·USDT 스테이크·재제안·임의 지표 제외"
+      ],
+      "target": "rules"
+    },
+    {
+      "id": "m-roles",
+      "source": "management",
+      "sections": [
+        1
+      ],
+      "state": "demo",
+      "title": [
+        "Leader, deputy and member permission matrix",
+        "會長、副會長及成員權限矩陣",
+        "リーダー・副長・メンバー権限",
+        "길드장·부길드장·멤버 권한"
+      ],
+      "target": "manage"
+    },
+    {
+      "id": "m-admin",
+      "source": "management",
+      "sections": [
+        2
+      ],
+      "state": "demo",
+      "title": [
+        "Management overview, review, crew, profile & audit",
+        "營運總覽、審批、成員、資料及紀錄",
+        "運営概要・審査・メンバー・情報・監査",
+        "운영 현황·심사·멤버·정보·감사"
+      ],
+      "target": "manage"
+    },
+    {
+      "id": "m-structure",
+      "source": "management",
+      "sections": [
+        3
+      ],
+      "state": "demo",
+      "title": [
+        "Page hierarchy with permanent Missions and mobile drawer",
+        "頁面架構、常置任務及手機隱藏列",
+        "ページ階層・常設ミッション・モバイルドロワー",
+        "페이지 구조·상시 임무·모바일 서랍"
+      ],
+      "target": "overview"
+    },
+    {
+      "id": "m-phase",
+      "source": "management",
+      "sections": [
+        4
+      ],
+      "state": "planned",
+      "title": [
+        "Optional Vault, templates and high-tier modules",
+        "可選 Vault、模板及高段位模組",
+        "任意Vault・テンプレート・上位機能",
+        "선택 Vault·템플릿·상위 기능"
+      ],
+      "target": "progression"
+    }
+  ]
+}

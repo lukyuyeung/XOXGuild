@@ -1,0 +1,10 @@
+{
+  "name": "xox-guild-prototype-checks",
+  "private": true,
+  "scripts": {
+    "test": "node pdf-completion.cjs && node arena-pdf.cjs && node personal-wallet.cjs && node community-dock.cjs && node settlement-center.cjs && node guild-settings.cjs && node membership-sync.cjs && node demo-reset.cjs && node chat-regression.cjs && node copy-regression.cjs && node arena-regression.cjs && node join-regression.cjs && node guild-season.cjs && node guild-ops.cjs && node guild-honours.cjs && node guild-discovery.cjs && node guild-navigation.cjs && node guild-trade.cjs && node guild-participation.cjs && node guild-density.cjs && node product-upgrade.cjs && node demo-startup.cjs && node guild-season-design.cjs && node guild-growth.cjs && node season-pass.cjs && node visual-system.cjs && node journey-polish.cjs && node l-community-wars.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "30.1.3"
+  }
+}

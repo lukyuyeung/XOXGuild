@@ -1,0 +1,7 @@
+# Dialog polish — v150
+
+Primary action remains each dialog's existing task; Close is a safe secondary action. Preserve Home navy #102131/#07121d, titanium #718b9b, ice #b1d4e3 and champagne focus #d7c297. No new artwork. Manrope title at1.25rem and Inter controls at.875rem, unitless line height. Desktop dialogs remain bounded; phone uses viewport/safe-area margins, wrapping titles and minimum44px controls. Personal rewards keep their established independently scrolling list and existing no-page-movement behavior. Common dialog and milestone long content scroll internally with visible close controls.
+
+Use native showModal/Esc/focus containment; name each dialog from its existing heading. Native invoker focus return remains authoritative; only a replaced/disconnected trigger needs a matching new trigger fallback. Same-route scroll restoration must not override navigation or the existing nested rewards popup handler. Preserve cinematic opening, protected tutorial and transactional confirmation logic. Existing personal reward body-lock behavior is retained because the user specifically required the underlying page not move; this is an existing exception to the new guide's root-lock recommendation, not newly generalized to other dialogs.
+
+Calendar: reduce repeating window/assigned text to start or visible-month boundary; retain day event dots, full accessible event labels, selected-day details and existing schedule/resource rules.
