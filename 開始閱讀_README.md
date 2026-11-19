@@ -1,6 +1,6 @@
-# 最新指定快照：v150
+# 最新完整快照：v152
 
-**請先讀 [Current_2026-11-19_v150/CONTINUE_HERE.md](Current_2026-11-19_v150/CONTINUE_HERE.md)。** 完整程式與素材在該資料夾；本頁以下保留原始交接包的歷史說明。
+**請先讀 [Current_2026-11-19_v152/CONTINUE_HERE.md](Current_2026-11-19_v152/CONTINUE_HERE.md)。** 全部程式與素材在該資料夾；[v150 快照](Current_2026-11-19_v150/)繼續完整保留。本頁以下為原始交接包的歷史說明。
 
 ---
 

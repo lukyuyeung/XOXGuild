@@ -1,0 +1,2 @@
+/* Fit actual same-origin components; do not change active demo selection. */
+for(const frame of document.querySelectorAll('iframe'))frame.addEventListener('load',()=>{const doc=frame.contentDocument,main=doc?.querySelector('.gb-showcase');if(!main)return;let observer;const fit=()=>{frame.style.height=Math.ceil(main.getBoundingClientRect().height+16)+'px'};fit();doc.fonts?.ready.then(fit);if(window.ResizeObserver){observer=new ResizeObserver(fit);observer.observe(main)}frame.addEventListener('load',()=>observer?.disconnect(),{once:true})});

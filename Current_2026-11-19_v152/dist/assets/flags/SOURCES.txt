@@ -1,0 +1,3 @@
+Country and region flags: SVG files retained from https://github.com/hampusborgos/country-flags/tree/main/svg
+Fetched via connected GitHub on 2026-11-05. Each file preserves its source viewBox and native proportions; no AI redraw or emoji representation is used.
+File names use lower-case ISO country/region codes. Global and None are interface options, not national flags.

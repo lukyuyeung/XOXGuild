@@ -1,0 +1,71 @@
+.depth-card.depth-card{padding: 20px 24px 18px; border: 1px solid #7893a466; border-radius: 12px; background: linear-gradient(180deg,#07121d99,#0b2032aa),url('assets/battle-b-background.png') center/cover; box-shadow: inset 0 1px #d3e7ef17; overflow: hidden;}
+.depth-card .depth-header{display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #71899b44;}
+.depth-card .depth-header h2{font: 650 22px/1.3 Manrope,system-ui,sans-serif; letter-spacing: -.025em; margin: 0 0 5px;}
+.depth-card .depth-header>div>span{font-size:0.75rem; color: #adc4d3; line-height: 1.5;}
+.depth-card .depth-clock{display: flex; flex-direction: column; align-items: flex-end; flex: none; gap: 3px;}
+.depth-card .depth-clock .clock-value{font: 550 23px/1.2 Manrope,system-ui,sans-serif; color: #d3e5ef; font-variant-numeric: tabular-nums; letter-spacing: .04em;}
+.depth-card .depth-identities{display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; padding: 18px 0 0;}
+.depth-card .depth-identities>div{display: flex; justify-content: center; align-items: center; gap: 7px; min-width: 0;}
+.depth-card .depth-identities h3{font: 550 15px/1.4 Manrope,system-ui,sans-serif; margin: 0; overflow-wrap: anywhere; text-align: center;}
+.depth-card .guild-marker{width: 4px; height: 16px; border-radius: 1px; background: #b1d4e3; flex: none;}
+.depth-card .marker-hanoi{background: #d7c297;}
+.depth-card .marker-alpha{background: #718b9b;}
+.depth-card .depth-field{position: relative; isolation: isolate; height: clamp(170px,34vw,260px); margin: 8px -8px 0;}
+.depth-card .depth-pool{position: absolute; left: 15%; right: 15%; top: 7px; text-align: center; z-index: 4; pointer-events: none;}
+.depth-card .depth-pool>span{display: block; font-size:0.75rem; line-height: 1.6; letter-spacing: .025em; color: #bfced9;}
+.depth-card .depth-pool strong{display: block; margin-top: 1px; font: 700 40px/1.15 Manrope,system-ui,sans-serif; letter-spacing: -.035em; color: #e2cda1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 20px #d1b77d18;}
+.depth-card .depth-pool small{font: 400 19px/1.4 Manrope,system-ui,sans-serif; letter-spacing: 0;}
+.depth-card .depth-ship{position: absolute; display: block; height: auto; object-fit: contain; filter: drop-shadow(0 7px 9px #020b1460); pointer-events: none;}
+.depth-card .ship-left{left: 0; bottom: 5%; width: 40%; transform: scaleX(-1); z-index: 3;}
+.depth-card .ship-right{right: 0; bottom: 5%; width: 40%; z-index: 3;}
+.depth-card .ship-far{width: 27%; max-height: 47%; left: 50%; top: 32%; transform: translateX(-50%); opacity: .91; z-index: 1;}
+.depth-card .depth-crossfire{position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; pointer-events: none;}
+.depth-card .depth-crossfire path{fill: none; stroke: url('#ice'); stroke-width: 1.2;}
+.depth-card .depth-crossfire circle{fill: #d7c297; opacity: .65;}
+.depth-card .depth-volumes{padding-top: 5px;}
+.depth-card .depth-volumes>h3{font-size:0.8125rem; line-height: 1.5; font-weight: 400; color: #b7cbd9; margin: 0 0 10px; display: flex; justify-content: space-between; gap: 12px;}
+.depth-card .depth-volumes>h3>span{font-size:0.75rem; color: #8fa9bd;}
+.depth-card .depth-volumes dl{display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 0;}
+.depth-card .depth-volumes dl>div{display: flex; flex-direction: column; min-width: 0;}
+.depth-card .depth-volumes dt{font-size:0.75rem; line-height: 1.5; color: #a6bdcc; overflow-wrap: anywhere;}
+.depth-card .depth-volumes dd{margin: 4px 0 8px; font: 600 23px/1.3 Manrope,system-ui,sans-serif; font-variant-numeric: tabular-nums;}
+.depth-card .depth-lead{font-size:0.75rem; line-height: 1.6; color: #c3d5e1; margin: 12px 0 0;}
+.depth-card .depth-lead span{color: #a4bdcc; margin-inline-start: 8px;}
+.depth-card .depth-actions{display: flex; justify-content: flex-end; margin-top: 4px;}
+.depth-card .depth-action{display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size:0.875rem;}
+.depth-card .depth-contribution{border-top: 1px solid #71899b44; padding-top: 16px; margin-top: 4px;}
+.depth-card .depth-contribution h3{font-size:0.875rem; line-height: 1.5; font-weight: 500; color: #b8cddc; margin: 0;}
+.depth-card .depth-contribution dl{display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 12px 0 0;}
+.depth-card .depth-contribution dl>div{min-width: 0; display: flex; flex-direction: column; gap: 4px;}
+.depth-card .depth-contribution dt{font-size:0.75rem; line-height: 1.5; color: #91aec2; overflow-wrap: anywhere;}
+.depth-card .depth-contribution dd{order: -1; font: 500 24px/1.3 Manrope,system-ui,sans-serif; font-variant-numeric: tabular-nums; margin: 0;}
+@media (max-width:520px) {.depth-card.depth-card{padding: 14px 12px; border-radius: 11px;}
+.depth-card .depth-header{gap: 8px; padding-bottom: 12px;}
+.depth-card .depth-header h2{font-size: 17px;}
+.depth-card .depth-clock .clock-value{font-size: 18px;}
+.depth-card .depth-identities{gap: 8px; padding-top: 14px; align-items: start;}
+.depth-card .depth-identities>div{gap: 5px;}
+.depth-card .depth-identities h3{font-size:0.8125rem; line-height: 1.5;}
+.depth-card .guild-marker{width: 3px; height: 14px;}
+.depth-card .depth-field{height: 170px; margin-top: 6px;}
+.depth-card .depth-pool{top: 5px;}
+.depth-card .depth-pool>span{font-size:0.75rem;}
+.depth-card .depth-pool strong{font-size: 32px;}
+.depth-card .depth-pool small{font-size:1rem;}
+.depth-card .ship-far{top: 35%; width: 28%;}
+.depth-card .ship-left,.depth-card .ship-right{bottom: 6%; width: 41%;}
+.depth-card .depth-volumes dl{gap: 10px;}
+.depth-card .depth-volumes dd{font-size: 20px;}
+.depth-card .depth-volumes dt{font-size:0.75rem;}
+.depth-card .depth-lead span{display: block; margin-inline-start: 0;}
+.depth-card .depth-contribution{padding-top: 13px;}
+.depth-card .depth-contribution dd{font-size: 21px;}
+.depth-card .depth-contribution dl{gap: 12px;}}
+/* Live three-way pressure shares stay at their source values; canvas adds only light. */
+.depth-card{container-type:inline-size}.depth-card .depth-team{display:flex;flex-direction:row;align-items:center;gap:7px;justify-content:center}.depth-card .depth-team :is(h2,h3){font:550 15px/1.45 Manrope,system-ui,sans-serif;overflow-wrap:anywhere;margin:0;min-width:0;text-align:start}.depth-card .depth-team .rank-emblem{--emblem-size:34px;width:34px;height:34px;flex:none}.depth-card .gb-pressure-track{display:flex;position:relative;isolation:isolate;height:30px;border:1px solid #718b9b55;border-radius:20px;margin-top:10px;background:#08121ce0}.depth-card .gb-pressure-track>span{display:block;height:100%;min-width:0;opacity:.78}.depth-card .gb-pressure-0{background:linear-gradient(90deg,#183d60,#446d87);border-radius:20px 0 0 20px}.depth-card .gb-pressure-1{background:linear-gradient(90deg,#6d614d,#8e7b60)}.depth-card .gb-pressure-2{background:linear-gradient(90deg,#516878,#354957);border-radius:0 20px 20px 0}.depth-card .gb-depth-fx{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}.depth-card .gb-pressure-fx{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}.depth-card .gb-static-crossfire{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.25}.gb-static-crossfire>i{position:absolute;left:28%;top:74%;width:22%;height:1px;background:linear-gradient(90deg,transparent,#b1d4e3,transparent);transform:rotate(-12deg);transform-origin:left}.gb-static-crossfire>i:nth-child(2){left:50%;top:69%;width:22%;transform:rotate(12deg)}.gb-static-crossfire>i:nth-child(3){left:50%;top:60%;width:1px;height:14%;transform:none;background:linear-gradient(transparent,#d7c297,transparent)}.depth-card:not([data-gb-fx=live]) .gb-static-crossfire{display:none}.depth-card .depth-field .ship-far{max-height:45%;top:34%;width:25%;filter:brightness(.88) drop-shadow(0 4px 8px #020b1499)}.depth-card .depth-volumes dd{font-variant-numeric:tabular-nums}.depth-card .depth-actions .depth-action{color:#b1d4e3;min-height:44px}.depth-card .depth-header time{font-variant-numeric:tabular-nums}.depth-card a:focus-visible,.gb-open-demo:focus-visible{outline:2px solid #b1d4e3;outline-offset:3px}.depth-card .depth-lead{overflow-wrap:anywhere}
+@container(max-width:480px){.depth-card .depth-header{gap:8px;padding:0 0 12px}.depth-card .depth-header :is(h1,h2){font-size:17px}.depth-card .depth-clock .clock-value{font-size:18px}.depth-card .depth-identities{gap:8px;padding-top:14px;align-items:start}.depth-card .depth-team{flex-direction:column;gap:4px}.depth-card .depth-team .rank-emblem{--emblem-size:28px;width:28px;height:28px}.depth-card .depth-team :is(h2,h3){font-size:0.8125rem;text-align:center}.depth-card .depth-field{height:170px;margin-top:6px}.depth-card .depth-pool>span{font-size:0.75rem}.depth-card .depth-pool strong{font-size:32px}.depth-card .depth-pool small{font-size:1rem}.depth-card .depth-volumes dl{gap:10px}.depth-card .depth-volumes dd{font-size:20px}.depth-card .depth-volumes dt{font-size:0.75rem}.depth-card .depth-clock>span{font-size:0.75rem}.depth-card .gb-pressure-track{height:28px}}
+body:has(#app[data-visual-page=battle-showcase]){background:#07121d url('assets/starmap-depth.png') center top/cover;min-width:0}.gb-showcase{width:100%;max-width:760px;margin:0 auto;padding:0 8px 8px;min-width:0}.gb-showcase>.depth-card{margin:0}.gb-showcase .compact-battle{margin-bottom:0}.gb-open-demo{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;color:#b1d4e3;font-size:0.8125rem;text-decoration:none}.gb-showcase .depth-actions{display:none}
+@media(prefers-reduced-motion:reduce){.depth-card .gb-depth-fx,.depth-card .gb-pressure-fx{display:none}.depth-card .gb-static-crossfire{opacity:.15}}
+.depth-card>.depth-header{padding:0 0 14px;gap:16px;align-items:center}.depth-card>.depth-header :is(h1,h2){font:650 22px/1.3 Manrope,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 5px}.depth-card>.depth-actions{display:flex;justify-content:flex-end;padding:4px 0 0;gap:12px}.depth-card>.depth-header .depth-clock{font-size:0.75rem}.depth-card .depth-field .depth-pool strong{margin:1px 0 0}.depth-card .depth-volumes>h3{margin:0 0 10px}
+@container(max-width:480px){.depth-card>.depth-header{gap:8px;padding-bottom:12px}.depth-card>.depth-header :is(h1,h2){font-size:17px}}
+.depth-card .depth-team>.rank-emblem{margin:0}

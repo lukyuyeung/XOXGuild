@@ -1,0 +1,6 @@
+/* Presentation-only page markers and accurate global navigation selection. */
+function vdMarkPage(){const hash=location.hash.split('?')[0]||'#/',route=guildRoute();app.dataset.visualPage=hash==='#/'?'home':route?'guild':hash==='#/battle/weekly'?'battle':hash==='#/rankings'?'rankings':'other';document.documentElement.dataset.visualSystem='xox-titanium'}
+function vdApply(){vdMarkPage();const hash=location.hash.split('?')[0]||'#/',target=hash==='#/rankings'?'#/rankings':hash.includes('/arena')?'arena':hash.startsWith('#/my-guild')?'#/my-guild':hash==='#/'||hash.startsWith('#/guild/')?'#/':null;document.querySelectorAll('.site-header .mainnav>.nav').forEach(link=>{const href=link.getAttribute('href'),active=target==='arena'?href.includes('/arena'):href===target;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});const create=document.querySelector('.site-header .tools>a[href="#/create/1"]');if(create){create.setAttribute('aria-label',t('create'));create.title=t('create')}}
+const vdRenderBase=render;render=function(){vdMarkPage();vdRenderBase();vdApply()};
+const vdDetailBase=detailBattlePage;detailBattlePage=function(){vdMarkPage();vdDetailBase();vdApply()};
+xoxInitialRender();
