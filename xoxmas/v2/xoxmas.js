@@ -5,7 +5,7 @@ const giftArt = ['gift-0.png', 'gift-1.png', 'gift-2.png', 'gift-3.png', 'gift-4
 const giftArtVersions = [2, 2, 2, 3, 3];
 const rewards = [
  ['VIP 永久保級','升級後，手續費永久減免','即使暫停交易，也能保留\n已達到的 VIP 等級及優惠費率。'],
- ['20% Bonus Credit','最高加送 5,000 USDT 保證金','入金滿 1,000 USDT 即享 20% 加成。\n不可提取，提款時按比例扣減。'],
+ ['20% Bonus Credit','最高加送 5,000 USDT 保證金','入金滿 1,000 USDT 即享 20% 加成，僅作保證金，不可提取。\n不可提取，提款時按比例扣減。'],
  ['10 USDT 體驗金','可獨立使用，也可搭配本金','可用 10 USDT 直接開倉，\n或加上自有資金提高開倉金額。'],
  ['5 USDT 體驗券','一張券包辦全部開倉保證金','開倉時選用體驗券，\n無需使用自己的資金。'],
  ['XOX Rewind','返還手續費差額的 150%','按活動最終 VIP 費率重算。\n每多付 10 USDT，返還 15 USDT。']
@@ -29,13 +29,40 @@ function openDialog(dialog, trigger) {
 }
 
 const details=[
-['升級後，每筆交易都可按新等級享受優惠費率。','VIP 0 → VIP 7','即使一個月沒有交易，也會保留 VIP 7。實際費率視市場及掛單或吃單而定。','活動期間每 1 USD 合資格交易量獲 2 VIP XP，已累積的有效 XP 永久保留。'],
-['入金滿 1,000 USDT 即享 20% 加成。','1,000 入金 ＋ 200 加成','可用保證金合計 1,200 USDT。入金 25,000 USDT 即達加成上限 5,000 USDT。','加成只可作保證金，不可提取。中途提款按比例扣減加成。'],
-['可單獨開倉，也可加入自己的資金。','10 體驗金 ＋ 20 自有資金','合計可用 30 USDT 作保證金。體驗金亦可抵扣交易虧損或費用，最多 10 USDT。','新戶首筆體驗交易寶箱與 VIP 升級盲盒分開計算。'],
-['無需入金。每張券提供固定 5 USDT 保證金，不能加入自有資金。','5 USDT × 10 倍槓桿','以 10 倍槓桿為例，可開立價值 50 USDT 的倉位。50 USDT 是倉位價值，並非獎金。','槓桿會放大損益。若要自行增加保證金，可選用 10 USDT 體驗金。'],
-['活動期間新開戶並至少升一級，即可按期末核實等級回算合資格成交。','VIP 0 → VIP 7','從開戶至活動截止，逐筆按原市場及 Maker／Taker 身分，以 VIP 7 費率重算，包括觸發升級的成交。','只計多付的手續費差額，經核實後按階段解鎖。']
+['即使暫停交易，也能保留已達到的 VIP 等級與優惠費率。','VIP 0 → VIP 7','費率依市場及掛單或吃單而定。','活動期間每 1 USD 有效交易量獲 2 VIP XP，永久累積。'],
+['入金滿 1,000 USDT 即享 20% 加成，僅作保證金，不可提取。','1,000 入金 ＋ 200 加成','可用保證金合計 1,200 USDT。入金 25,000 USDT 即達加成上限 5,000 USDT。','加成只可作保證金，不可提取。中途提款按比例扣減加成。'],
+['可單獨開倉，也可搭配自有資金，最多抵扣 10 USDT 虧損或費用。','10 體驗金 ＋ 20 自有資金','合計可用 30 USDT 作保證金。體驗金亦可抵扣交易虧損或費用，最多 10 USDT。','新戶首筆體驗交易寶箱與 VIP 升級盲盒分開計算。'],
+['無需入金。每張券提供固定 5 USDT 保證金，不能加入自有資金。','5 USDT × 10 倍槓桿','50 USDT 是倉位價值，並非獎金。','槓桿會放大損益。若要加入本金，可選 10 USDT 體驗金。'],
+['活動期間新開戶並至少升一級，即可按期末核實等級回算合資格成交。','VIP 0 → VIP 7','從開戶至活動截止，逐筆依原市場及掛單或吃單身分按 VIP 7 費率重算，包括升級當筆。','核實後分階段解鎖。']
 ];
-const gifts = rewards.map(([title, value, copy], index) => {
+const examples = [
+  ['保級示例','VIP 0 → VIP 7','暫停交易一個月','保留 VIP 7','再交易時沿用 VIP 7 費率'],
+  ['入金示例','1,000 USDT','20% 加成','+200 USDT','可用保證金 1,200 USDT'],
+  ['混合開倉','10 USDT 體驗金','加入自有資金','+20 USDT','共 30 USDT 開倉保證金'],
+  ['槓桿示例','5 USDT 體驗券','選用槓桿','10 倍','倉位價值 50 USDT'],
+  ['手續費回算','VIP 0 → VIP 7','升級期間實付','100 USDT','按 VIP 7 重算','80 USDT','多付差額','20 USDT','20 × 150% ＝ 30 USDT 返還']
+];
+const exampleButton = document.querySelector('#example');
+function showExample(index, expanded) {
+  const [title,value]=rewards[index];
+  const [lead,,explain,note]=details[index];
+  const [kind,headline,...rows]=examples[index];
+  const result=rows.pop();
+  const terms=document.querySelector('#terms');
+  terms.innerHTML='<small>'+kind+'</small><h3>'+headline+'</h3><dl>'+rows.map((s,i)=>i%2?'<dd>'+s+'</dd>':'<dt>'+s+'</dt>').join('')+'</dl><b>'+result+'</b>';
+  terms.hidden=!expanded;
+  rewardArt.hidden=expanded;
+  benefit.classList.toggle('expanded',expanded);
+  exampleButton.setAttribute('aria-expanded',expanded);
+  exampleButton.textContent=expanded?'返回介紹':index===4?'返還試算':'查看示例';
+  document.querySelector('#benefit-title').textContent=title;
+  document.querySelector('#benefit-value').textContent=value;
+  document.querySelector('#benefit-copy').textContent=expanded?explain+' '+note:lead;
+  document.querySelector('#vip-link').hidden=!(expanded && index===0);
+  benefit.querySelector('.gift-scroll').scrollTop=0;
+}
+exampleButton.onclick=()=>showExample(selected,!benefit.classList.contains('expanded'));
+const gifts = rewards.map(([title], index) => {
   const button = document.createElement('button');
   button.className = 'gift gift-' + index;
   button.setAttribute('aria-label', '拆開禮物：' + title);
@@ -45,13 +72,7 @@ const gifts = rewards.map(([title, value, copy], index) => {
   button.addEventListener('click', () => {
     selected = index;
     rewardArt.src = badgeSrc(index);
-    document.querySelector('#benefit-title').textContent = title;
-    document.querySelector('#benefit-value').textContent = value;
-    document.querySelector('#benefit-copy').textContent = copy;
-    const [lead,example,explain,note]=details[index];
-    document.querySelector('#benefit-copy').textContent=lead;
-    document.querySelector('#terms').innerHTML='<article><small>計算示例</small><h3>'+example+'</h3>'+ (index===4?'<dl><dt>升級過程中實付</dt><dd>100 USDT</dd><dt>按 VIP 7 重算</dt><dd>80 USDT</dd><dt>多付差額</dt><dd>20 USDT</dd></dl><b>20 × 150% ＝ 30 USDT 返還</b>':'')+'<p>'+explain+'</p></article><p>'+note+'</p>'+(index===0?'<a href="pools.html#vip-0">預覽 VIP 獎池 ›</a>':'');
-    if(index===0)document.querySelector('#terms small').textContent='保級示例';
+    showExample(index,false);
     collect.textContent = opened.has(index) ? '返回' : '收下禮物';
     openDialog(benefit, button);benefit.querySelector(".gift-scroll").scrollTop=0;
   });

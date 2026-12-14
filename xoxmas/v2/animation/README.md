@@ -21,3 +21,7 @@ reveal.html 以邀請青銅獎池說明金額揭曉方式，沒有抽獎服務�
 ```sh
 ./render 1 fixed bronze | ffmpeg -f rawvideo -pixel_format rgb24 -s 1080x1080 -i - -frames:v 1 -quality 95 ../bronze.webp
 ```
+
+## 邀請系列
+
+執行 `bash animation/series.sh` 重新產生七款靜態圖及兩秒無縫循環 WebP。材質索引 0 至 6 依次為青銅、白銀、黃金、白金、鑽石、傳說及 XOX。獎池資料的順序相反。僅內部螺旋及微粒運動，支架、相機與商標沿用相同模型。

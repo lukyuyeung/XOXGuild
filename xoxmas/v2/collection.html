@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>邀請活動 · Capsule 圖鑑</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #010815;
+      font:
+        15px Arial,
+        "PingFang TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      color: #f5faff;
+    }
+    main {
+      width: min(100%, 440px, max(320px, 56.34svh));
+      min-height: 100svh;
+      margin: auto;
+      padding: 20px 4% 24px;
+      padding-inline: min(4vw, 17px);
+      background:
+        radial-gradient(ellipse at 85% 2%, #0c3470, transparent 49%), #05132b;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header img {
+      width: 33%;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    header a {
+      padding: 12px 0;
+      color: #b3d8ff;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 17px 0 6px;
+    }
+    p {
+      color: #a5c5e7;
+      margin: 0 0 18px;
+      font-size: 14px;
+    }
+    #cabinet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    #cabinet a {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 18px;
+      padding: 6px 4px 13px;
+      min-width: 0;
+      background: radial-gradient(
+        ellipse at 50% 28%,
+        color-mix(in srgb, var(--tone) 24%, #071729),
+        #091b35 72%
+      );
+      border: 1px solid color-mix(in srgb, var(--tone) 42%, #152441);
+    }
+    #cabinet img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      mask-image: radial-gradient(circle closest-side, black 86%, transparent);
+      isolation: isolate;
+    }
+    strong {
+      font-size: 17px;
+    }
+    small {
+      display: block;
+      margin: 3px 0 7px;
+      color: var(--tone);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      font-size: 10px;
+    }
+    span {
+      color: #c8ddf3;
+      font-size: 13px;
+    }
+    #cabinet .final {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: 47% 1fr;
+      text-align: left;
+      padding: 0;
+      background:
+        radial-gradient(ellipse at 20% 55%, #0642a2, transparent 70%),
+        linear-gradient(110deg, #061026, #102655);
+    }
+    .final strong {
+      font-size: 23px;
+    }
+    .final small {
+      font-size: 11px;
+    }
+    .final b {
+      display: block;
+      color: #97e7ff;
+      margin-top: 10px;
+    }
+    #cabinet a:focus-visible,
+    #cabinet a:hover {
+      border-color: white;
+    }
+    footer {
+      padding: 18px 3px 0;
+      color: #8bcaff;
+      font-size: 14px;
+    }
+  </style>
+  <main>
+    <header>
+      <a href="race.html#invite">‹　邀請活動</a><img src="xox.png" alt="XOX" />
+    </header>
+    <h1>邀請獎勵 · Capsule 圖鑑</h1>
+    <p>點選任一款，查看獎品與獲獎機率。</p>
+    <div id="cabinet"></div>
+    <footer>
+      <a href="pools.html#invite-rank">排名獎勵 ›</a
+      ><a href="pools.html#invite-6">積分兌換獎池 ›</a>
+    </footer>
+  </main>
+  <script src="campaign-data.js"></script>
+  <script>
+    const materials = [
+      "BRONZE",
+      "SILVER",
+      "GOLD",
+      "PLATINUM",
+      "DIAMOND",
+      "LEGENDARY",
+      "XOX EXCLUSIVE",
+    ];
+    const shades = [
+      "#ffa565",
+      "#cadaee",
+      "#ffda5b",
+      "#63f6d4",
+      "#74ceff",
+      "#e9a5ff",
+      "#70cdff",
+    ];
+    document.querySelector("#cabinet").innerHTML = materials
+      .map((label, i) => {
+        const [, points] = prizes.boxes[6 - i];
+        return `<a style="--tone:${shades[i]}" class="${i === 6 ? "final" : ""}" href="pools.html#invite-${6 - i}"><img src="invite-${i}.webp" alt=""><div style="text-align:${i === 6 ? "left" : "center"}"><strong>${["青銅", "白銀", "黃金", "白金", "鑽石", "傳說", "XOX 盲盒"][i]}</strong><small>${label}</small><span>${i === 6 ? "邀請榜前三名限定" : points + " 分兌換"}</span>${i === 6 ? "<b>查看專屬獎池 ›</b>" : ""}</div></a>`;
+      })
+      .join("");
+  </script>
+</html>

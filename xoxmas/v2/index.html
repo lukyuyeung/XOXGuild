@@ -5,7 +5,7 @@
 <link rel="icon" href="../assets/xoxmas-v8/user-logo.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XOXMAS 2026–2027 跨年活動</title>
-<link rel="stylesheet" href="xoxmas.css?v=58">
+<link rel="stylesheet" href="xoxmas.css?v=59">
 <section class="launch" aria-label="XOXMAS 開場動畫">
   <button style="position:absolute;top:22px;right:22px;color:white;border:1px solid #ffffff77;background:#001537;border-radius:20px;padding:9px 16px;cursor:pointer">略過開場 ›</button>
   <div class="launch-stage"><canvas width="756" height="238" aria-label="XOX Logo 變成 XOXMAS"></canvas></div>
@@ -47,12 +47,23 @@
   </nav>
 </main>
 <dialog class="benefit" aria-labelledby="benefit-title" aria-describedby="benefit-value benefit-copy">
-  <button class="dismiss" aria-label="關閉" onclick="this.closest('dialog').close()">×</button><div class="gift-scroll"><div class="display-case"><img class="reward-art" alt=""></div>
+  <button class="dismiss" aria-label="關閉" onclick="this.closest('dialog').close()">×</button>
+  <div class="display-case">
+    <img class="reward-art" alt="">
+    <div id="terms" hidden></div>
+  </div>
   <div class="benefit-info">
-    <h2 id="benefit-title"></h2>
-    <strong id="benefit-value"></strong>
-    <p id="benefit-copy"></p>
-    <div id="terms"></div></div></div><button class="collect">收下禮物</button>
+    <div class="gift-scroll" tabindex="0">
+      <h2 id="benefit-title"></h2>
+      <strong id="benefit-value"></strong>
+      <p id="benefit-copy"></p>
+      <a href="pools.html#vip-0" id="vip-link" hidden>預覽 VIP 獎池 ›</a>
+    </div>
+    <div class="gift-actions">
+      <button id="example" aria-controls="terms" aria-expanded="false">查看示例</button>
+      <button class="collect">收下禮物</button>
+    </div>
+  </div>
 </dialog>
 <dialog class="guild" aria-labelledby="guild-title">
   <h2 id="guild-title">Guild 預告</h2>
@@ -60,5 +71,5 @@
   <form method="dialog"><button class="collect">返回</button></form>
 </dialog>
 <script>window.XOX_LOGO_TIMINGS=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30];</script>
-<script src="xoxmas.js?v=33" defer></script>
+<script src="xoxmas.js?v=34" defer></script>
 

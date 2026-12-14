@@ -211,7 +211,7 @@ function trade() {
 function invite() {
   return `<section class="summary"><div class="row"><div><small>可用邀請積分</small><strong>${11 - demo.spent} 分</strong></div>${btn("shop", "兌換盲盒")}</div>
 <div class="stats">${stat("邀請排名", "#15")}${stat("累積積分", "11 分")}${stat("有效邀請", "5 人")}</div>
-<div class="row">${btn("share", "邀請好友", "soft")}${btn("history", "兌換紀錄 ›", "link")}</div></section>${ranks("invite")}`;
+<div class="row">${btn("share", "邀請好友", "soft")}${btn("history", "兌換紀錄 ›", "link")}</div></section><a href="collection.html" class="pool-access">邀請 Capsule 圖鑑 <small>七款盲盒 ›</small></a>${ranks("invite")}`;
 }
 function guest() {
   return `<section class="guest">${art(0)}<h2>加入 XOXMAS 跨年活動</h2><p>請先註冊新的 XOX 帳戶。活動期間已開戶的交易者可直接登入。</p>

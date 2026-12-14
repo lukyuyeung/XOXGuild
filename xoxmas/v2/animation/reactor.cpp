@@ -3,13 +3,28 @@
 #include <algorithm>
 #include <cstdlib>
 using namespace std;
-constexpr int N=1080;
+#ifndef SIZE_PX
+#define SIZE_PX 1080
+#endif
+constexpr int N=SIZE_PX;
 constexpr float pi=3.14159265f,S=N/4.44f;
 struct C{float r,g,b; C operator+(C a)const{return{r+a.r,g+a.g,b+a.b};} C operator*(float a)const{return{a*r,a*g,a*b};}};
 C rgb[N*N];float Z[N*N];unsigned char logo[160][512][4],frame[N*N*3];
+int grade=0;
 bool coreOnly=false,bronze=false;
 float t,s,c,ca,sa,dy,P;
 C white={1,1,1},aqua={.15,.85,1},blue={.01,.24,1};
+// Metal, edge inlay, helix and glass absorption for each invitation tier.
+struct Finish { C metal, edge, light, glass; };
+const Finish finishes[]={
+ {{1,.534,.289},{1,.79,.42},{1,.683,.207},{1,.266,.015}},
+ {{.85,.91,1},{.73,.95,1},{.7,.94,1},{.17,.47,.83}},
+ {{1,.752,.19},{1,.94,.55},{1,.91,.34},{.97,.48,.009}},
+ {{.78,.89,.96},{.15,1,.83},{.09,1,.76},{.008,.58,.42}},
+ {{.45,.77,1},{.65,.98,1},{.36,.92,1},{.012,.26,1}},
+ {{.42,.20,.62},{1,.66,.17},{1,.48,1},{.55,.025,.89}},
+ {{.125,.175,.29},{.05,.56,1},{.10,.81,1},{.008,.16,1}}
+};
 float sq(float a){return a*a;}
 float bell(float a){return expf(-a*a);}
 float sat(float a){return min(1.f,max(0.f,a));}
@@ -54,12 +69,37 @@ void draw(int f){
    color=C{1,.534,.289}*(br+brushed)+C{.35,.49,.52}*sq(sat((br-.72)*1.45));
    if(y>1.385&&y<1.41&&!top)color=C{1,.79,.42}*(.7f+.37f*br);
  }
+ if(grade>0){
+   const auto &mtr=finishes[grade];
+   float angle=asinf(u), v=abs(y);
+   float facet=fabsf(remainderf(angle*7.0f+((v-1.3f)*5),1.f)-.05f);
+   float shine=bell((br-1.04f)*5)*.45f + .32f*bell((u+.61)*30);
+   float grain=.012f*sinf(890*y+3*cosf(u*27));
+   color=mtr.metal*(br+grain)+white*(shine*.65);
+   if(grade==4)color=color*(.64+facet*.85)+C{.45,.54,1}*(bell((facet-.42)*14)*.37);
+   if(grade>=5)color=color+white*(shine*.41)+mtr.edge*(.11*bell((u-.52)*12));
+   if(!top && m==0 && v>=1.30 && v<=1.53){
+     float groove=fabsf(v-1.414f);
+     if(grade==1 && groove<.012)color=mtr.edge*(br*.6);
+     if(grade==2 && groove<.044)color=C{.25,.105,.023}*(.8+br)+mtr.edge*bell(groove*98);
+     if(grade==3 && groove<.043)color=C{.034,.14,.18}+mtr.edge*(.55*bell(groove*65)+.4*bell((groove-.031)*191));
+     if(grade==4 && groove<.018)color=mtr.edge*(1.1+.4*br);
+     if(grade>=5 && (groove>.075 || fabsf(groove-.058)<.009))color=mtr.edge*(.55+br);
+     if(grade>=5 && groove<.05){
+       float d=fabsf(remainderf(angle*5.5f,1.f));
+       if(fabsf(d-.4+groove*8)<.065f)color=mtr.edge*(.73+br*.34);
+     }
+   }
+   if(grade>=5 && m==3)color=mtr.edge*(.34+.45*br);
+ }
  if(m==1)color=C{.091,.117,.18}*(.2+br);
  if(m==2)color=aqua*(.63+.28*P)+white*(.32*br);
  if(m==3)color=color*(.67+.11*sin(asinf(u)*156)+.1*sin(y*240));
  if(m==1&&top&&y>1.03&&y<1.05){color=C{.016,.105,.24}+blue*(.7*bell(h*1.6)+.27*bell((h-.64)*30))+aqua*(.64*bell((h-.79)*80)+.39*bell((h-.52)*78)+.55*bell(h*2));}
+ if(grade>0&&m==0&&top)color=finishes[grade].edge*(br*.95);
  if(m==4&&top){
  color=C{.055,.077,.126}*(.74+br*.63);
+ if(grade>0 && h>.89)color=color+finishes[grade].edge*(.86*bell((h-.95)*80));
  int l=(x+.656)*390,w=(z+.205)*390;
  if(l>=0&&l<512&&w>=0&&w<160){auto p=logo[w][l];float alpha=p[3]/255.f;color=color*(1-alpha)+C{p[0]/255.f,p[1]/255.f,p[2]/255.f}*alpha;}
  }
@@ -67,7 +107,7 @@ void draw(int f){
  rgb[k]=color;};
  if(abs(x)<.912){
  float z=-sqrtf(.912*.912-x*x),y=(v-z*s)/c;
- if(abs(y)<1.18){rgb[k]=(bronze?C{.21,.044,.009}:C{.012,.09,.25})+blue*(.25+.3*sq(x)+.16*cosf(14*x)+.19*P)+aqua*(.23*bell(x*3));Z[k]=z*c-y*s;}
+ if(abs(y)<1.18){rgb[k]=(bronze&&!grade?C{.21,.044,.009}:C{.012,.09,.25})+blue*(.25+.3*sq(x)+.16*cosf(14*x)+.19*P)+aqua*(.23*bell(x*3));Z[k]=z*c-y*s;}
  }
  for(int side:{-1,1}){
  auto ring=[&](float a,float b,float r,int m){if(side>0)solid(a,b,r,m);else solid(-b,-a,r,m);};
@@ -107,6 +147,7 @@ void draw(int f){
  float u=x-off,z=.57-(off>0?1:-1)*u*1.12,y=(v-z*s)/c;
  if(abs(u)<.063&&abs(y)<1.35&&z*c-y*s>Z[k]){
  rgb[k]=C{.59,.69,.84}*(.26+.54*bell(u*45)+.64*bell((u+.05)*152)-.22*bell((u-.044)*155));
+ if(grade>0)rgb[k]=rgb[k]*.48+finishes[grade].metal*(.35+.48*bell(u*47));
  if(abs(u)<.013&&abs(y)<.74)rgb[k]=aqua*(.4+.4*P);
  }}
  for(float sign:{-1.f,1.f}){
@@ -115,6 +156,7 @@ void draw(int f){
  if(y>.872&&y<1.48&&abs(u)<wid-.047*sat((.936-y)*16)){
  float b=abs(u)/wid;
  rgb[k]=C{.42,.49,.61}*(.44+.67*bell((b-.9)*14)+.32*bell((y-1.42)*26));
+ if(grade>=4)rgb[k]=finishes[grade].edge*(.4+.73*bell((b-.85)*11));
  if(b<.68&&y>.958&&y<1.41)rgb[k]=C{.04,.055,.085}*(1+b);
  if(b<.41&&y>1.035&&y<1.27)rgb[k]=C{.14,.55,.64}*(.79+.3*P);
  if(b<.33&&y>1.06&&y<1.245)rgb[k]=C{.48,1,1}*(.81+.38*P);
@@ -128,6 +170,9 @@ void draw(int f){
 int main(int argc,char**argv){
  coreOnly=argc>2;
  bronze=argc>3;
- if(bronze){aqua=C{1,.683,.207};blue=C{1,.266,.015};}
+ if(bronze){
+   grade=atoi(argv[3]); if(grade<0||grade>6)return 2;
+   aqua=finishes[grade].light;blue=finishes[grade].glass;
+ }
  fread(logo,1,sizeof logo,fopen("logo.bin","rb"));for(int f=0;f<atoi(argv[1]);f++)draw(f);
 }
