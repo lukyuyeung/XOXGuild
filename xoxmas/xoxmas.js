@@ -53,6 +53,12 @@ collect.addEventListener('click', () => {
     benefit.close();
     return;
   }
+  showGift(selected);
+  try { sessionStorage.xoxGifts = JSON.stringify([...opened]); } catch {}
+  benefit.close();
+});
+
+function showGift(selected) {
   opened.add(selected);
   const {button: gift} = gifts[selected];
   gift.classList.add('opened');
@@ -61,21 +67,17 @@ collect.addEventListener('click', () => {
   gift.lastElementChild.textContent = rewards[selected][0];
   gift.setAttribute('aria-label', '查看福利：' + rewards[selected][0]);
   count.value = '(' + opened.size + '/5)';
-  benefit.close();
-});
+}
+try {
+  for (const index of JSON.parse(sessionStorage.xoxGifts || '[]')) {
+    if (Number.isInteger(index) && gifts[index]) showGift(index);
+  }
+} catch {}
 
 document.querySelector('.window').addEventListener('click', event => {
   guild.querySelector('h2').textContent = 'Guild 预告';
   guild.querySelector('.preview-placeholder').textContent = 'Guild 预告正在按新风格重新制作。';
   openDialog(guild, event.currentTarget);
-});
-document.querySelectorAll('[data-new-activity]').forEach(button => {
-  button.addEventListener('click', event => {
-    event.preventDefault();
-    guild.querySelector('h2').textContent = button.classList.contains('trade') ? 'XOXMAS 活动' : '邀请活动';
-    guild.querySelector('.preview-placeholder').textContent = '新版活动内容待补充。';
-    openDialog(guild, button);
-  });
 });
 
 for (const dialog of [benefit, guild]) {
@@ -170,7 +172,7 @@ async function playGiftAnimation({data, assets}, cancelled) {
 
 async function runLaunch() {
   const launch = document.querySelector('.launch');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (location.hash === "#home" || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     launch.hidden = true;
     return;
   }
