@@ -7,6 +7,7 @@ constexpr int N=1080;
 constexpr float pi=3.14159265f,S=N/4.44f;
 struct C{float r,g,b; C operator+(C a)const{return{r+a.r,g+a.g,b+a.b};} C operator*(float a)const{return{a*r,a*g,a*b};}};
 C rgb[N*N];float Z[N*N];unsigned char logo[160][512][4],frame[N*N*3];
+bool coreOnly=false;
 float t,s,c,ca,sa,dy,P;
 C white={1,1,1},aqua={.15,.85,1},blue={.01,.24,1};
 float sq(float a){return a*a;}
@@ -29,7 +30,9 @@ float metal(float u,float y){
  return .17+.56*bell((a+.52)*2.7)+.32*bell((u-.5)*2)+.55*bell((a+.72)*15)+.47*bell((b-.24)*6)+.43*bell((u-.88)*20)-.19*bell((a+.22)*9)+.009*sin(y*450)+.008*sin(y*396);
 }
 void draw(int f){
- t=2*pi*(f%180)/180; s=.436+.025*sin(t);c=sqrt(1-s*s);ca=cos(.49+.021*cos(t));sa=sin(.49+.021*cos(t));dy=.07*sin(t);P=.5+.5*sin(t*2);
+ const int period=coreOnly?48:180;
+ const float spin=2*pi*(f%period)/period;
+ t=coreOnly?0.f:spin; s=.436+.025*sin(t);c=sqrt(1-s*s);ca=cos(.49+.021*cos(t));sa=sin(.49+.021*cos(t));dy=.07*sin(t);P=.5+.5*sin(t*2);
  for(int j=0;j<N;j++)for(int i=0;i<N;i++){
  int k=j*N+i;float X=(i-N*.5f)/S,Y=(j-N*.5f)/S-dy,x=X*ca+Y*sa,v=Y*ca-X*sa;
  float q=x*x+v*v;
@@ -70,12 +73,12 @@ void draw(int f){
  }
  }
  for(int i=0;i<170;i++){
- float a=i*2.39996+t*((i%3)-1),y=fmodf(i*.717+(1+i%3)*(f%180)/180.f,1.f)*2.18-1.09;
+ float a=i*2.39996+spin*((i%3)-1),y=fmodf(i*.717+(1+i%3)*(f%period)/float(period),1.f)*2.18-1.09;
  float r=.22+.55*fmodf(i*.9381,1.f);
- dot3(r*cos(a),y,r*sin(a),.008+.011*sq(sin(i*45.f+t)),aqua*(.6+.55*sq(sin(t*2+i))),true);
+ dot3(r*cos(a),y,r*sin(a),.008+.011*sq(sin(i*45.f+spin)),aqua*(.6+.55*sq(sin(spin*2+i))),true);
  }
  for(int side:{-1,1})for(int i=0;i<=620;i++){
- float y=i/280.f-1.107,a=y*4.46+t;
+ float y=i/280.f-1.107,a=y*4.46+spin;
  float x=.46*side*cosf(a),z=.46*side*sinf(a);
  dot3(x,y,z,.039,aqua*(.9+.55*z),false);
  dot3(x*1.15,y,z*1.15,.009,white,false);
@@ -118,5 +121,6 @@ void draw(int f){
  fwrite(frame,1,sizeof frame,stdout);
 }
 int main(int argc,char**argv){
+ coreOnly=argc>2;
  fread(logo,1,sizeof logo,fopen("logo.bin","rb"));for(int f=0;f<atoi(argv[1]);f++)draw(f);
 }

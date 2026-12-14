@@ -9,3 +9,9 @@ g++ -Ofast -march=native reactor.cpp -o render
 ```
 
 reveal.html 以邀請青銅獎池說明金額揭曉方式，沒有抽獎服務，選擇器只用於審稿。若正式接入，僅播放伺服器已核實的單一獎金，跳過與重播都不觸發重新抽取。
+
+開箱頁使用固定外殼的 48 幀能源循環。以相同方式編譯及準備 logo.bin 後執行下列指令。前端只調整內部雙螺旋與微粒的幀速率。
+
+```sh
+./render 48 fixed | ffmpeg -f rawvideo -pixel_format rgb24 -s 1080x1080 -framerate 30 -i - -vf 'scale=512:512:flags=lanczos,tile=8x6' -frames:v 1 -quality 91 ../core.webp
+```

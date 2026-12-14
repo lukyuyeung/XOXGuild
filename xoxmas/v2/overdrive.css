@@ -67,7 +67,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 button,
-video {
+#core {
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -197,7 +197,7 @@ p {
   display: grid;
   place-items: center;
 }
-video,
+#core,
 #prize {
   position: absolute;
   height: 100%;
@@ -205,24 +205,11 @@ video,
   object-fit: contain;
   pointer-events: none;
 }
-video {
+#core {
   mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse, #000 61%, transparent 75%);
-  filter: brightness(calc(1 + var(--power) * 0.35));
+  mask-image: radial-gradient(circle closest-side, #000 88%, transparent 100%);
+
   transition: opacity 0.22s;
-}
-.ring {
-  position: absolute;
-  width: 69%;
-  height: 10%;
-  bottom: 5%;
-  border-radius: 100%;
-  border: 3px solid #afffff;
-  box-shadow:
-    0 0 6px 1px #00edff,
-    0 0 18px 3px #0066ff,
-    inset 0 0 12px #008aff;
-  transform: rotateX(36deg);
 }
 #prize {
   opacity: 0;
@@ -412,11 +399,10 @@ main[data-tier] {
     #051931
   );
 }
-video {
+#core {
   filter: hue-rotate(var(--hue)) saturate(var(--sat))
     brightness(calc(1 + var(--power) * 0.15));
 }
-.ring,
 #press:not([disabled]) {
   filter: hue-rotate(var(--hue)) saturate(var(--sat));
 }
@@ -472,7 +458,6 @@ main:not([data-tier="1"]) #meter,
 [data-phase="done"] #press:before,
 [data-phase="done"] .finger,
 [data-phase="done"] .energy,
-[data-phase="done"] .ring,
 [data-phase="done"] #auto {
   display: none;
 }
@@ -480,7 +465,7 @@ main:not([data-tier="1"]) #meter,
   opacity: 1;
   transform: scale(1);
 }
-[data-phase="done"] video {
+[data-phase="done"] #core {
   opacity: 0;
 }
 #receipt[hidden] {
@@ -543,9 +528,8 @@ input::placeholder {
     animation: none !important;
   }
 }
-video {
-  height: 93%;
-  bottom: 7%;
+#core.loading {
+  background: center / contain no-repeat url(poster.webp);
 }
 [data-phase="done"] .unit {
   color: var(--light);

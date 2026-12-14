@@ -2,7 +2,36 @@ const $ = (s) => document.querySelector(s),
   app = $("#app"),
   press = $("#press"),
   auto = $("#auto"),
-  video = $("video");
+  core = $("#core"),
+  coreCtx = core.getContext("2d"),
+  atlas = new Image();
+core.classList.add("loading");
+atlas.src = "core.webp";
+let spin = 0,
+  rate = 1 / 6,
+  frame = -1;
+function drawCore(dt) {
+  if (!atlas.naturalWidth || phase === "done") return;
+  const driving = phase === "charge" || phase === "stop";
+  const speed = driving ? 2.35 + 1.65 * p : 1 / 6;
+  rate += (speed - rate) * (1 - Math.exp(-dt * (driving ? 9 : 6)));
+  if (!reduced) spin = (spin + dt * rate) % 1;
+  const index = Math.floor(48 * spin);
+  if (index === frame) return;
+  frame = index;
+  coreCtx.drawImage(
+    atlas,
+    (index % 8) * 512,
+    Math.floor(index / 8) * 512,
+    512,
+    512,
+    0,
+    0,
+    512,
+    512,
+  );
+  core.classList.remove("loading");
+}
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PI = Math.PI,
   clamp = (x) => Math.min(1, Math.max(0, x)),
@@ -210,8 +239,7 @@ function boot() {
       a.cancel();
       a.play();
     });
-  if (reduced) video.pause();
-  else video.play().catch(() => {});
+  rate = 1 / 6;
   if (reward.stage === "revealed") {
     finish(false);
   } else if (reward.stage === "opened") change("idle");
@@ -223,7 +251,6 @@ function begin(isAuto = false) {
   held = !isAuto;
   change("charge");
   tone(120, 0.25, 0.05, 450);
-  if (!reduced) video.play().catch(() => {});
 }
 function release() {
   if (!held) return;
@@ -320,7 +347,7 @@ function finish(burst = true) {
   tint(finalTier);
   change("done");
   $("#label").textContent = names[tier] + "獎金";
-  video.pause();
+
   blast = burst ? performance.now() : -10000;
   p = 1;
   automatic = held = false;
@@ -506,64 +533,6 @@ function effects(now) {
       g.restore();
     }
     glow(cx, cy, unit * 0.56, c, 0.1 + p * 0.12);
-    // Project the fast inner double helix onto the glass axis only.
-    g.save();
-    g.translate(cx - unit * 0.02, cy + unit * 0.014);
-    g.rotate(0.51);
-    g.scale(unit, unit);
-    g.beginPath();
-    g.roundRect(-0.177, -0.198, 0.354, 0.41, 0.055);
-    g.clip();
-    const spin = 2 * PI * p * 23;
-    for (let k = 0; k < 2; k++) {
-      for (let i = 0; i < 38; i++) {
-        const a = spin + i * 0.23 + k * PI,
-          depth = 0.5 + 0.5 * Math.sin(a);
-        const x = 0.139 * Math.cos(a),
-          y = i * 0.0106 - 0.195;
-        g.globalAlpha = (0.23 + 0.66 * depth) * clamp(p * 11);
-        g.strokeStyle = depth > 0.76 ? "#fff" : c;
-        g.lineWidth = 0.005 + depth * 0.007;
-        g.beginPath();
-        g.moveTo(x, y);
-        g.lineTo(0.139 * Math.cos(a + 0.23), y + 0.0106);
-        g.stroke();
-      }
-    }
-    for (const f of fragments.slice(0, 44)) {
-      const q = (p * 13 * f.speed + f.angle) % 1;
-      g.fillStyle = "#fff";
-      g.globalAlpha = Math.sin(q * PI) * 0.8;
-      g.fillRect(
-        0.155 * Math.cos(f.angle + spin),
-        0.21 - 0.42 * q,
-        0.005,
-        0.016,
-      );
-    }
-    g.restore();
-    if (tier >= 2) {
-      g.save();
-      g.beginPath();
-      g.rect(0, dy, w, unit);
-      g.clip();
-      for (let i = 0; i < 3 + tier; i++) {
-        const a = time * 1.8 + i * 2.4;
-        g.beginPath();
-        for (let j = 0; j <= 16; j++) {
-          const u = a + j * 0.039,
-            r =
-              unit *
-              (0.35 + 0.024 * Math.sin(15 * j + Math.floor(time * 16) + i));
-          g.lineTo(cx + Math.cos(u) * r, cy + Math.sin(u) * r);
-        }
-        g.strokeStyle = c;
-        g.globalAlpha = 0.48 + 0.32 * Math.cos(time * 14 + i);
-        g.lineWidth = 1.5;
-        g.stroke();
-      }
-      g.restore();
-    }
     if (age >= 0 && age < 1) {
       const fade = (1 - age) ** 2;
       if (peak) {
@@ -624,11 +593,7 @@ function tick(now) {
   if (phase !== "receipt") {
     app.style.setProperty("--p", p);
     app.style.setProperty("--power", reduced ? 0 : p);
-    if (
-      !reduced &&
-      Math.abs(video.playbackRate - (1 + Math.min(1, p * 9) * 2.5)) > 0.1
-    )
-      video.playbackRate = 1 + Math.min(1, p * 9) * 2.5;
+    drawCore(dt);
     if ((phase !== "done" && phase !== "idle") || now - lastPaint > 110) {
       paint(now);
       lastPaint = now;
