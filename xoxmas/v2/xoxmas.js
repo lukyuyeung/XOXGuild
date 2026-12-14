@@ -4,11 +4,11 @@ const badgeSrc = i => i === 1 ? cleanArt + 'reward-1.png' : 'gift-art-' + i + '.
 const giftArt = ['gift-0.png', 'gift-1.png', 'gift-2.png', 'gift-3.png', 'gift-4.png'];
 const giftArtVersions = [2, 2, 2, 3, 3];
 const rewards = [
- ['VIP 永久保級','升級後長享對應費率，暫停交易也不會降級。'],
- ['20% Bonus Credit','入金滿 1,000 USDT，最高加成 5,000 USDT。僅作保證金，不可提取。'],
- ['10 USDT 體驗金','可單獨開倉，也可搭配自有資金使用。'],
- ['5 USDT 體驗券','一張券提供全部開倉保證金，無需另行入金。'],
- ['XOX Rewind','按最終 VIP 費率重算，返還多付手續費差額的 150%。']
+ ['VIP 永久保級','升級後，手續費永久減免','即使暫停交易，也能保留\n已達到的 VIP 等級及優惠費率。'],
+ ['20% Bonus Credit','最高加送 5,000 USDT 保證金','入金滿 1,000 USDT 即享 20% 加成。\n不可提取，提款時按比例扣減。'],
+ ['10 USDT 體驗金','可獨立使用，也可搭配本金','可用 10 USDT 直接開倉，\n或加上自有資金提高開倉金額。'],
+ ['5 USDT 體驗券','一張券包辦全部開倉保證金','開倉時選用體驗券，\n無需使用自己的資金。'],
+ ['XOX Rewind','返還手續費差額的 150%','按活動最終 VIP 費率重算。\n每多付 10 USDT，返還 15 USDT。']
 ];
 const scene = document.querySelector('.scene');
 const giftArea = document.querySelector('.gifts');
@@ -28,7 +28,7 @@ function openDialog(dialog, trigger) {
   dialog.showModal();
 }
 
-const gifts = rewards.map(([title, copy], index) => {
+const gifts = rewards.map(([title, value, copy], index) => {
   const button = document.createElement('button');
   button.className = 'gift gift-' + index;
   button.setAttribute('aria-label', '拆開禮物：' + title);
@@ -39,6 +39,7 @@ const gifts = rewards.map(([title, copy], index) => {
     selected = index;
     rewardArt.src = badgeSrc(index);
     document.querySelector('#benefit-title').textContent = title;
+    document.querySelector('#benefit-value').textContent = value;
     document.querySelector('#benefit-copy').textContent = copy;
     collect.textContent = opened.has(index) ? '返回' : '收下禮物';
     openDialog(benefit, button);
@@ -171,7 +172,7 @@ async function playGiftAnimation({data, assets}, cancelled) {
 
 async function runLaunch() {
   const launch = document.querySelector('.launch');
-  if (location.hash === "#home" || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (giftShortcut || location.hash === "#home" || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     launch.hidden = true;
     return;
   }
@@ -248,4 +249,6 @@ async function runLaunch() {
     finish();
   }
 }
+const giftShortcut = location.hash.match(/^#gift-([0-4])$/);
 runLaunch();
+if (giftShortcut) gifts[Number(giftShortcut[1])].button.click();

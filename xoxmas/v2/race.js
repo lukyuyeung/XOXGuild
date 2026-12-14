@@ -488,3 +488,8 @@ window.onhashchange = () => {
   scrollTo(0, 0);
 };
 render();
+// Review links open the same confirmation dialogs as the public entry buttons.
+const reviewAction = new URLSearchParams(location.search).get("review");
+if (!demo.auth && ["signup", "signin"].includes(reviewAction)) {
+  document.querySelector('[data-do="' + reviewAction + '"]')?.click();
+}

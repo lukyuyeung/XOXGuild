@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XOXMAS 跨年活動 · 內部試玩</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #020b1b;
+      color: white;
+      font:
+        16px Arial,
+        "PingFang TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      margin: auto;
+      max-width: 450px;
+      padding: 24px 20px;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at top left, #093a76, transparent 47%), #061631;
+    }
+    header,
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header img {
+      width: 43%;
+    }
+    header span {
+      font-weight: 700;
+      font-size: 14px;
+      color: #a5d9ff;
+    }
+    h1 {
+      font-size: 25px;
+      margin: 24px 0 6px;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #bed6fa;
+      margin: 0 0 16px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 22px 0 9px;
+    }
+    a {
+      color: white;
+      border: 1px solid #28568d;
+      border-radius: 13px;
+      background: #0f2950;
+      padding: 13px 14px;
+      margin: 6px 0;
+      text-decoration: none;
+      font-weight: bold;
+      min-height: 48px;
+    }
+    a:after {
+      content: "›";
+      font: 22px/1 Arial;
+      color: #9ddfff;
+    }
+    .hero {
+      background: linear-gradient(120deg, #088fff, #094deb);
+      border-color: #6cbaff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .grid a {
+      margin: 0;
+      font-size: 14px;
+      padding: 10px;
+      justify-content: flex-start;
+      gap: 7px;
+    }
+    .grid img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .grid a:after {
+      margin-left: auto;
+    }
+    small {
+      color: #a8cafe;
+      font-weight: 400;
+      font-size: 14px;
+      display: block;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+  </style>
+  <main>
+    <header>
+      <img src="../assets/xoxmas-v10/logo.png" alt="XOXMAS" /><span
+        >內部試玩版</span
+      >
+    </header>
+    <h1>2026–2027 跨年活動</h1>
+    <p>使用本機示範資料。無需輸入密碼或入金，所有交易、排名及獎勵均為模擬。</p>
+    <a class="hero" href="./">從活動首頁開始</a>
+    <h2>拆開五份禮物</h2>
+    <div class="grid">
+      <a href="./#gift-0"><img src="gift-art-0.webp" alt="" />VIP 保級</a>
+      <a href="./#gift-1"
+        ><img src="../assets/xoxmas-v10/reward-1.png" alt="" />入金加成</a
+      >
+      <a href="./#gift-2"><img src="gift-art-2.webp" alt="" />體驗金</a>
+      <a href="./#gift-3"><img src="gift-art-3.webp" alt="" />體驗券</a>
+      <a href="./#gift-4"><img src="gift-art-4.webp" alt="" />Rewind</a>
+      <a href="gifts.html">全部禮物與 XP</a>
+    </div>
+    <h2>活動流程</h2>
+    <a href="race.html?review=signup#profile"
+      ><div>
+        新戶註冊與升級<small>模擬首筆成交後開箱。已登入時，請先在我的檔案登出示範帳戶。</small>
+      </div></a
+    >
+    <a href="race.html?review=signin#profile"
+      ><div>
+        我的檔案、衝榜、邀請與升級禮遇<small
+          >使用示範帳戶登入，透過底部選單切換分頁。</small
+        >
+      </div></a
+    >
+    <h2>開箱動畫</h2>
+    <div class="grid">
+      <a href="reveal.html?amount=3">保底 03 USDT</a
+      ><a href="reveal.html?amount=99&amp;cue=late">白金 99 USDT</a>
+    </div>
+    <small
+      >長按 5
+      秒或選自動充能。若已有未領取的升級獎勵，請先收下再試其他金額。</small
+    >
+    <a href="design.html">分享卡與設計圖鑑</a>
+  </main>
+</html>
