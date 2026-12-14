@@ -1,7 +1,6 @@
 const art = '../assets/xoxmas-v8/';
 const cleanArt = '../assets/xoxmas-v10/';
-const rewardArtVersions = [3, 3, 3, 3, 3];
-const rewardArtVersion = index => '?v=' + rewardArtVersions[index];
+const badgeSrc = i => i === 1 ? cleanArt + 'reward-1.png' : 'plate-' + [0,0,1,2,3][i] + '.webp';
 const giftArt = ['gift-0.png', 'gift-1.png', 'gift-2.png', 'gift-3.png', 'gift-4.png'];
 const giftArtVersions = [2, 2, 2, 3, 3];
 const rewards = [
@@ -38,7 +37,7 @@ const gifts = rewards.map(([title, copy], index) => {
   button.lastElementChild.textContent = '拆開禮物';
   button.addEventListener('click', () => {
     selected = index;
-    rewardArt.src = 'perk-' + index + '.webp' + rewardArtVersion(index);
+    rewardArt.src = badgeSrc(index);
     document.querySelector('#benefit-title').textContent = title;
     document.querySelector('#benefit-copy').textContent = copy;
     collect.textContent = opened.has(index) ? '返回' : '收下禮物';
@@ -62,7 +61,7 @@ function showGift(selected) {
   opened.add(selected);
   const {button: gift} = gifts[selected];
   gift.classList.add('opened');
-  gift.firstElementChild.src = 'perk-' + selected + '.webp' + rewardArtVersion(selected);
+  gift.firstElementChild.src = badgeSrc(selected);
   gift.firstElementChild.hidden = false;
   gift.lastElementChild.textContent = rewards[selected][0];
   gift.setAttribute('aria-label', '查看福利：' + rewards[selected][0]);

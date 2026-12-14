@@ -10,11 +10,11 @@ function shareCard() {
     c = canvas.getContext("2d");
   const images = [
     "../assets/xoxmas-v10/logo.png",
-    "../assets/xoxmas-v8/logo.png",
+    "xox.png",
     "../assets/xoxmas-v10/tree.png",
     "../assets/xoxmas-v8/ship.png",
-    "vip-10.webp",
-    "invite-6.webp",
+    "vip-1.webp",
+    "usdt.webp",
   ].map((src) => {
     const im = new Image();
     im.onload = draw;
@@ -74,7 +74,7 @@ function shareCard() {
       img(3, w - (wide ? 620 : 425), wide ? 310 : 422, wide ? 378 : 295);
     } else if (t === 1)
       img(5, w - (wide ? 590 : 347), wide ? 108 : 278, wide ? 480 : 320);
-    img(t ? 1 : 0, x, 62, t ? 162 : 310);
+    img(1, x, 52, 214);
     text("2026.12.21  –  2027.01.31", x, 178, 31, 500, "#deeaff");
     text(
       ($("#nickname").checked ? demo.name + "   ·   " : "") + "VIP 8",

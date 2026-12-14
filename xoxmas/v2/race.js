@@ -21,8 +21,8 @@ const art = (n = 1, t = 0) =>
   `<i aria-hidden="true" class="art a${n}" style="--h:${[0, 28, -40, 80, 160, 203, 240, 290, 100, 125, 313, 180][t]}deg"></i>`;
 const capsule = (series, i) =>
   `<i class="art capsule" style="background-image:url(${series}-${i}.webp)" aria-hidden="true"></i>`;
-const vanguard = (t) => capsule("vip", t);
-const invitation = (i) => capsule("invite", 6 - i);
+const vanguard = () => capsule("vip", 1);
+const invitation = vanguard;
 const pages = {
   profile: "我的檔案",
   trade: "衝榜活動",
@@ -79,7 +79,7 @@ ${vanguard(0)}<span class="tag">✦　活動 XP ×2</span><p>目前等級</p><st
 <div class="row"><b>下一級 VIP ${level + 1}</b><em>${((xp / target) * 100).toFixed(1)}%</em></div>
 ${bar(xp, target)}<small>${fmt(xp)} / ${fmt(target)} VIP XP</small>
 <p>再交易 <em>${fmt((target - xp) / 2)} USD</em> 即可升級</p></section>
-<section class="next"><div class="row"><h2>下一檔盲盒</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
+<section class="next"><div class="row"><h2>下一檔獎池</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
 <div class="row">${vanguard(1)}<div><h3>${next.name[0]}</h3><em>VIP ${next.min} 解鎖</em></div>${btn("box1", "預覽", "soft")}</div>
 <small>尚欠 ${fmt((Number(next.xp.replaceAll(",", "")) - xp) / 2)} USD 交易量</small></section></aside>
 <section class="ladder"><div class="row"><h2>逐級獎勵</h2><em>${demo.claimed ? "已領取所有可用獎勵" : "1 份獎勵可領取"}</em></div>
@@ -302,7 +302,7 @@ document.addEventListener("click", async (e) => {
       "已兌換 " + box[0] + "盲盒",
       '<div id="opening-stage">' +
         invitation(i) +
-        "</div><p>已加入兌換紀錄。此版本尚未開放抽獎。</p>" +
+        "</div><p>已加入兌換紀錄。<a class='gallery-link' href='reveal.html'>預覽 USDT 開獎效果 ›</a></p>" +
         btn("history", "兌換紀錄", "wide"),
     );
   } else
@@ -362,7 +362,7 @@ document.addEventListener("click", async (e) => {
         return dlg.close();
       case "tiers":
         return modal(
-          "盲盒檔位",
+          "獎池檔位",
           prizes.tiers
             .map((t, i) =>
               btn(
