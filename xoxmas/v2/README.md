@@ -1,5 +1,7 @@
 # XOXMAS v2 互動設計評審
 
+[新手任務示範與串接說明](MISSIONS.md)
+
 [私密 Site](https://xoxmas-sprint-2627.almondcrab34.chatgpt.site) · [手機版四頁](preview.jpg)
 
 在 xoxmas 目錄啟動靜態伺服器，打開 /v2/ 或 /v2/race.html#profile。沿用上一層 assets、icons.webp 和 prizes.js。Sites 部署時將 v2 內容放入網站根目錄並把以上三項相對路徑從 ../ 改成 ./。v1 原型在上一層保留。

@@ -1119,3 +1119,5 @@ input {
 }
 body:is([data-page="trade"],[data-page="invite"]) main{width:min(94%,840px)}
 @media(max-width:790px){body:is([data-page="trade"],[data-page="invite"]) main{width:min(94%,520px)}}
+.starter-link{color:#065bdd;font-weight:bold;justify-content:center;background:#edf5ff;border-radius:12px;padding:12px;margin:12px 0}
+.art.a1.vanguard{background-image:url(vanguard.webp);transform:none}

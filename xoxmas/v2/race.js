@@ -19,6 +19,7 @@ const icon = (k) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
 const art = (n = 1, t = 0) =>
   `<i aria-hidden="true" class="art a${n}" style="--h:${[0, 28, -40, 80, 160, 203, 240, 290, 100, 125, 313, 180][t]}deg"></i>`;
+const vanguard = tier => tier === 0 ? '<i class="art a1 vanguard" aria-hidden="true"></i>' : art(1,tier);
 const pages = {
   profile: "我的檔案",
   trade: "衝榜活動",
@@ -71,7 +72,7 @@ const level = 8,
 function vip() {
   const next = prizes.tiers[tier(level) + 1];
   return `<aside><section class="hero">
-${art()}<span class="tag">✦　活動 XP ×2</span><p>目前等級</p><strong>VIP ${level}</strong>
+${vanguard(0)}<span class="tag">✦　活動 XP ×2</span><p>目前等級</p><strong>VIP ${level}</strong>
 <div class="row"><b>下一級 VIP ${level + 1}</b><em>${((xp / target) * 100).toFixed(1)}%</em></div>
 ${bar(xp, target)}<small>${fmt(xp)} / ${fmt(target)} VIP XP</small>
 <p>再交易 <em>${fmt((target - xp) / 2)} USD</em> 即可升級</p></section>
@@ -86,7 +87,7 @@ ${bar(xp, target)}<small>${fmt(xp)} / ${fmt(target)} VIP XP</small>
         t = tier(l),
         n = prizes.tiers[t].name;
       return `<div class="step ${l === level ? "current" : l < level ? "past" : ""}"><div>VIP <b>${l}</b>${l === level ? "<small>目前</small>" : ""}</div><u></u>
-${btn("box" + t, `${art(1, t)}<span>${n[0]}<small>${n[1]} ×1</small></span>`, "prize")}
+${btn("box" + t, `${vanguard(t)}<span>${n[0]}<small>${n[1]} ×1</small></span>`, "prize")}
 ${l === level && !demo.claimed ? btn("claim", "領取") : `<small>${l <= level ? icon("check") + "已領取" : icon("lock") + "未解鎖"}</small>`}</div>`;
     },
   ).join("")}</div></section>`;
@@ -127,7 +128,7 @@ const stat = (a, b) => `<div><small>${a}</small><b>${b}</b></div>`;
 const progress = () =>
   `<div class="row"><b>VIP 8</b><em>VIP 9</em></div>${bar(xp, target)}<div class="row"><small>${fmt(xp)} / ${fmt(target)} VIP XP</small><em>85.7%</em></div><p>再交易 <em>25,000 USD</em> 即可升級</p>`;
 function profile() {
-  return `<section class="personal">${profileLine()}${progress()}<div class="boost"><b>VIP XP ×2</b><small>2026/12/21 00:00 – 2027/01/31 23:59 UTC</small></div><div class="row fee">VIP 8 交易費率<em>待官方費率表</em></div></section>
+  return `<section class="personal"><a class="starter-link" href="missions.html">新手任務體驗　›</a>${profileLine()}${progress()}<div class="boost"><b>VIP XP ×2</b><small>2026/12/21 00:00 – 2027/01/31 23:59 UTC</small></div><div class="row fee">VIP 8 交易費率<em>待官方費率表</em></div></section>
 <section class="personal"><div class="row"><h2>活動戰績</h2><em>個人交易賽</em></div>
 <div class="stats">${stat("交易量 (USDT)", "150,000")}${stat("交易總筆數", "48")}${stat("勝負 · 勝率", "30 W / 18 L · 62.5%")}${stat("總回報率", "+8.42%")}${stat("個人獎池排名", demo.joined ? "第 18 名" : "尚未報名")}${stat("預估獎金", demo.joined ? "390 USDT" : "—")}</div>
 ${demo.joined ? '<a class="btn wide" href="#trade">查看衝榜活動 ›</a>' : btn("register", "報名個人交易賽", "wide")}
@@ -175,9 +176,9 @@ function invite() {
 <div class="row">${btn("share", "邀請好友", "soft")}${btn("history", "兌換紀錄 ›", "link")}</div></section>${ranks("invite")}`;
 }
 function guest() {
-  return `<section class="guest">${art(0)}<h2>加入 XOXMAS 跨年大賽</h2><p>請先註冊新的 XOX 帳戶。活動期間已開戶的交易者可直接登入。</p>
+  return `<section class="guest">${art(0)}<h2>加入 XOXMAS 跨年活動</h2><p>請先註冊新的 XOX 帳戶。活動期間已開戶的交易者可直接登入。</p>
 ${btn("signup", "註冊新 XOX 帳戶", "wide")}${btn("signin", "已有活動新戶？登入", "soft wide")}
-<small>互動預覽 · 僅使用示範帳戶，無需提供密碼</small></section>`;
+<a class="starter-link" href="missions.html">體驗新手任務　›</a><small>互動預覽 · 僅使用示範帳戶，無需提供密碼</small></section>`;
 }
 
 function render() {
@@ -267,7 +268,7 @@ document.addEventListener("click", async (e) => {
     const t = prizes.tiers[i];
     return modal(
       t.name[0],
-      `${art(1, i)}<center>${t.name[1]} · VIP ${t.min}–${(prizes.tiers[i + 1]?.min || 76) - 1}</center><p>解鎖門檻 ${t.xp} VIP XP</p>` +
+      `${vanguard(i)}<center>${t.name[1]} · VIP ${t.min}–${(prizes.tiers[i + 1]?.min || 76) - 1}</center><p>解鎖門檻 ${t.xp} VIP XP</p>` +
         table(
           ["獎品", "機率"],
           t.items.map(([, p, n, v]) => [n + " " + v, p]),
@@ -361,7 +362,7 @@ document.addEventListener("click", async (e) => {
             .map((t, i) =>
               btn(
                 "box" + i,
-                `${art(1, i)}${t.name[0]}<small>VIP ${t.min} 起　›</small>`,
+                `${vanguard(i)}${t.name[0]}<small>VIP ${t.min} 起　›</small>`,
                 "tier",
               ),
             )
@@ -370,7 +371,7 @@ document.addEventListener("click", async (e) => {
       case "claim":
         return modal(
           "VIP 8 升級獎勵",
-          `${art()}<center>先鋒盲盒 ×1</center><p>此為示範領取，紀錄只保留在這個瀏覽器。</p>${btn("receive", "確認領取", "wide")}`,
+          `${vanguard(0)}<center>先鋒盲盒 ×1</center><p>此為示範領取，紀錄只保留在這個瀏覽器。</p>${btn("receive", "確認領取", "wide")}`,
         );
       case "receive":
         demo.claimed = true;
