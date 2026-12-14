@@ -7,11 +7,11 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#020e21" />
-    <title>先鋒盲盒 · XOX Overdrive</title>
+    <link rel="stylesheet" href="aura.css"><script src="aura.js"></script><title>先鋒盲盒 · XOX Overdrive</title>
     <link rel="icon" href="../assets/xoxmas-v8/user-logo.png" />
     <link rel="stylesheet" href="overdrive.css" />
     <script src="reward-state.js"></script>
-    <script defer src="overdrive.js"></script>
+    <script src="campaign-data.js"></script><script src="invitation.js"></script><script defer src="overdrive.js"></script>
   </head>
   <body>
     <main id="app" data-phase="upgrade">
@@ -81,7 +81,7 @@
           <button id="auto">自動充能</button>
         </div>
       </div>
-      <canvas id="fx"></canvas>
+      <canvas id="fx"></canvas><div id="breakthrough" aria-hidden="true"></div>
       <div id="receipt" hidden>
         <p class="check">✓</p>
         <h2>獎勵已收下</h2>

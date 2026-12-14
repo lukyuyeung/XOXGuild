@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>邀請活動 · Capsule 圖鑑</title>
+  <link rel="stylesheet" href="aura.css"><script src="aura.js"></script><title>邀請活動 · Capsule 圖鑑</title>
   <style>
     * {
       box-sizing: border-box;
@@ -163,8 +163,9 @@
     document.querySelector("#cabinet").innerHTML = materials
       .map((label, i) => {
         const [, points] = prizes.boxes[6 - i];
-        return `<a style="--tone:${shades[i]}" class="${i === 6 ? "final" : ""}" href="pools.html#invite-${6 - i}"><img src="invite-${i}.webp" alt=""><div style="text-align:${i === 6 ? "left" : "center"}"><strong>${["青銅", "白銀", "黃金", "白金", "鑽石", "傳說", "XOX 盲盒"][i]}</strong><small>${label}</small><span>${i === 6 ? "邀請榜前三名限定" : points + " 分兌換"}</span>${i === 6 ? "<b>查看專屬獎池 ›</b>" : ""}</div></a>`;
+        return `<a style="--tone:${shades[i]}" class="${i === 6 ? "final" : ""}" href="pools.html#invite-${6 - i}"><div class="aura-frame" data-grade="0${i+1}"><img src="invite-${i}.webp" alt=""></div><div style="text-align:${i === 6 ? "left" : "center"}"><strong>${["青銅", "白銀", "黃金", "白金", "鑽石", "傳說", "XOX 盲盒"][i]}</strong><small>${label}</small><span>${i === 6 ? "邀請榜前三名限定" : points + " 分兌換"}</span>${i === 6 ? "<b>查看專屬獎池 ›</b>" : ""}</div></a>`;
       })
       .join("");
+ document.querySelectorAll(".aura-frame").forEach((node,i)=>Aura.idle(node,i,false));
   </script>
 </html>

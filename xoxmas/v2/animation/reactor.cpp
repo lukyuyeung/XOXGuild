@@ -52,11 +52,12 @@ void draw(int f){
  int k=j*N+i;float X=(i-N*.5f)/S,Y=(j-N*.5f)/S-dy,x=X*ca+Y*sa,v=Y*ca-X*sa;
  float q=x*x+v*v;
  Z[k]=-8;rgb[k]=C{.012,.039,.098}+C{.014,.115,.289}*expf(-q*.69)+blue*(.13*expf(-sq(x)*1.85-sq(v)*.56));
- if(abs(x)>1.12||abs(v)>2.05)continue;
+ if(abs(x)>1.34||abs(v)>2.17)continue;
  auto solid=[&](float a,float b,float r,int m){
  if(abs(x)>r)return;
  float z=sqrtf(r*r-x*x),y=(v-z*s)/c;bool top=y<a;
  if(top){z=(v-a*c)/s;y=a;if(z*z+x*x>r*r)return;}
+ if(top && (m==6 || (grade>=3 && m==2)) && z*z+x*x<.89f)return;
  if(y>b)return;
  float d=z*c-y*s;if(d<=Z[k])return;Z[k]=d;
  float u=x/r,h=sqrtf(x*x+z*z)/r;
@@ -103,6 +104,12 @@ void draw(int f){
  int l=(x+.656)*390,w=(z+.205)*390;
  if(l>=0&&l<512&&w>=0&&w<160){auto p=logo[w][l];float alpha=p[3]/255.f;color=color*(1-alpha)+C{p[0]/255.f,p[1]/255.f,p[2]/255.f}*alpha;}
  }
+ if(m==6){
+   float phase=asinf(u)*(grade==6?6:4), facet=abs(remainderf(phase,1.f));
+   color=finishes[grade].metal*(br*(.55f+facet*1.62f))+white*(.4*bell((facet-.38)*21));
+   if(top||facet>.468f)color=finishes[grade].edge*(.54f+br*.5f);
+   if(grade==6&&facet<.25)color=blue*(.33+br*.52);
+ }
  if(m==5)color=blue*(.24+.42*br);
  rgb[k]=color;};
  if(abs(x)<.912){
@@ -114,6 +121,18 @@ void draw(int f){
  ring(1.04,1.32,.962,1);ring(1.045,1.062,.969,2);ring(1.078,1.126,.98,0);ring(1.14,1.19,.993,1);ring(1.19,1.28,1,3);
  ring(1.28,1.301,.997,1);ring(1.30,1.53,1.045,0);
  for(int p=0;p<12;p++)ring(1.53+p*.008,1.538+p*.008,1.045-p*.008,0);
+ if(grade>=2){
+   float radius=1.035+.039*(grade-2);
+   ring(1.185,1.26,radius,6);
+   ring(1.26,1.283,radius-.008,2);
+   if(grade>=3){
+     ring(.982,1.016,radius-.03,6);
+     ring(1.016,1.036,radius-.035,2);
+   }
+   if(grade>=4)ring(1.49,1.558,radius-.03,6);
+   if(grade>=5)ring(.82,.874,radius+.018,6);
+   if(grade==6){ring(.758,.78,1.272,2);ring(1.56,1.581,1.19,2);}
+ }
  ring(1.626,1.64,.94,1);ring(1.64,1.668,.914,0);ring(1.668,1.686,.855,4);
  }
  }
@@ -142,6 +161,18 @@ void draw(int f){
  float R=bell((x+.747)*22)*.47+bell((x-.72)*18)*.19+.19*bell((x+.60+.03*sin(t))*13)+.34*bell((abs(x)-.904)*65);
  rgb[k]=rgb[k]+C{.73,.94,1}*R+blue*(.35*sq(x)) +aqua*(.45*bell((abs(y)-1.03)*11));
  }}
+ // Polished side shields with a stepped silhouette and luminous inlays.
+ if(grade>=3){
+   float d=abs(x),q=abs(v-.17),outer=.985+.058*(grade-3);
+   float length=grade==4?.76:grade==5?.96:1.09;
+   float span=(outer-.862)*sat((length-q)*3.0);
+   if(q<length&&d>.89&&d<.89+span){
+     float f=(d-.89)/span;
+     rgb[k]=finishes[grade].metal*(.26+1.16*bell((f-.36)*4)+.31*bell((f-.97)*25));
+     if(grade>=4&&abs(f-.67)<.055)rgb[k]=aqua*1.25;
+     if(grade>=5&&abs(f-.17)<.08)rgb[k]=finishes[grade].edge;
+   }
+ }
  // Side rails and bevelled latches
  for(float off:{-.762f,.762f}){
  float u=x-off,z=.57-(off>0?1:-1)*u*1.12,y=(v-z*s)/c;

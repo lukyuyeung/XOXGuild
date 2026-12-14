@@ -73,16 +73,22 @@ function render() {
         ? "vip-" + n + ".webp"
         : "poster.webp";
     result = `<div class="showcase"><img src="${src}" alt=""><div><small>${inv ? ["XOX EXCLUSIVE", "LEGENDARY", "DIAMOND", "PLATINUM", "GOLD", "SILVER", "BRONZE"][n] : t.name[1]}</small><h2>${inv ? t[0] + "盲盒" : t.name[0]}</h2><p>${inv ? (n ? t[1] + " 分兌換一次" : "邀請榜前三名限定") : t.xp + " VIP XP 解鎖"}</p></div></div>
- <section id="list">${!inv && n === 11 ? "<p>第 12 檔總覽列 VIP 66–75，明細列 66–70。VIP 71–75 待確認。</p>" : ""}<div class="row"><h2>可獲獎品</h2><small>單次機率</small></div>${items.map(([type, odds, prize, price]) => `<article><div><small>${type}　${price}</small>${prize}</div><b>${odds}</b></article>`).join("")}<p>${inv ? "每次獲得一份獎品。標明可兌換的獎品才列出替代選項。" : "每升一級獲一個對應盲盒。美元標價為獎品參考價值。"}</p></section>${inv && n === 6 ? '<a class="btn wide" href="reveal.html?box=bronze&amount=35">試開青銅盲盒 · 示範頭獎</a>' : !inv && !n ? '<a class="btn wide" href="reveal.html?box=vip&amount=19">試玩 VIP 1 升級與開箱</a>' : ""}`;
+ <section id="list">${!inv && n === 11 ? "<p>第 12 檔總覽列 VIP 66–75，明細列 66–70。VIP 71–75 待確認。</p>" : ""}<div class="row"><h2>可獲獎品</h2><small>單次機率</small></div>${items.map(([type, odds, prize, price]) => `<article><div><small>${type}　${price}</small>${prize}</div><b>${odds}</b></article>`).join("")}<p>${inv ? "每次獲得一份獎品。標明可兌換的獎品才列出替代選項。" : "每升一級獲一個對應盲盒。美元標價為獎品參考價值。"}</p></section>${!inv && !n ? '<a class="btn wide" href="reveal.html?box=vip&amount=19">試玩 VIP 1 升級與開箱</a>' : ""}`;
   }
   $("#content").innerHTML = select + result;
   if (inv && !rank) {
     const showcase = $(".showcase");
     const pic = showcase.querySelector("img");
+    const slot = document.createElement("div");
+    slot.className = "aura-frame";
+    pic.replaceWith(slot);
+    slot.append(pic);
+    const atmospheric = Aura.idle(slot, 6 - n);
     const toggle = document.createElement("button");
     toggle.className = "link";
     let play = !matchMedia("(prefers-reduced-motion:reduce)").matches;
     function preview() {
+      atmospheric(play);
       pic.src = (play ? "flow-" : "invite-") + (6 - n) + ".webp";
       toggle.textContent = play ? "暫停動畫" : "播放動畫";
     }
@@ -92,10 +98,25 @@ function render() {
     };
     showcase.lastElementChild.append(toggle);
     preview();
+    const pool = invitePools[n];
     showcase.insertAdjacentHTML(
       "afterend",
-      '<a class="gallery-link" href="collection.html">瀏覽七款邀請 Capsule ›</a>',
+      `<section class="trial"><div class="row"><b>開箱試玩</b><a href="collection.html" class="gallery-link">七款圖鑑 ›</a></div>
+    <select id="outcome" aria-label="指定示範獎品"><option value="random">隨機試開 · 按表列機率</option>${pool.items.map((r) => `<option value="${r.slot}">${r.rank} · ${r.description}</option>`).join("")}</select>
+    <a id="try" class="btn wide" href="reveal.html?invite=${n}">試開${pool.name}盲盒</a><small>不扣積分 · 操作不影響結果</small></section>`,
     );
+    $("#outcome").onchange = () => {
+      const slot = $("#outcome").value;
+      $("#try").href =
+        "reveal.html?invite=" + n + (slot === "random" ? "" : "&pick=" + slot);
+    };
+    document.querySelectorAll("#list article").forEach((el, j) => {
+      const a = document.createElement("a");
+      a.className = "test-row";
+      a.textContent = "試玩 ›";
+      a.href = "reveal.html?invite=" + n + "&pick=" + j;
+      el.querySelector("b").append(a);
+    });
   }
   $("select").onchange = (e) => (location.hash = e.target.value);
   scrollTo(0, 0);

@@ -332,25 +332,23 @@ document.addEventListener("click", async (e) => {
           : "<small>邀請榜前三名專屬</small>"),
     );
   if (key.startsWith("buy") && demo.auth && i && 11 - demo.spent >= +box[1]) {
-    if (i === 6) {
-      demo.spent++;
-      demo.history.unshift("青銅盲盒　−1 分 · 示範 6 USDT");
-      save();
-      rewardState.issue(6, "bronze");
+    const pool = invitePools[i];
+    const prize = sampleInvitation(pool);
+    if (
+      rewardState.read().pending?.origin &&
+      rewardState.read().pending.origin !== "preview"
+    ) {
       location.replace("reveal.html");
       return;
     }
-    demo.spent += +box[1];
-    demo.history.unshift(box[0] + "盲盒　−" + box[1] + " 分");
-    save();
-    render();
-    return modal(
-      "已兌換 " + box[0] + "盲盒",
-      '<div id="opening-stage">' +
-        invitation(i) +
-        `</div><p>已加入兌換紀錄。<a class="gallery-link" href="pools.html#invite-${i}">查看此獎池 ›</a></p>` +
-        btn("history", "兌換紀錄", "wide"),
+    rewardState.issue(prize.amount, "invite-" + i);
+    demo.spent += Number(pool.cost);
+    demo.history.unshift(
+      pool.name + "盲盒　−" + pool.cost + " 分 · 示範 " + prize.description,
     );
+    save();
+    location.replace("reveal.html");
+    return;
   } else
     switch (key) {
       case "card":

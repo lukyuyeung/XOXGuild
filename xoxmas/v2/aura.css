@@ -1,0 +1,90 @@
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse closest-side, #000 63%, transparent 106%);
+}
+.aura-frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--alloy) 24%, transparent),
+    transparent 70%
+  );
+}
+.aura-frame img {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+#cabinet .aura-frame {
+  width: 100%;
+  aspect-ratio: 1;
+}
+#cabinet .aura-frame img {
+  width: 89%;
+}
+#cabinet .atmosphere {
+  inset: -10%;
+  height: 120%;
+  width: 120%;
+}
+#cabinet a {
+  isolation: isolate;
+}
+#cabinet .aura-frame:after {
+  content: attr(data-grade);
+  position: absolute;
+  top: 2%;
+  left: 3%;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+  color: var(--tone);
+}
+.showcase .aura-frame {
+  width: 48%;
+  flex: none;
+  aspect-ratio: 1;
+}
+.showcase .aura-frame img {
+  width: 87%;
+}
+.showcase .atmosphere {
+  inset: -9%;
+  width: 118%;
+  height: 118%;
+}
+.showcase > div:last-child {
+  position: relative;
+}
+.trial {
+  margin: 12px 0;
+  padding: 12px 15px;
+  text-align: center;
+}
+.trial .gallery-link {
+  margin: 0;
+  font-size: 14px;
+}
+.trial select {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.trial small {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+}
+.test-row {
+  display: block;
+  color: var(--blue);
+  font-size: 13px;
+  padding: 7px 0;
+}

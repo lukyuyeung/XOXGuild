@@ -13,7 +13,7 @@ const rewardState = (() => {
       localStorage.setItem(key, JSON.stringify(data));
     } catch {}
   }
-  function issue(amount = 35, origin = "preview") {
+  function issue(amount = 35, origin = "preview", previewKey = "") {
     const { pending, receipts = [] } = read();
     if (pending && (origin === "preview" || pending.origin !== "preview"))
       return pending;
@@ -21,6 +21,7 @@ const rewardState = (() => {
       id: Date.now().toString(36),
       amount,
       origin,
+      previewKey,
       stage: "upgrade",
     };
     save({ pending: prize, receipts });

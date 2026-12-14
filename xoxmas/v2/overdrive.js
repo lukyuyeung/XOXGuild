@@ -37,12 +37,13 @@ function drawCore(dt) {
   core.classList.remove("loading");
 }
 function drawCell(index) {
+  const cell = atlas.naturalWidth / 8;
   coreCtx.drawImage(
     atlas,
-    (index % 8) * 512,
-    Math.floor(index / 8) * 512,
-    512,
-    512,
+    (index % 8) * cell,
+    Math.floor(index / 8) * cell,
+    cell,
+    cell,
     0,
     0,
     512,
@@ -56,53 +57,89 @@ const PI = Math.PI,
 let reward = rewardState.read().pending;
 const opts = new URLSearchParams(location.search);
 const requested = opts.get("box");
-const query =
-  requested === "vip"
-    ? 19
-    : requested === "bronze"
-      ? 35
-      : Number(opts.get("amount"));
-if (
-  reward?.origin === "preview" &&
-  query >= 3 &&
-  query <= 99999 &&
-  Number.isInteger(query) &&
-  (query !== reward.amount || requested === "vip" || requested === "bronze")
-) {
-  const existing = rewardState.read();
-  delete existing.pending;
-  localStorage.setItem("xox.overdrive.v1", JSON.stringify(existing));
+const requestedIndex =
+  requested === "bronze"
+    ? 6
+    : /^[0-6]$/.test(opts.get("invite"))
+      ? Number(opts.get("invite"))
+      : null;
+const requestedBox = invitePools[requestedIndex];
+const previewKey = location.search;
+if (reward?.origin === "preview" && reward.previewKey !== previewKey) {
+  const state = rewardState.read();
+  delete state.pending;
+  localStorage.setItem("xox.overdrive.v1", JSON.stringify(state));
   reward = null;
 }
-if (!reward)
-  reward = rewardState.issue(
-    Number.isInteger(query) && query >= 3 && query <= 99999 ? query : 35,
-  );
+if (!reward) {
+  const pick = requested === "bronze" ? "0" : opts.get("pick");
+  const q = Number(opts.get("amount"));
+  const amount = requestedBox
+    ? (/^[0-4]$/.test(pick) && requestedBox.items[pick]
+        ? requestedBox.items[pick]
+        : sampleInvitation(requestedBox)
+      ).amount
+    : requested === "vip"
+      ? 19
+      : Number.isInteger(q) && q >= 3 && q <= 99999
+        ? q
+        : 35;
+  reward = rewardState.issue(amount, "preview", previewKey);
+}
 if (reward.origin === "new") sessionStorage.xoxStarter = "yes";
-const bronze =
-  reward.origin === "bronze" ||
-  (reward.origin === "preview" && requested === "bronze");
-const realBox = !bronze && (reward.origin !== "preview" || requested === "vip");
-const physical = realBox && reward.amount === 19;
-const floor = physical ? 1 : 3;
-atlas.src = bronze ? "bronze-core.webp" : "core.webp";
+const redeemed =
+  reward.origin.startsWith("invite-") || reward.origin === "bronze";
+const pool = redeemed
+  ? invitePools[reward.origin === "bronze" ? 6 : Number(reward.origin.slice(7))]
+  : reward.origin === "preview"
+    ? requestedBox
+    : null;
+const item = pool?.items.find((x) => x.amount === reward.amount);
+const realBox = !pool && (reward.origin !== "preview" || requested === "vip");
+const physical = item ? !item.cash : realBox && reward.amount === 19;
+const floor = pool?.minimum ?? (physical ? 1 : 3);
+const grade = pool?.grade ?? 1;
+const aura = Aura.attach($(".stage"), grade);
+const idleAura = Aura.attach($(".orbit"), grade);
+atlas.src = pool ? "charge-" + grade + ".webp" : "core.webp";
 app.classList.toggle("physical", physical);
-if (physical) {
-  $(".unit").textContent = "參考價值 USD";
-  $("#prize").hidden = true;
+if (physical) $("#prize").hidden = true;
+if (physical && !pool) $(".unit").textContent = "參考價值 USD";
+if (pool) {
+  document.title = pool.name + "盲盒 · XOX";
+  app.classList.add("invite-mode");
+  $("#unlock-img").src = "invite-" + grade + ".webp";
+  $("#core").style.setProperty("--fallback", "url(invite-" + grade + ".webp)");
+  $("#phase-name").textContent = [
+    "BRONZE",
+    "SILVER",
+    "GOLD",
+    "PLATINUM",
+    "DIAMOND",
+    "LEGENDARY",
+    "XOX",
+  ][grade];
+  $("#intro h1").textContent = pool.name;
+  $("#new-title").textContent = pool.index
+    ? pool.cost + " 分兌換 · " + (redeemed ? "已扣示範積分" : "試玩不扣分")
+    : "邀請榜前三名限定 · 試玩";
+  $("#unlock").textContent = pool.name + "盲盒 × 1";
+  $("#historyName").textContent = pool.name + "盲盒 · " + item.rank;
+  $("#return").href = redeemed
+    ? "race.html#invite"
+    : "pools.html#invite-" + pool.index;
+  $("#return").textContent = redeemed
+    ? "返回邀請活動"
+    : "返回" + pool.name + "獎池";
+  $(".unit").textContent = "獎池價值";
+  if (physical) {
+    $("#physical small").textContent = pool.name + " · " + item.rank;
+    $("#physical h2").textContent = item.description;
+    $("#physical p").textContent =
+      item.alternative || "示範獎品 · 金額為參考價值";
+  }
 }
-if (bronze) {
-  $("#unlock-img").src = "bronze.webp";
-  $("#phase-name").textContent = "BRONZE";
-  $("#intro h1").textContent = "青銅";
-  $("#new-title").textContent = "邀請積分 · 1 分兌換";
-  $("#unlock").textContent = "青銅盲盒 × 1";
-  $("#historyName").textContent = "邀請活動 · 青銅盲盒";
-  const redeemed = reward.origin === "bronze";
-  $("#return").href = redeemed ? "race.html#invite" : "pools.html#invite-6";
-  $("#return").textContent = redeemed ? "返回邀請活動" : "返回青銅獎池";
-}
-if (realBox || bronze) $("#scenarios").hidden = true;
+if (realBox || pool) $("#scenarios").hidden = true;
 let phase = "upgrade",
   p = 0,
   held = false,
@@ -129,16 +166,16 @@ const canvas = $("#drums"),
   g = fx.getContext("2d");
 const digits = (n) => String(n).padStart(width, "0").split("").map(Number);
 let width, plan, tier, pulse, finalTier;
-const colors = ["#34beff", "#22f6ab", "#b680ff", "#ff922e", "#ffe294"];
+const colors = ["#269dff", "#02ed97", "#b15aff", "#ff7210", "#ffdf71"];
 const names = ["藍光", "翡翠", "紫電", "熾金", "白金"];
 // Demo only. Production should supply box maximum and tier with the award.
 function prepare() {
   const params = new URLSearchParams(location.search);
   const preview = reward.origin === "preview";
-  const max = physical
-    ? 929
-    : bronze
-      ? 35
+  const max = pool
+    ? pool.maximum
+    : physical
+      ? 929
       : preview
         ? Number(params.get("max"))
         : 99;
@@ -149,8 +186,8 @@ function prepare() {
         ? 99999
         : 99;
   width = String(ceiling).length;
-  finalTier = bronze
-    ? [3, 6, 11, 18, 35].indexOf(reward.amount)
+  finalTier = pool
+    ? Math.round(4 * (1 - item.slot / (pool.items.length - 1)))
     : [4, 15, 30, 99].filter((n) => reward.amount >= n).length;
   // Seed the choreography per award so rewind/reload cannot reshuffle it.
   let seed = parseInt(reward.id, 36) >>> 0;
@@ -159,19 +196,30 @@ function prepare() {
     return seed / 4294967296;
   };
   plan = [];
-  const late = (preview && params.get("cue") === "late") || rand() < 0.28;
+  const sequence = preview && params.get("cue") === "rise";
+  const late =
+    !sequence && ((preview && params.get("cue") === "late") || rand() < 0.28);
   if (finalTier) {
-    const end = late ? 4.22 + rand() * 0.45 : 0.85 + rand() * 3.64;
+    const end = late
+      ? 4.22 + rand() * 0.45
+      : finalTier >= 3
+        ? 3.65 + rand() * 0.91
+        : 0.85 + rand() * 3.64;
     let next = end;
     plan.push({ at: end, t: finalTier });
     if (!late)
       for (let t = finalTier - 1; t > 0; t--) {
-        if (rand() < 0.28) continue;
+        if (t !== finalTier - 1 && rand() < 0.24) continue;
         next -= 0.82 + rand() * 0.55;
         if (next < 0.58) break;
         plan.unshift({ at: next, t });
       }
   }
+  if (sequence)
+    plan = Array.from({ length: finalTier }, (_, i) => ({
+      at: 4.48 - (finalTier - i - 1) * 1.07,
+      t: i + 1,
+    }));
   tier = -1;
   pulse = -10000;
   tint(0);
@@ -189,6 +237,23 @@ function advance(now) {
   const up = n > tier;
   tint(n);
   pulse = up ? now : -10000;
+  const tag = $("#breakthrough");
+  tag.replaceChildren();
+  if (up && !reduced) {
+    const line = document.createElement("span");
+    line.textContent = ["", "翡翠突破", "紫電突破", "熾金突破", "白金爆發"][n];
+    tag.append(line);
+    const k = n === 4 ? 1.125 : 1.065;
+    $("#meter").animate(
+      [
+        { transform: "scale(.97)" },
+        { transform: "scale(" + k + ")", offset: 0.37 },
+        { transform: "scale(1)" },
+      ],
+      { duration: 570, easing: "ease-out" },
+    );
+    tone(190 + n * 60, 0.62, 0.08, 570 + n * 235);
+  }
   if (up) {
     tone(105, 0.45, 0.1, 34);
     tone(330 + n * 120, 0.45, 0.045, 880 + n * 160);
@@ -255,7 +320,7 @@ function change(x) {
   $("#intro").inert = x !== "upgrade";
   app.dataset.phase = x;
   const names = {
-    idle: physical ? "起始價值" : "起始獎金",
+    idle: pool ? pool.name + "盲盒" : physical ? "起始價值" : "起始獎金",
     charge: "充能中",
     rewind: "充能暫停",
     stop: "揭曉中",
@@ -284,15 +349,16 @@ function boot() {
   lit = -1;
   start = performance.now();
   $("#receipt").hidden = true;
-  if (!bronze) $("#level").textContent = reward.origin === "vip8" ? "8" : "1";
+  if (!pool) $("#level").textContent = reward.origin === "vip8" ? "8" : "1";
   $("#reason").textContent =
     reward.origin === "vip8"
       ? "VIP 8　·　升級獎勵"
       : "首筆合資格成交　＋1,000 VIP XP";
   if (reward.origin === "vip8")
     $("#new-title").textContent = "VIP 7 → VIP 8　·　費率優惠已升級";
-  if (bronze) $("#reason").textContent = "已解鎖 · 五階 USDT 獎池";
-  if (!realBox && !bronze) {
+  if (pool)
+    $("#reason").textContent = pool.items.length + " 款獎勵 · 長按 5 秒充能";
+  if (!realBox && !pool) {
     $("#new-title").textContent = "數字滾輪 · 動畫示範";
     $("#unlock").textContent = "USDT 開獎測試";
     $("#reason").textContent = "示範金額不代表先鋒盲盒獎品";
@@ -376,14 +442,15 @@ function collect() {
   change("receipt");
   $("#receipt").hidden = false;
   $("#earned").textContent = reward.amount.toLocaleString("en-US") + " USDT";
-  if (physical) $("#earned").textContent = "參考價值 $19";
-  if (!bronze)
+  if (physical)
+    $("#earned").textContent = item ? item.description : "參考價值 $19";
+  if (!pool)
     $("#historyLevel").textContent = reward.origin === "vip8" ? "8" : "1";
   $("#return").focus({ preventScroll: true });
 }
 function replay(amount) {
   history.replaceState(null, "", "reveal.html?amount=" + amount);
-  reward = rewardState.issue(amount);
+  reward = rewardState.issue(amount, "preview", location.search);
   boot();
 }
 for (const [title, n] of [
@@ -409,7 +476,7 @@ function stop(now) {
   change("stop");
   start = now;
   targets = digits(reward.amount).map((v, i) => {
-    const from = turns * (1 + i * 0.093) + (i === cols - 1 ? floor : 0);
+    const from = turns * (1 + i * 0.093) + digits(floor)[i];
     const count = v + 10 * Math.ceil((from + 6 + i * 1.2 - v) / 10);
     return { from, count };
   });
@@ -419,11 +486,21 @@ function finish(burst = true) {
   if (phase === "done") return;
   rewardState.set(reward, "revealed");
   tint(finalTier);
+  core.style.removeProperty("opacity");
+  core.style.removeProperty("transform");
   change("done");
-  $("#label").textContent = physical ? "進階獎" : names[tier] + "獎金";
+  $("#label").textContent = item
+    ? item.rank + " · " + (physical ? "實物獎品" : "USDT")
+    : physical
+      ? "進階獎"
+      : names[tier] + "獎金";
+  if (pool) $(".unit").textContent = physical ? "參考價值 USD" : "USDT";
+  $("#breakthrough").replaceChildren();
   if (physical) {
     $("#physical").hidden = false;
-    $(".sr").textContent = "先鋒盲盒進階獎，參考價值 19 美元";
+    $(".sr").textContent = item
+      ? item.description
+      : "先鋒盲盒進階獎，參考價值 19 美元";
   }
 
   blast = burst ? performance.now() : -10000;
@@ -457,15 +534,13 @@ function paint(now = performance.now()) {
     let pos = done
       ? target[i]
       : rest
-        ? i === cols - 1
-          ? floor
-          : 0
-        : turns * (1 + i * 0.093) + (i === cols - 1 ? floor : 0);
+        ? digits(floor)[i]
+        : turns * (1 + i * 0.093) + digits(floor)[i];
     if (phase === "stop") {
       const progress = clamp((now - start) / (780 + i * 88));
       pos = mix(targets[i].from, targets[i].count, 1 - (1 - progress) ** 2.5);
     }
-    if (reduced && !done) pos = i === cols - 1 ? floor : 0;
+    if (reduced && !done) pos = digits(floor)[i];
     ctx.save();
     ctx.beginPath();
     ctx.rect(x - step * 0.5, 0, step, H);
@@ -603,7 +678,18 @@ function effects(now) {
     const peak = tier === 4;
     const next = plan.find((e) => e.at > p * 5);
     if (next && phase === "charge") {
-      const hush = clamp(1 - (next.at - p * 5) / 0.14);
+      const hush = clamp(1 - (next.at - p * 5) / 0.235);
+      if (hush > 0) {
+        g.save();
+        g.translate(cx, cy);
+        for (const f of fragments.slice(0, 57)) {
+          g.rotate(f.angle);
+          g.globalAlpha = hush;
+          g.fillStyle = "#e7faff";
+          g.fillRect((1 - hush) * unit * 0.5 * f.speed, 0, unit * 0.09, 1.8);
+        }
+        g.restore();
+      }
       g.save();
       g.globalCompositeOperation = "source-over";
       g.fillStyle = "rgba(0,3,19," + 0.58 * hush + ")";
@@ -612,7 +698,31 @@ function effects(now) {
     }
     glow(cx, cy, unit * 0.56, c, 0.1 + p * 0.12);
     if (age >= 0 && age < 1) {
-      const fade = (1 - age) ** 2;
+      const fade = (1 - age) ** 1.52;
+      const strength = 0.36 + tier * 0.15;
+      g.save();
+      g.translate(cx, cy);
+      const radius = h * 1.23 * (1 - (1 - Math.min(1, age * 1.7)) ** 3);
+      const band = g.createRadialGradient(0, 0, 0, 0, 0, Math.max(2, radius));
+      band.addColorStop(0, "transparent");
+      band.addColorStop(0.55, c + "12");
+      band.addColorStop(0.88, c + "ae");
+      band.addColorStop(0.987, "#ffffffe0");
+      band.addColorStop(1, "transparent");
+      g.fillStyle = band;
+      g.globalAlpha = fade * strength;
+      g.fillRect(-w, -h, w * 2, h * 2);
+      g.globalAlpha = fade * 0.48 * strength;
+      g.fillStyle = c;
+      for (let i = 0; i < 22; i++) {
+        g.rotate(PI / 11);
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(-9, -h * 0.87);
+        g.lineTo(18, -h * 0.87);
+        g.fill();
+      }
+      g.restore();
       if (peak) {
         glow(cx, cy, h * 1.32, "#fff8da", fade * 0.92);
         glow(cx, cy, h * 0.72, "#fff", fade);
@@ -637,8 +747,15 @@ function effects(now) {
       g.stroke();
       g.restore();
     }
-    if (phase === "stop")
-      glow(cx, cy, unit * 0.54, c, clamp((now - start) / 1050) * 0.65);
+    if (phase === "stop") {
+      const u = clamp((now - start) / (860 + (cols - 1) * 88));
+      glow(cx, cy, unit * (0.51 - 0.37 * u), c, 0.28 + 0.7 * u);
+      core.style.transform = "scale(" + (1 - 0.36 * u ** 4) + ")";
+      core.style.opacity = 1 - 0.97 * u ** 4;
+    } else {
+      core.style.removeProperty("transform");
+      core.style.removeProperty("opacity");
+    }
   }
   g.restore();
 }
@@ -669,9 +786,33 @@ function tick(now) {
     lit = count;
   }
   if (phase !== "receipt") {
+    const age = Math.max(0, now - pulse) / 1000;
+    const beat = Math.max(0, 1 - age / 1.05);
+    if (phase === "upgrade") idleAura(reduced ? 0 : now);
+    else if (!reduced || frame === -1 || phase === "done")
+      aura(
+        reduced ? 0 : now,
+        phase === "done" ? 0.18 : p,
+        tier ? colors[tier] : null,
+        reduced ? 0 : beat,
+      );
     app.style.setProperty("--p", p);
     app.style.setProperty("--power", reduced ? 0 : p);
     drawCore(dt);
+    if (tier && phase !== "done" && !reduced) {
+      // Tint only the interior; retain the grade's alloy, hardware and logo.
+      coreCtx.save();
+      coreCtx.translate(256, 265);
+      coreCtx.rotate(0.51);
+      coreCtx.beginPath();
+      coreCtx.roundRect(-78, -94, 156, 189, 38);
+      coreCtx.clip();
+      coreCtx.globalCompositeOperation = "color";
+      coreCtx.globalAlpha = 0.93;
+      coreCtx.fillStyle = colors[tier];
+      coreCtx.fillRect(-82, -100, 164, 200);
+      coreCtx.restore();
+    }
     if ((phase !== "done" && phase !== "idle") || now - lastPaint > 110) {
       paint(now);
       lastPaint = now;

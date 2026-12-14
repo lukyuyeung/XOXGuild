@@ -557,3 +557,24 @@ main{width:min(100%,440px,max(320px,56.34svh))}
 #scenarios[hidden],#prize[hidden]{display:none}
 #receipt #earned{font-size:min(10cqw,5.3dvh)}
 @media(max-height:620px){.orbit{height:22dvh}.upgrade-panel{padding:14px 4%}}
+#core{filter:brightness(calc(1 + var(--power)*.09));z-index:1}
+#core.loading{background-image:var(--fallback,url(poster.webp))}
+.orbit img{position:relative;mix-blend-mode:screen}
+.orbit .atmosphere,.stage .atmosphere{inset:-8% -7%;width:114%;height:116%}
+#breakthrough{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;z-index:5}
+#breakthrough span{color:#fff;background:linear-gradient(90deg,transparent,#030920ed 26% 74%,transparent);width:100%;text-align:center;padding:10px 0;font-size:8.6cqw;font-weight:900;letter-spacing:.15em;text-shadow:0 0 7px var(--glow),0 0 22px var(--glow);animation:upgradeHit .85s both}
+@keyframes upgradeHit{0%{opacity:0;transform:translateY(45%) scale(.55)}22%{opacity:1;transform:scale(1.12)}43%,65%{transform:scale(1);opacity:1}100%{opacity:0;transform:translateY(-45%) scale(1.06)}}
+main:not([data-tier="1"]) #meter{box-shadow:0 0 12px var(--glow),0 0 40px color-mix(in srgb,var(--glow) 55%,transparent)}
+main:not([data-tier="1"]) #inside{background:linear-gradient(var(--dark),#050b19 40% 60%,var(--dark))}
+main:not([data-tier="1"]) #label{color:var(--light);text-shadow:0 0 12px var(--glow)}
+main:not([data-tier="1"]):before{box-shadow:inset 0 0 38px color-mix(in srgb,var(--glow) 32%,transparent)}
+main[data-tier="5"]:before{box-shadow:inset 0 0 12px #fff4af99,inset 0 0 64px #ffb30077;border-color:#ffee9c}
+#physical{z-index:2;position:relative;max-width:94%;background:linear-gradient(125deg,var(--dark),#040d20 70%);border-color:var(--light);box-shadow:0 0 30px var(--glow);padding:12px 18px;animation:prizeIn .65s both cubic-bezier(.16,1.4,.36,1)}
+#physical h2{color:#fff;line-height:1.25}
+#physical p,#physical small{color:var(--light)}
+@keyframes prizeIn{from{opacity:0;transform:scale(.6) translateY(30%)}}
+.invite-mode #intro h1{font-size:min(15cqw,8dvh)}
+.invite-mode .unit{letter-spacing:.2em}
+.invite-mode #earned{font-size:min(8cqw,5dvh);overflow-wrap:anywhere;max-width:94%}
+#prize{z-index:1}
+.title #label{white-space:nowrap;text-align:center}.invite-mode[data-phase="done"] .title #label{font-size:min(6cqw,3.4dvh);letter-spacing:.06em}.invite-mode[data-phase="done"] .title i{width:12%}
