@@ -95,7 +95,13 @@ const Aura = (() => {
     host.style.setProperty("--alloy", base);
     let clock = 0,
       prev = 0;
-    return function paint(now, energy = 0, accent = null, beat = 0) {
+    return function paint(
+      now,
+      energy = 0,
+      accent = null,
+      beat = 0,
+      revealed = false,
+    ) {
       if (!canvas.clientWidth) return;
       clock += Math.min(60, now - prev) * 0.001 * (1 + energy * 2.1);
       prev = now;
@@ -115,6 +121,7 @@ const Aura = (() => {
       const unit = Math.min(w, h);
       g.translate(w / 2, h / 2);
       g.scale(unit, unit);
+      if (revealed) g.translate(0, -0.09);
       const bright = accent || spark;
       g.globalCompositeOperation = "lighter";
       if (grade > 0 || energy > 0.25) {
@@ -181,7 +188,7 @@ const Aura = (() => {
           }
         }
       }
-      if (grade === 3 || grade === 6 || beat > 0.1) {
+      if (!revealed && (grade === 3 || grade === 6 || beat > 0.1)) {
         for (let i = 0; i < 2; i++) {
           const k = (t * 0.37 + i * 0.5) % 1;
           g.globalAlpha = (1 - k) * (0.4 + energy * 0.32);
@@ -192,7 +199,7 @@ const Aura = (() => {
           g.stroke();
         }
       }
-      if (grade >= 5 || beat > 0.04) {
+      if (!revealed && (grade >= 5 || beat > 0.04)) {
         for (let j = 0; j < (grade === 6 ? 5 : 3); j++) {
           const a = t * 0.39 + j * 2.4,
             v = Math.floor(t * 7 + j);
@@ -204,15 +211,15 @@ const Aura = (() => {
             const angle = a + k * 0.051,
               r =
                 0.37 +
-                0.065 * sin(k * 2.8 + v * 9.5) +
-                0.035 * sin(k * 7 + v) +
+                0.019 * sin(k * 1.41 + v * 9.5) +
+                0.013 * sin(k * 5 + v) +
                 0.06 * beat;
             g.lineTo(r * cos(angle), r * sin(angle));
           }
           g.strokeStyle = j % 2 ? base : bright;
           g.shadowColor = g.strokeStyle;
           g.shadowBlur = 9;
-          g.lineWidth = 0.009;
+          g.lineWidth = 0.005;
           g.stroke();
           g.shadowBlur = 0;
           g.strokeStyle = "#f6ffff";

@@ -551,9 +551,6 @@ main{width:min(100%,440px,max(320px,56.34svh))}
 #load{width:88%;margin:12px auto}
 #load:after{animation-duration:3.6s}
 #open-now{display:block;margin:auto;width:90%;font-size:18px;font-weight:bold;padding:14px;border-radius:40px;background:linear-gradient(#319cff,#0352e7);box-shadow:inset 0 1px 2px white,0 6px 20px #0059ff55}
-#physical{padding:18px 12px;border-radius:22px;background:#201847;border:1px solid var(--glow);text-align:center;line-height:1.5}
-#physical h2{font-size:min(5.4cqw,3dvh);margin:10px 0}
-#physical small,#physical p{color:#e0dcff;font-size:14px}
 #scenarios[hidden],#prize[hidden]{display:none}
 #receipt #earned{font-size:min(10cqw,5.3dvh)}
 @media(max-height:620px){.orbit{height:22dvh}.upgrade-panel{padding:14px 4%}}
@@ -569,12 +566,32 @@ main:not([data-tier="1"]) #inside{background:linear-gradient(var(--dark),#050b19
 main:not([data-tier="1"]) #label{color:var(--light);text-shadow:0 0 12px var(--glow)}
 main:not([data-tier="1"]):before{box-shadow:inset 0 0 38px color-mix(in srgb,var(--glow) 32%,transparent)}
 main[data-tier="5"]:before{box-shadow:inset 0 0 12px #fff4af99,inset 0 0 64px #ffb30077;border-color:#ffee9c}
-#physical{z-index:2;position:relative;max-width:94%;background:linear-gradient(125deg,var(--dark),#040d20 70%);border-color:var(--light);box-shadow:0 0 30px var(--glow);padding:12px 18px;animation:prizeIn .65s both cubic-bezier(.16,1.4,.36,1)}
-#physical h2{color:#fff;line-height:1.25}
-#physical p,#physical small{color:var(--light)}
 @keyframes prizeIn{from{opacity:0;transform:scale(.6) translateY(30%)}}
 .invite-mode #intro h1{font-size:min(15cqw,8dvh)}
 .invite-mode .unit{letter-spacing:.2em}
 .invite-mode #earned{font-size:min(8cqw,5dvh);overflow-wrap:anywhere;max-width:94%}
 #prize{z-index:1}
 .title #label{white-space:nowrap;text-align:center}.invite-mode[data-phase="done"] .title #label{font-size:min(6cqw,3.4dvh);letter-spacing:.06em}.invite-mode[data-phase="done"] .title i{width:12%}
+#physical:not([hidden]) {
+  position:absolute; inset:4% 0 0; z-index:4;
+  display:flex; flex-direction:column; align-items:center;
+  text-align:center; text-shadow:0 2px 6px #000,0 0 14px #001127;
+}
+.products {
+  display:flex; flex:1; min-height:0; width:90%; justify-content:center;
+  position:relative; align-items:center;
+  background:radial-gradient(ellipse closest-side,var(--glow),transparent);
+}
+.products img {
+  width:46%; height:98%; object-fit:contain;
+  filter:drop-shadow(0 9px 8px #0009) drop-shadow(0 0 10px color-mix(in srgb,var(--glow) 46%,transparent));
+  animation:prizeIn .62s both cubic-bezier(.16,1.25,.36,1);
+}
+.products img:only-child{width:91%}
+#physical small{display:none}
+#physical h2 {font-size:min(5.6cqw,3dvh);line-height:1.2;color:white;margin:1.1dvh 0 .5dvh;text-wrap:balance}
+#physical p{font-size:min(4.2cqw,2.1dvh);color:var(--light);font-weight:600}
+#physical p:after{content:"  ·  圖片僅供參考";font-size:.78em;color:#c2d0de;font-weight:400}
+.physical #receipt #earned{font-size:min(6.8cqw,4dvh);text-wrap:balance}
+.physical[data-phase="done"] .stage .atmosphere{mask-image:linear-gradient(black 40%,transparent 84%)}
+@media(prefers-reduced-motion:reduce){.products img{animation:none}}

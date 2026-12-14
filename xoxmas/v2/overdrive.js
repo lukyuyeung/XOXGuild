@@ -103,7 +103,30 @@ const aura = Aura.attach($(".stage"), grade);
 const idleAura = Aura.attach($(".orbit"), grade);
 atlas.src = pool ? "charge-" + grade + ".webp" : "core.webp";
 app.classList.toggle("physical", physical);
-if (physical) $("#prize").hidden = true;
+if (physical) {
+  $("#prize").hidden = true;
+  const illustrations = {
+    "iPad Pro": 0,
+    "16-inch MacBook Pro M5 Max": 1,
+    "iPhone 18 Duo": 2,
+    "Apple Watch Ultra": 3,
+    "AirPods Max": 4,
+    "AirPods Pro": 5,
+    "Nintendo Switch 2": 6,
+    "Ledger Stax": 7,
+    "Ledger Nano X": 8,
+  };
+  const ids = item
+    ? item.description.split(" / ").map((name) => illustrations[name])
+    : [9, 10];
+  for (const id of ids) {
+    if (id === undefined) continue;
+    const img = new Image();
+    img.alt = "";
+    img.src = "product-" + id + ".webp";
+    $(".products").append(img);
+  }
+}
 if (physical && !pool) $(".unit").textContent = "參考價值 USD";
 if (pool) {
   document.title = pool.name + "盲盒 · XOX";
@@ -443,7 +466,9 @@ function collect() {
   $("#receipt").hidden = false;
   $("#earned").textContent = reward.amount.toLocaleString("en-US") + " USDT";
   if (physical)
-    $("#earned").textContent = item ? item.description : "參考價值 $19";
+    $("#earned").textContent = item
+      ? item.description
+      : "Logitech Pebble 2 滑鼠 或 Anker 磁吸電源";
   if (!pool)
     $("#historyLevel").textContent = reward.origin === "vip8" ? "8" : "1";
   $("#return").focus({ preventScroll: true });
@@ -795,6 +820,7 @@ function tick(now) {
         phase === "done" ? 0.18 : p,
         tier ? colors[tier] : null,
         reduced ? 0 : beat,
+        phase === "done",
       );
     app.style.setProperty("--p", p);
     app.style.setProperty("--power", reduced ? 0 : p);
