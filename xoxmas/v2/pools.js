@@ -13,6 +13,9 @@ function render() {
     )
     .join("");
   $("#back").href = "race.html#" + (inv ? "invite" : rank ? "trade" : "vip");
+  const from = new URLSearchParams(location.search).get("from");
+  if (["profile", "vip", "trade", "invite"].includes(from))
+    $("#back").href = "race.html#" + from;
   const choices = rank
     ? [
         ["trade-rank", "個人交易量榜"],

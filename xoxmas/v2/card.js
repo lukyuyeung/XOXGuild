@@ -101,7 +101,7 @@ function shareCard() {
       ["勝 / 負", first ? "—" : "30 / 18"],
     ];
     if ($("#volume").checked)
-      stats.push(["交易量 (USDT)", first ? "500" : "150,000"]);
+      stats.push(["交易量 (USDT)", fresh ? "0" : first ? "500" : "150,000"]);
     if ($("#position").checked)
       stats.push([
         "個人排名",

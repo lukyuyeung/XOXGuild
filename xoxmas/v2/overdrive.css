@@ -545,7 +545,6 @@ main{width:min(100%,440px,max(320px,56.34svh))}
 .orbit img{height:100%;mask-image:radial-gradient(circle,#000 58%,transparent 71%)}
 [data-phase=upgrade] .orbit img{animation:arrival 1s cubic-bezier(.18,.9,.3,1.2) both}
 @keyframes arrival{from{transform:translateY(15%) scale(.3) rotate(-18deg);opacity:0}}
-.orbit:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 30deg,#6aeaff77 0deg,transparent 4deg 18deg);mask-image:radial-gradient(ellipse,black,transparent 68%);animation:flash 1.7s both}
 @keyframes flash{0%{transform:scale(.3);opacity:0}45%{opacity:1}100%{transform:scale(1.3);opacity:.4}}
 #reason{font-size:min(4.3cqw,2.1dvh);margin:6px 0}
 #load{width:88%;margin:12px auto}

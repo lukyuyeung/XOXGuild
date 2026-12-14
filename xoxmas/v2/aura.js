@@ -188,45 +188,6 @@ const Aura = (() => {
           }
         }
       }
-      if (!revealed && (grade === 3 || grade === 6 || beat > 0.1)) {
-        for (let i = 0; i < 2; i++) {
-          const k = (t * 0.37 + i * 0.5) % 1;
-          g.globalAlpha = (1 - k) * (0.4 + energy * 0.32);
-          g.strokeStyle = i ? bright : base;
-          g.lineWidth = 0.003;
-          g.beginPath();
-          g.arc(0, 0, 0.25 + 0.36 * k, 0, tau);
-          g.stroke();
-        }
-      }
-      if (!revealed && (grade >= 5 || beat > 0.04)) {
-        for (let j = 0; j < (grade === 6 ? 5 : 3); j++) {
-          const a = t * 0.39 + j * 2.4,
-            v = Math.floor(t * 7 + j);
-          g.globalAlpha =
-            Math.min(1, 0.42 + energy * 0.44 + beat) *
-            (0.7 + 0.3 * sin(t * 6 + j));
-          g.beginPath();
-          for (let k = 0; k < 25; k++) {
-            const angle = a + k * 0.051,
-              r =
-                0.37 +
-                0.019 * sin(k * 1.41 + v * 9.5) +
-                0.013 * sin(k * 5 + v) +
-                0.06 * beat;
-            g.lineTo(r * cos(angle), r * sin(angle));
-          }
-          g.strokeStyle = j % 2 ? base : bright;
-          g.shadowColor = g.strokeStyle;
-          g.shadowBlur = 9;
-          g.lineWidth = 0.005;
-          g.stroke();
-          g.shadowBlur = 0;
-          g.strokeStyle = "#f6ffff";
-          g.lineWidth = 0.0025;
-          g.stroke();
-        }
-      }
       g.globalAlpha = 1;
     };
   }

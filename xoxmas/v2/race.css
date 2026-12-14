@@ -1175,3 +1175,18 @@ body[data-page=invite] .ranking td:nth-child(3){white-space:nowrap}
 [data-mode=dark] .step{border-color:var(--line)}
 .art.capsule{mask-image:radial-gradient(circle closest-side,#000 88%,transparent)}
 body:is([data-page="trade"],[data-page="invite"]) .grid{width:100%;margin:0} .pool-access{margin-bottom:0} .ranking td:nth-child(2){overflow-wrap:anywhere} .stats b{overflow-wrap:anywhere}
+.track{border-radius:12px;background:var(--soft);padding:0 10px;font-size:clamp(12px,3.45vw,14px);color:var(--ink);margin:6px 0}
+.track a{color:var(--blue);font-weight:700}
+.track button{white-space:nowrap;font-size:13px}
+.qual summary{padding:8px 0;color:var(--blue);font-size:14px}
+.qual p,.summary>p{font-size:14px;line-height:1.55;color:var(--muted);margin:6px 0}
+.ranking tr:has(em){scroll-margin:56px 0 92px}
+[data-mode=dark] [role="status"]:not(:empty){background:#ecf6ff;color:#061429;z-index:8}
+.summary .tabs{margin:0 0 14px}
+.summary .tabs .active{color:white;background:#0969ec}
+.track{min-height:39px}
+.track button{min-height:39px}
+.start-flow{display:grid;gap:8px;margin:12px 0}
+.start-flow button{margin:0}
+.start-flow small{line-height:1.45}
+body[data-page=invite] .grid>.pool-access{margin-block:10px}

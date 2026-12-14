@@ -162,6 +162,10 @@ if (pool) {
       item.alternative || "示範獎品 · 金額為參考價值";
   }
 }
+if (reward.origin === "vip8") {
+  $("#return").href = "race.html#vip";
+  $("#return").textContent = "返回升級禮遇";
+}
 if (realBox || pool) $("#scenarios").hidden = true;
 let phase = "upgrade",
   p = 0,
@@ -460,6 +464,10 @@ press.onclick = (e) => {
   if (phase === "done" && (!ignoreRelease || e.detail === 0)) collect();
   else if (phase === "idle" && e.detail === 0) begin(true);
 };
+$("#return").onclick = (e) => {
+  e.preventDefault();
+  location.replace(e.currentTarget.href);
+};
 function collect() {
   rewardState.collect(reward);
   change("receipt");
@@ -725,29 +733,7 @@ function effects(now) {
     if (age >= 0 && age < 1) {
       const fade = (1 - age) ** 1.52;
       const strength = 0.36 + tier * 0.15;
-      g.save();
-      g.translate(cx, cy);
-      const radius = h * 1.23 * (1 - (1 - Math.min(1, age * 1.7)) ** 3);
-      const band = g.createRadialGradient(0, 0, 0, 0, 0, Math.max(2, radius));
-      band.addColorStop(0, "transparent");
-      band.addColorStop(0.55, c + "12");
-      band.addColorStop(0.88, c + "ae");
-      band.addColorStop(0.987, "#ffffffe0");
-      band.addColorStop(1, "transparent");
-      g.fillStyle = band;
-      g.globalAlpha = fade * strength;
-      g.fillRect(-w, -h, w * 2, h * 2);
-      g.globalAlpha = fade * 0.48 * strength;
-      g.fillStyle = c;
-      for (let i = 0; i < 22; i++) {
-        g.rotate(PI / 11);
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(-9, -h * 0.87);
-        g.lineTo(18, -h * 0.87);
-        g.fill();
-      }
-      g.restore();
+      glow(cx, cy, h * (0.25 + age), c, fade * strength);
       if (peak) {
         glow(cx, cy, h * 1.32, "#fff8da", fade * 0.92);
         glow(cx, cy, h * 0.72, "#fff", fade);
@@ -764,12 +750,6 @@ function effects(now) {
         g.fillRect(r, 0, (peak ? 110 : 32) * fade * f.speed, f.size * 0.7);
         g.restore();
       }
-      g.globalAlpha = fade;
-      g.strokeStyle = c;
-      g.lineWidth = 6 * fade;
-      g.beginPath();
-      g.arc(0, 0, unit * (0.15 + age * 1.22), 0, 2 * PI);
-      g.stroke();
       g.restore();
     }
     if (phase === "stop") {
