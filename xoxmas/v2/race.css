@@ -566,7 +566,7 @@ summary {
     font-size: 42px;
   }
 }
-@media (max-width: 790px) {
+@media all {
   body:before {
     background-size: auto 100%;
     background-position: 20% center;
@@ -795,7 +795,7 @@ footer span {
   display: inline-block;
   padding: 4px 14px;
 }
-@media (max-width: 790px) {
+@media all {
   main:has(.ladder) .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -852,7 +852,7 @@ footer span {
     text-align: left;
   }
 }
-@media (max-width: 790px) {
+@media all {
   .step {
     height: 68px;
   }
@@ -1061,7 +1061,7 @@ input {
     font-size: 15px;
   }
 }
-@media (max-width: 790px) {
+@media all {
   .grid {
     display: grid;
     grid-template-columns: 100%;
@@ -1118,6 +1118,23 @@ input {
   }
 }
 body:is([data-page="trade"],[data-page="invite"]) main{width:min(94%,840px)}
-@media(max-width:790px){body:is([data-page="trade"],[data-page="invite"]) main{width:min(94%,520px)}}
+@media all{body:is([data-page="trade"],[data-page="invite"]) main{width:min(94%,520px)}}
 .starter-link{color:#065bdd;font-weight:bold;justify-content:center;background:#edf5ff;border-radius:12px;padding:12px;margin:12px 0}
 .art.a1.vanguard{background-image:url(vanguard.webp);transform:none}
+html {background:#dfe9f7}
+body {margin:auto;max-width:440px;min-height:100dvh}
+body:before{display:none}
+nav {max-width:440px;left:50%;transform:translateX(-50%)}
+nav svg{width:26px;height:26px}
+nav a{font-size:13px}
+dialog{width:min(94vw,416px)}
+.art.capsule {background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 4px 5px #00205525);transform:none}
+.boost img{float:right;width:40px}
+.boost small{max-width:84%}
+.gallery-link{color:#075ce4;display:block;text-align:center;font-weight:bold;margin:12px 0}
+#card{width:100%;display:block;margin:8px auto 12px;border-radius:14px}
+select{font:inherit;padding:10px;background:#edf4ff;color:#064dae;border:none;border-radius:10px;flex:1;min-width:0}
+.choices{font-size:14px;display:flex;justify-content:space-around;margin-top:12px}
+.choices input{display:inline-block;width:auto;vertical-align:middle;margin:0 5px}
+dialog:has(#card){padding:14px}
+@media(max-height:740px){#card{max-height:42dvh;object-fit:contain}}

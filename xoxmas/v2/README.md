@@ -1,6 +1,6 @@
 # XOXMAS v2 互動設計評審
 
-[新手任務示範與串接說明](MISSIONS.md)
+[19 款 Capsule](capsules.jpg) · [五份禮物與雙倍 XP](gifts.jpg) · [分享卡](cards.jpg) · [設計圖鑑](https://xoxmas-sprint-2627.almondcrab34.chatgpt.site/design.html)
 
 [私密 Site](https://xoxmas-sprint-2627.almondcrab34.chatgpt.site) · [手機版四頁](preview.jpg)
 
@@ -11,4 +11,4 @@
 - 這是互動樣本，註冊及登入均不接收真實憑證。正式版需接 XOX 官方註冊、登入及新戶資格查詢，伺服器須檢查開戶時間、UID、報名時間與有效成交，前端 localStorage 的 xoxDemo2 不可作為驗證依據。
 - 顯示名稱與頭像選項目前只儲存在本機。待接入費率表，按市場及掛單／吃單顯示。戰績需確認勝負按平倉還是訂單、報酬率分母、是否扣費、獎池快照及審核狀態。報名前為活動整體樣本，報名後載入已參賽樣本。
 - 排名依有效交易量。XP 不加倍計入交易量。VIP 進度暫採累積值除以下級門檻，待提供每一級起點。邀請獨立計分，預覽採個人綁定，保留 L1/L2。正式計分起點及取消組隊待確認。
-- 兌換僅扣可用分，保留累積分。兌換成功預留 #opening-stage，未實作開箱抽獎。預覽用 Guild 能量艙、頭像和前三名獎牌，4–10 使用暫定名次徽章。正式上線前須換上審定的獎章、盲盒原圖，並複核 XOX Brand Kit。
+- 兌換僅扣可用分，保留累積分。兌換成功預留 #opening-stage，未實作開箱抽獎。預覽採用 12 階 VIP 與 7 款邀請 Capsule、Guild 頭像和前三名獎牌，4–10 使用暫定名次徽章。正式上線前須換上審定的獎章、盲盒原圖，並複核 XOX Brand Kit。

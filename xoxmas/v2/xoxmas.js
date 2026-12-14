@@ -5,11 +5,11 @@ const rewardArtVersion = index => '?v=' + rewardArtVersions[index];
 const giftArt = ['gift-0.png', 'gift-1.png', 'gift-2.png', 'gift-3.png', 'gift-4.png'];
 const giftArtVersions = [2, 2, 2, 3, 3];
 const rewards = [
-  ['永久 4.5 bps 手續費', '累計交易量達 1,000,000 USDT\n即可解鎖永久手續費優惠'],
-  ['20% Bonus Credit', '入金可享 20% Bonus Credit，最高 $5,000。'],
-  ['Buy $10 Gift $10', '買 $10，送 $10。'],
-  ['登記送 $5 Trial Fund', '完成登記可獲 $5 Trial Fund。'],
-  ['爆倉返還', '交易量達到指定門檻後，可分階段解鎖返還。詳情待公布。']
+ ['VIP 永久保級','升級後長享對應費率，暫停交易也不會降級。'],
+ ['20% Bonus Credit','入金滿 1,000 USDT，最高加成 5,000 USDT。僅作保證金，不可提取。'],
+ ['10 USDT 體驗金','可單獨開倉，也可搭配自有資金使用。'],
+ ['5 USDT 體驗券','一張券提供全部開倉保證金，無需另行入金。'],
+ ['XOX Rewind','按最終 VIP 費率重算，返還多付手續費差額的 150%。']
 ];
 const scene = document.querySelector('.scene');
 const giftArea = document.querySelector('.gifts');
@@ -38,7 +38,7 @@ const gifts = rewards.map(([title, copy], index) => {
   button.lastElementChild.textContent = '拆開禮物';
   button.addEventListener('click', () => {
     selected = index;
-    rewardArt.src = cleanArt + 'reward-' + index + '.png' + rewardArtVersion(index);
+    rewardArt.src = 'perk-' + index + '.webp' + rewardArtVersion(index);
     document.querySelector('#benefit-title').textContent = title;
     document.querySelector('#benefit-copy').textContent = copy;
     collect.textContent = opened.has(index) ? '返回' : '收下禮物';
@@ -62,7 +62,7 @@ function showGift(selected) {
   opened.add(selected);
   const {button: gift} = gifts[selected];
   gift.classList.add('opened');
-  gift.firstElementChild.src = cleanArt + 'reward-' + selected + '.png' + rewardArtVersion(selected);
+  gift.firstElementChild.src = 'perk-' + selected + '.webp' + rewardArtVersion(selected);
   gift.firstElementChild.hidden = false;
   gift.lastElementChild.textContent = rewards[selected][0];
   gift.setAttribute('aria-label', '查看福利：' + rewards[selected][0]);
@@ -75,8 +75,8 @@ try {
 } catch {}
 
 document.querySelector('.window').addEventListener('click', event => {
-  guild.querySelector('h2').textContent = 'Guild 预告';
-  guild.querySelector('.preview-placeholder').textContent = 'Guild 预告正在按新风格重新制作。';
+  guild.querySelector('h2').textContent = 'Guild 預告';
+  guild.querySelector('.preview-placeholder').textContent = 'XOX Guild 即將啟航。';
   openDialog(guild, event.currentTarget);
 });
 
