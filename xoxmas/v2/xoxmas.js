@@ -1,6 +1,6 @@
 const art = '../assets/xoxmas-v8/';
 const cleanArt = '../assets/xoxmas-v10/';
-const badgeSrc = i => i === 1 ? cleanArt + 'reward-1.png' : 'plate-' + [0,0,1,2,3][i] + '.webp';
+const badgeSrc = i => i === 1 ? cleanArt + 'reward-1.png' : 'gift-art-' + i + '.webp';
 const giftArt = ['gift-0.png', 'gift-1.png', 'gift-2.png', 'gift-3.png', 'gift-4.png'];
 const giftArtVersions = [2, 2, 2, 3, 3];
 const rewards = [

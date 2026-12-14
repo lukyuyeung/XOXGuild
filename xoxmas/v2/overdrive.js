@@ -20,7 +20,7 @@ function drawCore(dt) {
     idleRate +
     0.042 * Math.sin(flowTime * 1.21) +
     0.018 * Math.sin(flowTime * 2.08);
-  const speed = driving ? 2.35 + 1.65 * p : drift;
+  const speed = driving ? idleRate + 3.5 * p * (0.68 + 0.32 * p) : drift;
   rate += (speed - rate) * (1 - Math.exp(-dt * (driving ? 8 : 4.5)));
   if (!reduced) spin = (spin + dt * rate) % 1;
   const position = spin * 48;
