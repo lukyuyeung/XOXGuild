@@ -45,11 +45,18 @@ const demo = {
   history: [],
 };
 try {
-  Object.assign(demo, JSON.parse(localStorage.xoxDemo2 || "{}"));
+  Object.assign(
+    demo,
+    JSON.parse(
+      (sessionStorage.xoxStarter === "yes"
+        ? localStorage.xoxStarterDemo
+        : localStorage.xoxDemo2) || "{}",
+    ),
+  );
 } catch {}
 const save = () => {
   try {
-    localStorage.xoxDemo2 = JSON.stringify(demo);
+    localStorage[first ? "xoxStarterDemo" : "xoxDemo2"] = JSON.stringify(demo);
   } catch {}
 };
 const fmt = (n) => n.toLocaleString("en-US");
@@ -69,16 +76,24 @@ function toast(msg) {
 const table = (heads, rows) =>
   `<table><thead><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 const tier = (l) => prizes.tiers.findLastIndex((t) => t.min <= l);
-const level = 8,
-  xp = 300000,
+const first = demo.starter === true,
+  level = first ? 1 : 8,
+  xp = first ? 1000 : 300000,
   target = 350000;
+function progressLine() {
+  if (first)
+    return (
+      '<div class="row"><b>VIP 1</b><em>已達成</em></div>' +
+      bar(1000, 1000) +
+      "<small>1,000 VIP XP · 首筆合資格成交</small>"
+    );
+  return progress();
+}
 function vip() {
   const next = prizes.tiers[tier(level) + 1];
   return `<aside><section class="hero">
 ${vanguard(0)}<span class="tag">✦　活動 XP ×2</span><p>目前等級</p><strong>VIP ${level}</strong>
-<div class="row"><b>下一級 VIP ${level + 1}</b><em>${((xp / target) * 100).toFixed(1)}%</em></div>
-${bar(xp, target)}<small>${fmt(xp)} / ${fmt(target)} VIP XP</small>
-<p>再交易 <em>${fmt((target - xp) / 2)} USD</em> 即可升級</p></section>
+${progressLine()}</section>
 <section class="next"><div class="row"><h2>下一檔獎池</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
 <div class="row">${vanguard(1)}<div><h3>${next.name[0]}</h3><em>VIP ${next.min} 解鎖</em></div>${btn("box1", "預覽", "soft")}</div>
 <small>尚欠 ${fmt((Number(next.xp.replaceAll(",", "")) - xp) / 2)} USD 交易量</small></section></aside>
@@ -131,9 +146,15 @@ const stat = (a, b) => `<div><small>${a}</small><b>${b}</b></div>`;
 const progress = () =>
   `<div class="row"><b>VIP 8</b><em>VIP 9</em></div>${bar(xp, target)}<div class="row"><small>${fmt(xp)} / ${fmt(target)} VIP XP</small><em>85.7%</em></div><p>再交易 <em>25,000 USD</em> 即可升級</p>`;
 function profile() {
-  return `<section class="personal">${profileLine()}${progress()}<div class="boost"><img src="perk-5.webp" alt=""><b>VIP XP ×2</b><small>2026/12/21 00:00 – 2027/01/31 23:59 UTC</small></div><div class="row fee">VIP 8 交易費率<em>待官方費率表</em></div></section>
+  const prize = rewardState
+    .read()
+    .receipts?.find((r) => r.origin === (first ? "new" : "vip8"));
+  const entry = prize
+    ? `<div class="row fee">先鋒盲盒 · 已收下<em>${Number(prize.amount).toLocaleString()} USDT</em></div>`
+    : "";
+  return `<section class="personal">${profileLine()}${progressLine()}<div class="boost"><img src="perk-5.webp" alt=""><b>VIP XP ×2</b><small>2026/12/21 00:00 – 2027/01/31 23:59 UTC</small></div><div class="row fee">VIP ${level} 交易費率<em>待官方費率表</em></div>${entry}</section>
 <section class="personal"><div class="row"><h2>活動戰績</h2>${btn("card", "分享戰績 ↗", "soft")}</div>
-<div class="stats">${stat("交易量 (USDT)", "150,000")}${stat("交易總筆數", "48")}${stat("勝負 · 勝率", "30 W / 18 L · 62.5%")}${stat("總回報率", "+8.42%")}${stat("個人獎池排名", demo.joined ? "第 18 名" : "尚未報名")}${stat("預估獎金", demo.joined ? "390 USDT" : "—")}</div>
+<div class="stats">${stat("交易量 (USDT)", first ? "500" : "150,000")}${stat("交易總筆數", first ? "1" : "48")}${stat("勝負 · 勝率", first ? "—" : "30 W / 18 L · 62.5%")}${stat("總回報率", first ? "—" : "+8.42%")}${stat("個人獎池排名", demo.joined ? (first ? "待達標" : "第 18 名") : "尚未報名")}${stat("預估獎金", demo.joined && !first ? "390 USDT" : "—")}</div>
 ${demo.joined ? '<a class="btn wide" href="#trade">查看衝榜活動 ›</a>' : btn("register", "報名個人交易賽", "wide")}
 ${btn("logout", "登出示範帳戶", "link wide")}</section>`;
 }
@@ -148,7 +169,7 @@ function ranks(k) {
     v = k === "vip";
   const rows = people.map((n, i) => {
     const r = i + 1,
-      me = inv ? r === 15 : !v && demo.joined && r === 18;
+      me = inv ? r === 15 : !v && !first && demo.joined && r === 18;
     const who = me ? `<em>${nameHTML()}</em>` : n;
     if (inv) return [badge(r), who, (r === 15 ? 11 : scores[i]) + " 分"];
     const pct = parseFloat(
@@ -170,7 +191,7 @@ ${inv ? "" : `<div class="tabs">${["trade", "vip"].map((n, i) => btn(n + "Rank",
 ${table(inv ? ["排名", "邀請人", "累積積分"] : ["排名", "VIP 等級", "交易量 (USDT)", "預估 (USDT)"], rows)}</section>`;
 }
 function trade() {
-  return `<section class="summary">${profileLine()}<div class="stats">${stat("交易量排名", demo.joined ? "#18" : "未報名")}${stat("VIP XP", "300,000")}${stat("預估獎金", demo.joined ? "390 USDT" : "—")}</div>${demo.joined ? "" : btn("register", "報名個人交易賽", "wide")}<small>${demo.joined ? "距離第 17 名尚差 24,800 USDT。" : ""}以上為個人交易賽估算。雙倍 XP 僅用於升級。</small></section>
+  return `<section class="summary">${profileLine()}<div class="stats">${stat("交易量排名", demo.joined ? (first ? "待達標" : "#18") : "未報名")}${stat("VIP XP", fmt(xp))}${stat("預估獎金", demo.joined && !first ? "390 USDT" : "—")}</div>${demo.joined ? "" : btn("register", "報名個人交易賽", "wide")}<small>${demo.joined && !first ? "距離第 17 名尚差 24,800 USDT。" : ""}以上為個人交易賽估算。雙倍 XP 僅用於升級。</small></section>
 <div class="row pool">目前${board === "vip" ? " VIP " : "個人交易"}獎池 <b>${board === "vip" ? "36,000" : "26,000"} USDT</b></div>${ranks(board)}`;
 }
 function invite() {
@@ -200,8 +221,9 @@ function render() {
   $("header button").innerHTML = icon("rules") + "活動規則";
   $("main").innerHTML =
     `<div class="heading"><a aria-label="返回首頁" href="index.html#home">${icon("back")}</a><h1>${pages[page]}</h1><span>${icon("date")}2026.12.21 — 2027.01.31</span></div>
-<div class="grid">${demo.auth ? { profile, vip, trade, invite }[page]() : guest()}</div><footer><span><a href="design.html" class="gallery-link">XOXMAS 設計圖鑑　›</a>前端示範資料</span></footer>`;
-  if (page === "vip") $(".steps").scrollTop = $(".step").offsetHeight * 6;
+<div class="grid">${demo.auth ? { profile, vip, trade, invite }[page]() : guest()}</div><footer><span><a href="reveal.html" class="gallery-link">體驗 VIP 1 開箱　›</a><a href="design.html" class="gallery-link">XOXMAS 設計圖鑑　›</a>前端示範資料</span></footer>`;
+  if (page === "vip")
+    $(".steps").scrollTop = $(".step").offsetHeight * Math.max(0, level - 2);
 }
 
 function awards(k) {
@@ -313,13 +335,33 @@ document.addEventListener("click", async (e) => {
       case "signin":
         return modal(
           key === "signup" ? "註冊新 XOX 帳戶" : "登入 XOX",
-          `<p>正式版將由 XOX 驗證活動期間新開戶的 UID。這裡只載入本機範例，不會建立真實帳戶。</p>${btn("auth", "使用示範帳戶體驗", "wide")}`,
+          `<p>正式版將由 XOX 驗證活動期間新開戶的 UID。這裡只載入本機範例，不會建立真實帳戶。</p>${btn(key === "signup" ? "startVIP" : "auth", key === "signup" ? "模擬首筆成交並升至 VIP 1" : "使用示範帳戶體驗", "wide")}`,
         );
+      case "startVIP":
+        sessionStorage.xoxStarter = "yes";
+        localStorage.xoxStarterDemo = JSON.stringify({
+          auth: true,
+          starter: true,
+          joined: false,
+          claimed: true,
+          name: "Nova Trader",
+          face: 1,
+          history: [],
+          spent: 0,
+        });
+        rewardState.issue(35, "new");
+        location.replace("reveal.html");
+        return;
       case "auth":
         demo.auth = true;
         location.hash = "profile";
         break;
       case "logout":
+        if (first) {
+          sessionStorage.removeItem("xoxStarter");
+          location.replace("race.html#profile");
+          return;
+        }
         demo.auth = false;
         break;
       case "edit":
@@ -376,12 +418,12 @@ document.addEventListener("click", async (e) => {
       case "claim":
         return modal(
           "VIP 8 升級獎勵",
-          `${vanguard(0)}<center>先鋒盲盒 ×1</center><p>此為示範領取，紀錄只保留在這個瀏覽器。</p>${btn("receive", "確認領取", "wide")}`,
+          `${vanguard(0)}<center>先鋒盲盒 ×1</center><p>領取後會直接開箱，僅供示範。</p>${btn("receive", "領取並開箱", "wide")}`,
         );
       case "receive":
-        demo.claimed = true;
-        toast("已領取先鋒盲盒 ×1（示範）");
-        break;
+        rewardState.issue(35, "vip8");
+        location.replace("reveal.html");
+        return;
       case "tradeRank":
       case "vipRank":
         board = key.replace("Rank", "");

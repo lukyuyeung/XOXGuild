@@ -77,7 +77,7 @@ function shareCard() {
     img(1, x, 52, 214);
     text("2026.12.21  –  2027.01.31", x, 178, 31, 500, "#deeaff");
     text(
-      ($("#nickname").checked ? demo.name + "   ·   " : "") + "VIP 8",
+      ($("#nickname").checked ? demo.name + "   ·   " : "") + "VIP " + level,
       x,
       wide ? 280 : 310,
       42,
@@ -88,7 +88,7 @@ function shareCard() {
     const y = wide ? 376 : 422;
     text("活動總回報率", x, y, 36, 500, "#c9e2ff");
     text(
-      "+8.42%",
+      first ? "—" : "+8.42%",
       x,
       y + 151,
       wide ? 173 : 154,
@@ -97,12 +97,16 @@ function shareCard() {
       w * 0.57,
     );
     const stats = [
-      ["勝率", "62.5%"],
-      ["勝 / 負", "30 / 18"],
+      ["勝率", first ? "—" : "62.5%"],
+      ["勝 / 負", first ? "—" : "30 / 18"],
     ];
-    if ($("#volume").checked) stats.push(["交易量 (USDT)", "150,000"]);
+    if ($("#volume").checked)
+      stats.push(["交易量 (USDT)", first ? "500" : "150,000"]);
     if ($("#position").checked)
-      stats.push(["個人排名", demo.joined ? "#18" : "未報名"]);
+      stats.push([
+        "個人排名",
+        demo.joined ? (first ? "待達標" : "#18") : "未報名",
+      ]);
     c.fillStyle = "#071327cf";
     c.beginPath();
     c.roundRect(x, h - 305, w - 2 * x, 177, 28);
