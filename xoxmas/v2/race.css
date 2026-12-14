@@ -1149,7 +1149,7 @@ header button[data-do=rules]{margin-left:auto}
 [data-mode=dark]{color-scheme:dark;background:#010816;--blue:#76beff;--ink:#f2f7ff;--muted:#b1c5e1;--line:#253d5b;--soft:#183457}
 [data-mode=dark] body{background:radial-gradient(ellipse at 10% 0,#103668,transparent 35%),#061429}
 [data-mode=dark] header{background:#091c39}
-[data-mode=dark] :is(section,dialog,nav,.heading a,.scores th){background:#0e223f;color:var(--ink);border-color:#264564}
+[data-mode=dark] :is(section,dialog,.heading a,.scores th){background:#19191a;color:var(--ink);border-color:#303033}
 [data-mode=dark] :is(.boost,.ranking tr:has(em),.toprank,.current,.starter-link,.tabs .active,.tag,select,.faces button,input){color:var(--blue);background:#17375e}
 [data-mode=dark] .hero{background:linear-gradient(120deg,#134274,#0c203b)}
 [data-mode=dark] .gallery-link,[data-mode=dark] .heading a{color:var(--blue)}
@@ -1190,3 +1190,104 @@ body:is([data-page="trade"],[data-page="invite"]) .grid{width:100%;margin:0} .po
 .start-flow button{margin:0}
 .start-flow small{line-height:1.45}
 body[data-page=invite] .grid>.pool-access{margin-block:10px}
+/* Activity panel sits inside the XOX app viewport. */
+html[data-mode=dark]{background:#000;--ink:#fafafa;--muted:#bdbdc3;--line:#343437;--blue:#82afff;--soft:#262629}
+[data-mode=dark] body,[data-mode=dark] header,[data-mode=dark] body nav{background:#101010;color:var(--ink)}
+[data-mode=dark] :is(section,dialog,.ranking th){background:#19191a;color:var(--ink);border-color:#303033;box-shadow:none}
+[data-mode=dark] :is(.boost,.ranking tr:has(em),.current,.tabs .active,.tag,select,.faces button,input,.track,.pool-access,.soft){background:#28282b;color:var(--ink)}
+[data-mode=dark] .summary .tabs .active{background:#444447;color:#fff}
+[data-mode=dark] #theme-switch,[data-mode=dark] header button{background:#202022;color:#fff;border:1px solid #3a3a3d}
+[data-mode=dark] .art.capsule,[data-mode=dark] .rank-gift img,.showcase .aura-frame{mix-blend-mode:screen}
+body:has(#player){padding-bottom:calc(20px + var(--app-bottom-inset,env(safe-area-inset-bottom,0px)));font-size:16px}
+body:has(#player) header .wrap{height:68px;width:94%;gap:7px}
+body:has(#player) header button{font-size:14px;min-height:38px;padding:0 10px}
+.backHome{font-size:34px;line-height:1;color:white;min-width:32px}
+.eventLogo img{width:clamp(118px,35vw,154px)}
+body:has(#player) main.wrap{width:94%;margin:0 auto}
+#player{width:94%;margin:auto}
+#player:not(:empty){padding-top:8px}
+.passport,.performance,.standing{padding:16px;border-radius:20px}
+.passport .identity{gap:12px;margin:0 0 14px}
+.passport .identity>div{min-width:0}
+.passport .identity h2{font-size:21px;margin-bottom:6px;overflow-wrap:anywhere}
+.passport .avatar{width:62px;border-radius:50%}
+.vipChip,.xpChip{font-size:14px;display:inline-block;line-height:23px;padding:0 10px;border-radius:20px;color:#382407;background:linear-gradient(#fff1c8,#deb375);font-weight:bold}
+.xpChip{background:#086bf3;color:white}
+.goal{font-size:15px;gap:4px}
+.goal span{color:var(--muted)}
+.passport progress{height:12px;margin:9px 0 5px;display:block}
+.passport progress::-webkit-progress-bar{background:var(--soft)}
+.xp{color:var(--muted);font-size:14px}
+.xp b{color:var(--blue)}
+.feeInfo{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.feeInfo summary{font-size:14px;padding:0;color:var(--muted)}
+.feeInfo p{line-height:1.55;margin:8px 0 0}
+body nav[hidden]{display:none}
+body nav{position:sticky;top:var(--app-top-inset,0px);bottom:auto;left:auto;transform:none;width:100%;height:auto;display:grid;grid-template-columns:repeat(4,1fr);z-index:8;margin:10px 0 14px;gap:0;padding:0 6px;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line)}
+body nav a{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0;height:50px;font-size:clamp(15px,4.2vw,17px);font-weight:500;letter-spacing:0;color:var(--muted)}
+body nav a[aria-current]{font-weight:bold;color:var(--ink)}
+body nav a[aria-current]:after{height:3px;left:12%;width:76%;background:currentColor;box-shadow:none;bottom:0}
+body:has(#player) section{margin:0}
+body:has(#player) main .grid{gap:12px}
+body:has(#player) main> .pool-access{margin:12px 0}
+.total{text-align:center;padding:16px 0;font-weight:bold}
+.total strong{font-size:clamp(36px,10vw,45px);letter-spacing:-1px}
+.total small{display:block;margin-top:3px}
+.results{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:14px 0;padding-top:15px;border-top:1px solid var(--line)}
+.results div:nth-child(odd){border-right:1px solid var(--line)}
+.results b{display:block;font-size:20px;line-height:1.4;margin-top:3px}
+.results div:nth-child(-n+2) b{font-size:26px}
+.results div:first-child b{color:#18ad79}
+[data-mode=dark] .results div:first-child b{color:#68d4a1}
+.joined{color:var(--muted);font-size:14px;margin:16px 0 6px}
+.standing a{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:14px 0;font-size:15px;border-bottom:1px solid var(--line);color:var(--ink)}
+.standing a b{color:var(--blue)}
+.standing small{display:block;margin-top:10px}
+[data-mode=dark] section.gate{background:radial-gradient(ellipse 80% 32% at 50% 15%,#183162,transparent),#171718}
+section.gate{padding:16px;text-align:center;margin-top:10px;border-radius:24px}
+.passArt{display:flex;justify-content:center;align-items:center;height:clamp(94px,18svh,164px)}
+.passArt img{width:27%;max-height:75%;object-fit:contain;transform:rotate(-14deg) translateY(10%);filter:drop-shadow(0 10px 12px #0006)}
+.passArt img:nth-child(2){width:38%;max-height:100%;transform:none;z-index:1}
+.passArt img:last-child{transform:rotate(14deg) translateY(10%)}
+.gate>small:first-of-type{display:block;color:var(--blue);font-weight:700;letter-spacing:.08em;margin:14px 0 6px}
+.gate h1{font-size:clamp(22px,6.1vw,27px);color:var(--ink);letter-spacing:0}
+.gate p{font-size:16px;margin:10px 0;line-height:1.5;color:var(--muted)}
+.limit{border:1px solid #508ff6;border-radius:16px;padding:14px 12px;margin:18px 0;background:#478cff10}
+.limit b{color:var(--blue);font-size:18px}
+.limit p{color:var(--ink);max-width:17em;margin:8px auto}
+.limit strong{font-size:20px}
+.limit small{display:block;margin-top:4px}
+.gate [data-do=signup]{min-height:54px;font-size:18px}
+.gate [data-do=signin]{font-size:16px;margin:0 0 12px}
+body:has(#player) :is(small,.link,.soft,.ranking td,.ranking th,.ranking td small,.rank-gift,.stats small,.step small){font-size:14px}
+body:has(#player) .stats b{font-size:16px}
+body:has(#player) .ranking{max-height:none;overflow:visible}
+body:has(#player) .ranking th{top:calc(50px + var(--app-top-inset,0px))}
+body:has(#player) .ranking :is(td,th){padding-inline:2px}
+body:has(#player) .ranking tr{scroll-margin-top:110px}
+body[data-page=invite] .grid>.pool-access{margin:0}
+@media(max-width:360px){
+ body:has(#player) :is(section,.passport){padding:12px}
+ body:has(#player) .ranking :is(td,th,.rank-gift,td small){font-size:13px}
+ .goal,.standing a{font-size:14px}
+ .passport .avatar{width:46px}
+}
+html[data-mode=dark] body nav{background:#101010;border-color:#303030}
+html[data-mode=dark] body nav a[aria-current]{color:white}
+body nav a{-webkit-tap-highlight-color:transparent}
+.total strong{display:inline;margin:0}
+.total small{margin-top:6px}
+body:has(#player) .gate{margin-top:12px}
+body:has(#player) main .grid{display:grid;grid-template-columns:minmax(0,1fr)}
+body:has(#player) aside{display:block;order:2}
+body:has(#player) .ladder{order:1}
+body[data-page=vip] .pool-access{order:3}
+body:has(#player) .gate strong{margin:8px auto}
+body:has(#player) .gate .limit{background:#4389fa0a}
+body:has(#player) .performance .total{padding:18px 0}
+html[data-mode=dark] body:has(#player) .gate{background:radial-gradient(ellipse 80% 32% at 50% 15%,#292b30,transparent),#171718}
+body:has(#player) .next {margin-bottom:4px}
+[data-mode=dark] .showcase{background:#141414}
+.art.capsule{mask-image:radial-gradient(ellipse closest-side,black 77%,transparent 100%)}
+body[data-page=invite] .ranking .rank-gift{font-size:14px;white-space:nowrap}
+@media(max-width:360px){body[data-page=invite] .ranking .rank-gift{font-size:13px}}

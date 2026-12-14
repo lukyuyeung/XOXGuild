@@ -52,7 +52,7 @@ function render() {
     const description = {
       vip: "自動參加，按期末核實的 VIP 等級排名，同級比較實際有效交易量。保底 10,000 USDT，99 億 USDT 達上限。",
       trade:
-        "須報名，按報名後有效交易量排名。獎池從零起算，無保底。第 51 名起的每人分配方式及封頂交易量待確認。",
+        "活動網站開戶即自動參加，按開戶後有效交易量排名。獎池從零起算，無保底。第 51 名起的每人分配方式及封頂交易量待確認。",
       invite:
         "按累積積分排名，兌換不扣排名積分。同分比較合資格直邀的完整有效交易量。點選排名箱查看內容。",
     };
@@ -104,7 +104,7 @@ function render() {
     const pool = invitePools[n];
     showcase.insertAdjacentHTML(
       "afterend",
-      `<section class="trial"><div class="row"><b>開箱試玩</b><a href="collection.html" class="gallery-link">七款圖鑑 ›</a></div>
+      `<section class="trial"><div class="row"><b>開箱試玩</b></div>
     <select id="outcome" aria-label="指定示範獎品"><option value="random">隨機試開 · 按表列機率</option>${pool.items.map((r) => `<option value="${r.slot}">${r.rank} · ${r.description}</option>`).join("")}</select>
     <a id="try" class="btn wide" href="reveal.html?invite=${n}">試開${pool.name}盲盒</a><small>不扣積分 · 操作不影響結果</small></section>`,
     );

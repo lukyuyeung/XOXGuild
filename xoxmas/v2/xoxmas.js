@@ -5,7 +5,7 @@ const giftArt = ['gift-0.png', 'gift-1.png', 'gift-2.png', 'gift-3.png', 'gift-4
 const giftArtVersions = [2, 2, 2, 3, 3];
 const rewards = [
  ['VIP 永久保級','升級後，手續費永久減免','即使暫停交易，也能保留\n已達到的 VIP 等級及優惠費率。'],
- ['20% Bonus Credit','最高加送 5,000 USDT 保證金','入金滿 1,000 USDT 即享 20% 加成，僅作保證金，不可提取。\n不可提取，提款時按比例扣減。'],
+ ['20% Bonus Credit','最高加送 5,000 USDT 保證金','入金滿 1,000 USDT 即享 20% 加成，僅作保證金，不可提取。\n提款時按比例扣減。'],
  ['10 USDT 體驗金','可獨立使用，也可搭配本金','可用 10 USDT 直接開倉，\n或加上自有資金提高開倉金額。'],
  ['5 USDT 體驗券','一張券包辦全部開倉保證金','開倉時選用體驗券，\n無需使用自己的資金。'],
  ['XOX Rewind','返還手續費差額的 150%','按活動最終 VIP 費率重算。\n每多付 10 USDT，返還 15 USDT。']
@@ -86,6 +86,7 @@ collect.addEventListener('click', () => {
     return;
   }
   showGift(selected);
+  if (opened.size===5) scene.classList.add('complete');
   try { sessionStorage.xoxGifts = JSON.stringify([...opened]); } catch {}
   benefit.close();
 });
@@ -196,6 +197,24 @@ async function playGiftAnimation({data, assets}, cancelled) {
         ctx.drawImage(asset, -anchorX, -anchorY);
         ctx.restore();
       }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const u=Math.max(0,elapsed/duration-.32)/.68;
+        ctx.save();
+        ctx.translate(data.w*.5,data.h*.54);
+        ctx.globalCompositeOperation='lighter';
+        const halo=ctx.createRadialGradient(0,0,0,0,0,data.w*.34);
+        halo.addColorStop(0,'#ffc566');halo.addColorStop(1,'#ffb24300');
+        ctx.globalAlpha=.4*Math.sin(Math.PI*u);
+        ctx.fillStyle=halo;ctx.fillRect(-data.w/2,-data.h/2,data.w,data.h);
+        for(let j=0;j<42;j++){
+          const angle=2.4*j, r=data.w*(.09+(1-(1-u)**3)*(.16+.15*(j%7)/7));
+          ctx.globalAlpha=Math.sin(u*Math.PI)**.6;
+          ctx.fillStyle=j%2?'#ffdc87':'#fff';
+          const x=Math.cos(angle)*r,y=Math.sin(angle)*r+u*u*90;
+          ctx.fillRect(x-2,y-6,4,12);ctx.fillRect(x-6,y-2,12,4);
+        }
+        ctx.restore();
+      }
       if (elapsed < duration) requestAnimationFrame(draw); else resolve();
     };
     requestAnimationFrame(draw);
@@ -284,3 +303,13 @@ async function runLaunch() {
 const giftShortcut = location.hash.match(/^#gift-([0-4])$/);
 runLaunch();
 if (giftShortcut) gifts[Number(giftShortcut[1])].button.click();
+
+function updateEventClock(now=Date.now()){
+ const start=Date.parse('2026-12-21T00:00:00Z'), end=Date.parse('2027-02-01T00:00:00Z');
+ const timer=document.getElementById('event-clock');
+ if(now>=end){timer.textContent='活動已結束 · 獎勵結算中';return}
+ const left=Math.ceil(((now<start?start:end)-now)/1000);
+ timer.innerHTML=(now<start?'距離活動開始':'距離活動結束')+[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map((n,i)=>'<b>'+String(n).padStart(2,'0')+'</b>'+'天時分秒'[i]).join('');
+}
+updateEventClock();
+setInterval(updateEventClock,1000);

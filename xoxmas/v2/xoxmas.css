@@ -130,3 +130,16 @@ dialog.benefit #example{background:linear-gradient(#fff,#cce0ff);box-shadow:0 3p
 #terms b{display:block;border-top:1px solid #589eda;padding-top:2cqw;font-size:4cqw}
 #vip-link{display:inline-block;color:#004399;font-weight:bold;font-size:4cqw}
 @media(max-height:450px){dialog.benefit{width:340px;max-height:96dvh;overflow:auto;aspect-ratio:auto;background:#e3efff;border-radius:18px}.benefit .display-case{position:relative;inset:auto;clip-path:none;height:180px}.benefit .benefit-info{position:relative;inset:auto;padding:10px}.benefit .dismiss{right:4%}}
+#event-clock{display:flex;justify-content:center;align-items:center;gap:.75cqw;position:absolute;z-index:5;left:3%;width:94%;top:85.5%;height:5%;border:1px solid #a5cfff59;border-radius:12px;background:#041732ec;color:white;font:bold clamp(13px,3.65cqw,17px) sans-serif;font-variant-numeric:tabular-nums}
+#event-clock b{display:inline-grid;place-items:center;margin-left:.5cqw;background:linear-gradient(#315693,#172c53);border:1px solid #aed9ff57;border-radius:5px;min-width:7.5cqw;height:7cqw;font-size:4.5cqw}
+.scene nav .start{top:91.6%;height:6.7%}
+@media(prefers-reduced-motion:no-preference){
+.gift:not(.opened) img{animation:presentHover 3.3s ease-in-out infinite}
+.gift:nth-child(even) img{animation-delay:-1.4s}
+.gift:active{scale:.92}
+@keyframes presentHover{50%{translate:0 -3px;filter:drop-shadow(0 0 7px #ffcf6377)}}
+.benefit[open] .reward-art{animation:giftPop .52s cubic-bezier(.18,1.36,.28,1)}
+@keyframes giftPop{from{opacity:.2;scale:.68}}
+.complete .tree-art,.complete .start{animation:allGifts 1.4s ease-out}
+@keyframes allGifts{40%{filter:brightness(1.35) drop-shadow(0 0 14px #ffdf77)}}
+}
