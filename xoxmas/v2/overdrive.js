@@ -7,18 +7,36 @@ const $ = (s) => document.querySelector(s),
   atlas = new Image();
 core.classList.add("loading");
 atlas.src = "core.webp";
+const idleRate = 0.5;
 let spin = 0,
-  rate = 1 / 6,
+  flowTime = 0,
+  rate = idleRate,
   frame = -1;
 function drawCore(dt) {
   if (!atlas.naturalWidth || phase === "done") return;
   const driving = phase === "charge" || phase === "stop";
-  const speed = driving ? 2.35 + 1.65 * p : 1 / 6;
-  rate += (speed - rate) * (1 - Math.exp(-dt * (driving ? 9 : 6)));
+  flowTime += dt;
+  const drift =
+    idleRate +
+    0.042 * Math.sin(flowTime * 1.21) +
+    0.018 * Math.sin(flowTime * 2.08);
+  const speed = driving ? 2.35 + 1.65 * p : drift;
+  rate += (speed - rate) * (1 - Math.exp(-dt * (driving ? 8 : 4.5)));
   if (!reduced) spin = (spin + dt * rate) % 1;
-  const index = Math.floor(48 * spin);
-  if (index === frame) return;
-  frame = index;
+  const position = spin * 48;
+  if (position === frame) return;
+  frame = position;
+  const index = Math.floor(position);
+  drawCell(index);
+  // Interpolate adjacent poses at low speeds, including across the loop seam.
+  if (rate < 1.25 && !reduced) {
+    coreCtx.globalAlpha = (position - index) * Math.min(1, (1.25 - rate) * 2);
+    drawCell((index + 1) % 48);
+    coreCtx.globalAlpha = 1;
+  }
+  core.classList.remove("loading");
+}
+function drawCell(index) {
   coreCtx.drawImage(
     atlas,
     (index % 8) * 512,
@@ -30,7 +48,6 @@ function drawCore(dt) {
     512,
     512,
   );
-  core.classList.remove("loading");
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PI = Math.PI,
@@ -239,7 +256,7 @@ function boot() {
       a.cancel();
       a.play();
     });
-  rate = 1 / 6;
+  rate = idleRate;
   if (reward.stage === "revealed") {
     finish(false);
   } else if (reward.stage === "opened") change("idle");
