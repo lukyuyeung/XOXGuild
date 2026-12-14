@@ -15,3 +15,9 @@ reveal.html 以邀請青銅獎池說明金額揭曉方式，沒有抽獎服務�
 ```sh
 ./render 48 fixed | ffmpeg -f rawvideo -pixel_format rgb24 -s 1080x1080 -framerate 30 -i - -vf 'scale=512:512:flags=lanczos,tile=8x6' -frames:v 1 -quality 91 ../core.webp
 ```
+
+青銅版使用相同幾何、相機及 Logo 材質，以下參數切換銅合金、金色環帶及琥珀能量。
+
+```sh
+./render 1 fixed bronze | ffmpeg -f rawvideo -pixel_format rgb24 -s 1080x1080 -i - -frames:v 1 -quality 95 ../bronze.webp
+```

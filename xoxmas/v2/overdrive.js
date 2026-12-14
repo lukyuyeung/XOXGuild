@@ -6,7 +6,7 @@ const $ = (s) => document.querySelector(s),
   coreCtx = core.getContext("2d"),
   atlas = new Image();
 core.classList.add("loading");
-atlas.src = "core.webp";
+
 const idleRate = 0.5;
 let spin = 0,
   flowTime = 0,
@@ -54,13 +54,20 @@ const PI = Math.PI,
   clamp = (x) => Math.min(1, Math.max(0, x)),
   mix = (a, b, p) => a + (b - a) * p;
 let reward = rewardState.read().pending;
-const query = Number(new URLSearchParams(location.search).get("amount"));
+const opts = new URLSearchParams(location.search);
+const requested = opts.get("box");
+const query =
+  requested === "vip"
+    ? 19
+    : requested === "bronze"
+      ? 35
+      : Number(opts.get("amount"));
 if (
   reward?.origin === "preview" &&
   query >= 3 &&
   query <= 99999 &&
   Number.isInteger(query) &&
-  query !== reward.amount
+  (query !== reward.amount || requested === "vip" || requested === "bronze")
 ) {
   const existing = rewardState.read();
   delete existing.pending;
@@ -72,6 +79,30 @@ if (!reward)
     Number.isInteger(query) && query >= 3 && query <= 99999 ? query : 35,
   );
 if (reward.origin === "new") sessionStorage.xoxStarter = "yes";
+const bronze =
+  reward.origin === "bronze" ||
+  (reward.origin === "preview" && requested === "bronze");
+const realBox = !bronze && (reward.origin !== "preview" || requested === "vip");
+const physical = realBox && reward.amount === 19;
+const floor = physical ? 1 : 3;
+atlas.src = bronze ? "bronze-core.webp" : "core.webp";
+app.classList.toggle("physical", physical);
+if (physical) {
+  $(".unit").textContent = "參考價值 USD";
+  $("#prize").hidden = true;
+}
+if (bronze) {
+  $("#unlock-img").src = "bronze.webp";
+  $("#phase-name").textContent = "BRONZE";
+  $("#intro h1").textContent = "青銅";
+  $("#new-title").textContent = "邀請積分 · 1 分兌換";
+  $("#unlock").textContent = "青銅盲盒 × 1";
+  $("#historyName").textContent = "邀請活動 · 青銅盲盒";
+  const redeemed = reward.origin === "bronze";
+  $("#return").href = redeemed ? "race.html#invite" : "pools.html#invite-6";
+  $("#return").textContent = redeemed ? "返回邀請活動" : "返回青銅獎池";
+}
+if (realBox || bronze) $("#scenarios").hidden = true;
 let phase = "upgrade",
   p = 0,
   held = false,
@@ -104,7 +135,13 @@ const names = ["藍光", "翡翠", "紫電", "熾金", "白金"];
 function prepare() {
   const params = new URLSearchParams(location.search);
   const preview = reward.origin === "preview";
-  const max = preview ? Number(params.get("max")) : 99;
+  const max = physical
+    ? 929
+    : bronze
+      ? 35
+      : preview
+        ? Number(params.get("max"))
+        : 99;
   const ceiling =
     Number.isInteger(max) && max >= 10 && max <= 99999 && max >= reward.amount
       ? max
@@ -112,7 +149,9 @@ function prepare() {
         ? 99999
         : 99;
   width = String(ceiling).length;
-  finalTier = [4, 15, 30, 99].filter((n) => reward.amount >= n).length;
+  finalTier = bronze
+    ? [3, 6, 11, 18, 35].indexOf(reward.amount)
+    : [4, 15, 30, 99].filter((n) => reward.amount >= n).length;
   // Seed the choreography per award so rewind/reload cannot reshuffle it.
   let seed = parseInt(reward.id, 36) >>> 0;
   const rand = () => {
@@ -213,9 +252,10 @@ $("#sound").onclick = () => {
 };
 function change(x) {
   phase = x;
+  $("#intro").inert = x !== "upgrade";
   app.dataset.phase = x;
   const names = {
-    idle: "起始獎金",
+    idle: physical ? "起始價值" : "起始獎金",
     charge: "充能中",
     rewind: "充能暫停",
     stop: "揭曉中",
@@ -244,11 +284,19 @@ function boot() {
   lit = -1;
   start = performance.now();
   $("#receipt").hidden = true;
-  $("#level").textContent = reward.origin === "vip8" ? "8" : "1";
+  if (!bronze) $("#level").textContent = reward.origin === "vip8" ? "8" : "1";
   $("#reason").textContent =
     reward.origin === "vip8"
       ? "VIP 8　·　升級獎勵"
       : "首筆合資格成交　＋1,000 VIP XP";
+  if (reward.origin === "vip8")
+    $("#new-title").textContent = "VIP 7 → VIP 8　·　費率優惠已升級";
+  if (bronze) $("#reason").textContent = "已解鎖 · 五階 USDT 獎池";
+  if (!realBox && !bronze) {
+    $("#new-title").textContent = "數字滾輪 · 動畫示範";
+    $("#unlock").textContent = "USDT 開獎測試";
+    $("#reason").textContent = "示範金額不代表先鋒盲盒獎品";
+  }
   change("upgrade");
   $("#load")
     .getAnimations({ subtree: true })
@@ -261,6 +309,13 @@ function boot() {
     finish(false);
   } else if (reward.stage === "opened") change("idle");
 }
+$("#open-now").onclick = () => {
+  if (phase === "upgrade") {
+    change("idle");
+    paint();
+    begin(true);
+  }
+};
 function begin(isAuto = false) {
   if (!["idle", "charge", "rewind"].includes(phase) || automatic) return;
   rewardState.set(reward, "opened");
@@ -321,7 +376,9 @@ function collect() {
   change("receipt");
   $("#receipt").hidden = false;
   $("#earned").textContent = reward.amount.toLocaleString("en-US") + " USDT";
-  $("#historyLevel").textContent = reward.origin === "vip8" ? "8" : "1";
+  if (physical) $("#earned").textContent = "參考價值 $19";
+  if (!bronze)
+    $("#historyLevel").textContent = reward.origin === "vip8" ? "8" : "1";
   $("#return").focus({ preventScroll: true });
 }
 function replay(amount) {
@@ -352,7 +409,7 @@ function stop(now) {
   change("stop");
   start = now;
   targets = digits(reward.amount).map((v, i) => {
-    const from = turns * (1 + i * 0.093) + (i === cols - 1 ? 3 : 0);
+    const from = turns * (1 + i * 0.093) + (i === cols - 1 ? floor : 0);
     const count = v + 10 * Math.ceil((from + 6 + i * 1.2 - v) / 10);
     return { from, count };
   });
@@ -363,7 +420,11 @@ function finish(burst = true) {
   rewardState.set(reward, "revealed");
   tint(finalTier);
   change("done");
-  $("#label").textContent = names[tier] + "獎金";
+  $("#label").textContent = physical ? "進階獎" : names[tier] + "獎金";
+  if (physical) {
+    $("#physical").hidden = false;
+    $(".sr").textContent = "先鋒盲盒進階獎，參考價值 19 美元";
+  }
 
   blast = burst ? performance.now() : -10000;
   p = 1;
@@ -397,14 +458,14 @@ function paint(now = performance.now()) {
       ? target[i]
       : rest
         ? i === cols - 1
-          ? 3
+          ? floor
           : 0
-        : turns * (1 + i * 0.093) + (i === cols - 1 ? 3 : 0);
+        : turns * (1 + i * 0.093) + (i === cols - 1 ? floor : 0);
     if (phase === "stop") {
       const progress = clamp((now - start) / (780 + i * 88));
       pos = mix(targets[i].from, targets[i].count, 1 - (1 - progress) ** 2.5);
     }
-    if (reduced && !done) pos = i === cols - 1 ? 3 : 0;
+    if (reduced && !done) pos = i === cols - 1 ? floor : 0;
     ctx.save();
     ctx.beginPath();
     ctx.rect(x - step * 0.5, 0, step, H);
@@ -585,7 +646,7 @@ let lastPaint = -1000;
 function tick(now) {
   const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
   last = now;
-  if (phase === "upgrade" && now - start > 1850) {
+  if (phase === "upgrade" && now - start > 3600) {
     change("idle");
     paint();
   }

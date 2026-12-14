@@ -111,3 +111,20 @@ dialog.benefit .collect:focus-visible{outline:3px solid #003580;outline-offset:2
   .benefit .display-case{position:relative;inset:auto;height:32svh;clip-path:none}
   .benefit-info{position:relative;inset:auto;padding:12px}
 }
+.scene .prompt{top:20.8%;z-index:12;display:flex;align-items:center;gap:2cqw;padding:1cqw 2cqw 1cqw 4cqw;border:1px solid #78c8ff80;border-radius:40px;background:#042759f2;color:white;font:bold 3.8cqw/1.5 Arial,"PingFang TC",sans-serif;box-shadow:0 3px 14px #00266555;animation:none;pointer-events:none}
+.scene .prompt output{color:#001840;background:#9ceaff;font:bold 3.55cqw/1.6 Arial;padding:0 2cqw;border-radius:30px}
+dialog.benefit{width:min(94vw,418px);height:auto;max-height:92dvh;aspect-ratio:auto;transform:none;border:1px solid #598dcc;border-radius:28px;background:linear-gradient(160deg,#103575,#05152f 42%);overflow:hidden;color:white;box-shadow:0 20px 80px #0009}
+dialog.benefit[open]{display:flex;flex-direction:column}
+.benefit .gift-scroll{min-height:0;overflow:auto;overscroll-behavior:contain}
+.benefit .display-case{position:relative;inset:auto;clip-path:none;height:min(29dvh,225px);background:radial-gradient(ellipse,#1566b877,transparent 70%)}
+.benefit .dismiss{position:absolute;z-index:3;right:10px;top:10px;width:42px;height:42px;border:1px solid #ffffff36;border-radius:50%;color:white;background:#092553;font:26px Arial}
+.benefit .benefit-info{position:static;background:none;color:#fff;padding:0 5% 12px;gap:8px}
+dialog.benefit h2{font-size:clamp(23px,7cqw,29px)}
+#benefit-value{color:#7de8ff;font-size:clamp(16px,4.9cqw,20px)}
+dialog.benefit p{font:500 16px/1.55 Arial,"PingFang TC",sans-serif;color:#d4e5ff;white-space:normal;text-wrap:pretty}
+#terms{width:100%}#terms article{background:#123465;border:1px solid #36619a;border-radius:18px;padding:14px;margin:6px 0 12px}
+#terms h3{font-size:19px;margin:5px 0 8px}#terms small,#terms b,#terms a{color:#85eaff}
+#terms dl{display:grid;grid-template-columns:auto auto;text-align:left;margin:8px 0;line-height:1.8}#terms dd{margin:0;text-align:right;font-weight:bold}
+#terms b{display:block;padding:12px 0;border-top:1px solid #4974a0;font-size:17px}#terms a{display:block;margin-top:12px}
+dialog.benefit .collect{width:90%;flex:none;margin:10px auto 16px;font-size:18px}
+dialog.benefit{height:fit-content}

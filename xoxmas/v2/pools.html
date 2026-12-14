@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>獎池預覽 · XOXMAS</title>
+  <link rel="stylesheet" href="race.css" />
+  <script defer src="theme.js"></script>
+  <script defer src="campaign-data.js"></script>
+  <script defer src="pools.js"></script>
+  <style>
+    body {
+      padding-bottom: 30px;
+    }
+    header a {
+      font-size: 16px;
+      font-weight: bold;
+    }
+    #tabs {
+      display: flex;
+      gap: 5px;
+      padding: 14px 0;
+    }
+    #tabs a {
+      flex: 1;
+      justify-content: center;
+      background: var(--soft);
+      color: var(--muted);
+      border-radius: 13px;
+      font-weight: bold;
+      padding: 12px 0;
+    }
+    #tabs .active {
+      background: #066bf4;
+      color: white;
+    }
+    select {
+      width: 100%;
+      font-weight: bold;
+      margin: 0 0 13px;
+      background: var(--soft);
+      color: var(--ink);
+      height: 48px;
+    }
+    .showcase {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 4px;
+      background: linear-gradient(120deg, #092244, #00132c);
+      border-radius: 20px;
+      color: white;
+    }
+    .showcase img {
+      width: 41%;
+      object-fit: contain;
+      mask-image: radial-gradient(circle closest-side, #000 88%, transparent);
+    }
+    .showcase p,
+    .showcase h2 {
+      color: white;
+      margin: 4px 0;
+    }
+    .showcase small {
+      color: #90d4ff;
+    }
+    #list {
+      margin-top: 12px;
+      padding: 16px;
+    }
+    #list article {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.55;
+    }
+    #list b {
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    #list small {
+      color: var(--muted);
+      display: block;
+    }
+    #list h2 {
+      font-size: 19px;
+      margin: 4px 0;
+    }
+    #list p {
+      line-height: 1.6;
+    }
+    #list th,
+    #list td {
+      padding: 10px 2px;
+      font-size: 13px;
+    }
+    #list tr > :nth-child(2) {
+      text-align: center;
+    }
+  </style>
+  <header>
+    <div class="wrap">
+      <a href="race.html#profile" id="back">‹　返回活動</a
+      ><button id="theme-switch">淺色</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>獎池預覽</h1>
+      <span>活動規則草案</span>
+    </div>
+    <div id="tabs"></div>
+    <div id="content"></div>
+  </main>
+</html>

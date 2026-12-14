@@ -7,7 +7,7 @@ constexpr int N=1080;
 constexpr float pi=3.14159265f,S=N/4.44f;
 struct C{float r,g,b; C operator+(C a)const{return{r+a.r,g+a.g,b+a.b};} C operator*(float a)const{return{a*r,a*g,a*b};}};
 C rgb[N*N];float Z[N*N];unsigned char logo[160][512][4],frame[N*N*3];
-bool coreOnly=false;
+bool coreOnly=false,bronze=false;
 float t,s,c,ca,sa,dy,P;
 C white={1,1,1},aqua={.15,.85,1},blue={.01,.24,1};
 float sq(float a){return a*a;}
@@ -49,6 +49,11 @@ void draw(int f){
  if(top)br=.57+.27*bell(3*x+1)+.23*bell(5*z)+.22*bell(35*(h-.99))+.009*sin(420*h);
  else br+=.25*bell((y-a)*160)-.13*bell((y-b)*90);
  C color=C{.91,.956,1}*br;
+ if(bronze){
+   float brushed=.015*sinf(580*y+2*sinf(70*u))+.012*cosf(y*1030);
+   color=C{1,.534,.289}*(br+brushed)+C{.35,.49,.52}*sq(sat((br-.72)*1.45));
+   if(y>1.385&&y<1.41&&!top)color=C{1,.79,.42}*(.7f+.37f*br);
+ }
  if(m==1)color=C{.091,.117,.18}*(.2+br);
  if(m==2)color=aqua*(.63+.28*P)+white*(.32*br);
  if(m==3)color=color*(.67+.11*sin(asinf(u)*156)+.1*sin(y*240));
@@ -62,7 +67,7 @@ void draw(int f){
  rgb[k]=color;};
  if(abs(x)<.912){
  float z=-sqrtf(.912*.912-x*x),y=(v-z*s)/c;
- if(abs(y)<1.18){rgb[k]=C{.012,.09,.25}+blue*(.25+.3*sq(x)+.16*cosf(14*x)+.19*P)+aqua*(.23*bell(x*3));Z[k]=z*c-y*s;}
+ if(abs(y)<1.18){rgb[k]=(bronze?C{.21,.044,.009}:C{.012,.09,.25})+blue*(.25+.3*sq(x)+.16*cosf(14*x)+.19*P)+aqua*(.23*bell(x*3));Z[k]=z*c-y*s;}
  }
  for(int side:{-1,1}){
  auto ring=[&](float a,float b,float r,int m){if(side>0)solid(a,b,r,m);else solid(-b,-a,r,m);};
@@ -122,5 +127,7 @@ void draw(int f){
 }
 int main(int argc,char**argv){
  coreOnly=argc>2;
+ bronze=argc>3;
+ if(bronze){aqua=C{1,.683,.207};blue=C{1,.266,.015};}
  fread(logo,1,sizeof logo,fopen("logo.bin","rb"));for(int f=0;f<atoi(argv[1]);f++)draw(f);
 }

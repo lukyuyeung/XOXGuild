@@ -15,7 +15,7 @@ const giftArea = document.querySelector('.gifts');
 const benefit = document.querySelector('.benefit');
 const guild = document.querySelector('.guild');
 const rewardArt = benefit.querySelector('img');
-const collect = benefit.querySelector('button');
+const collect = benefit.querySelector('.collect');
 const count = document.querySelector('output');
 const opened = new Set();
 let selected;
@@ -28,6 +28,13 @@ function openDialog(dialog, trigger) {
   dialog.showModal();
 }
 
+const details=[
+['升級後，每筆交易都可按新等級享受優惠費率。','VIP 0 → VIP 7','即使一個月沒有交易，也會保留 VIP 7。實際費率視市場及掛單或吃單而定。','活動期間每 1 USD 合資格交易量獲 2 VIP XP，已累積的有效 XP 永久保留。'],
+['入金滿 1,000 USDT 即享 20% 加成。','1,000 入金 ＋ 200 加成','可用保證金合計 1,200 USDT。入金 25,000 USDT 即達加成上限 5,000 USDT。','加成只可作保證金，不可提取。中途提款按比例扣減加成。'],
+['可單獨開倉，也可加入自己的資金。','10 體驗金 ＋ 20 自有資金','合計可用 30 USDT 作保證金。體驗金亦可抵扣交易虧損或費用，最多 10 USDT。','新戶首筆體驗交易寶箱與 VIP 升級盲盒分開計算。'],
+['無需入金。每張券提供固定 5 USDT 保證金，不能加入自有資金。','5 USDT × 10 倍槓桿','以 10 倍槓桿為例，可開立價值 50 USDT 的倉位。50 USDT 是倉位價值，並非獎金。','槓桿會放大損益。若要自行增加保證金，可選用 10 USDT 體驗金。'],
+['活動期間新開戶並至少升一級，即可按期末核實等級回算合資格成交。','VIP 0 → VIP 7','從開戶至活動截止，逐筆按原市場及 Maker／Taker 身分，以 VIP 7 費率重算，包括觸發升級的成交。','只計多付的手續費差額，經核實後按階段解鎖。']
+];
 const gifts = rewards.map(([title, value, copy], index) => {
   const button = document.createElement('button');
   button.className = 'gift gift-' + index;
@@ -41,8 +48,12 @@ const gifts = rewards.map(([title, value, copy], index) => {
     document.querySelector('#benefit-title').textContent = title;
     document.querySelector('#benefit-value').textContent = value;
     document.querySelector('#benefit-copy').textContent = copy;
+    const [lead,example,explain,note]=details[index];
+    document.querySelector('#benefit-copy').textContent=lead;
+    document.querySelector('#terms').innerHTML='<article><small>計算示例</small><h3>'+example+'</h3>'+ (index===4?'<dl><dt>升級過程中實付</dt><dd>100 USDT</dd><dt>按 VIP 7 重算</dt><dd>80 USDT</dd><dt>多付差額</dt><dd>20 USDT</dd></dl><b>20 × 150% ＝ 30 USDT 返還</b>':'')+'<p>'+explain+'</p></article><p>'+note+'</p>'+(index===0?'<a href="pools.html#vip-0">預覽 VIP 獎池 ›</a>':'');
+    if(index===0)document.querySelector('#terms small').textContent='保級示例';
     collect.textContent = opened.has(index) ? '返回' : '收下禮物';
-    openDialog(benefit, button);
+    openDialog(benefit, button);benefit.querySelector(".gift-scroll").scrollTop=0;
   });
   giftArea.append(button);
   return {button};
@@ -66,7 +77,7 @@ function showGift(selected) {
   gift.firstElementChild.hidden = false;
   gift.lastElementChild.textContent = rewards[selected][0];
   gift.setAttribute('aria-label', '查看福利：' + rewards[selected][0]);
-  count.value = '(' + opened.size + '/5)';
+  count.value = '(' + opened.size + '/5)'; if(opened.size===5)document.querySelector('.prompt span').textContent='已收集全部禮物';
 }
 try {
   for (const index of JSON.parse(sessionStorage.xoxGifts || '[]')) {

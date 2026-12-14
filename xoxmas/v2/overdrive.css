@@ -534,3 +534,26 @@ input::placeholder {
 [data-phase="done"] .unit {
   color: var(--light);
 }
+main{width:min(100%,440px,max(320px,56.34svh))}
+#intro{z-index:4;inset:9% 0 6%;padding:0 5%}
+.upgrade-panel{position:relative;width:100%;padding:min(3.5dvh,28px) 4%;border-radius:30px;border:1px solid #6faef1aa;background:radial-gradient(ellipse at center,#0e4481,#071e44 65%,#061530);box-shadow:0 0 44px #007aff30,inset 0 0 30px #207aff29;overflow:hidden}
+[data-phase=upgrade] .upgrade-panel{animation:pop .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.88)}}
+#intro h1{font-size:min(19cqw,9dvh);line-height:1.15;margin:3px}
+#new-title{color:#b5dfff;font-weight:bold;font-size:min(4.5cqw,2.2dvh)}
+.orbit{position:relative;height:min(30dvh,67cqw);margin:6px auto;isolation:isolate}
+.orbit img{height:100%;mask-image:radial-gradient(circle,#000 58%,transparent 71%)}
+[data-phase=upgrade] .orbit img{animation:arrival 1s cubic-bezier(.18,.9,.3,1.2) both}
+@keyframes arrival{from{transform:translateY(15%) scale(.3) rotate(-18deg);opacity:0}}
+.orbit:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 30deg,#6aeaff77 0deg,transparent 4deg 18deg);mask-image:radial-gradient(ellipse,black,transparent 68%);animation:flash 1.7s both}
+@keyframes flash{0%{transform:scale(.3);opacity:0}45%{opacity:1}100%{transform:scale(1.3);opacity:.4}}
+#reason{font-size:min(4.3cqw,2.1dvh);margin:6px 0}
+#load{width:88%;margin:12px auto}
+#load:after{animation-duration:3.6s}
+#open-now{display:block;margin:auto;width:90%;font-size:18px;font-weight:bold;padding:14px;border-radius:40px;background:linear-gradient(#319cff,#0352e7);box-shadow:inset 0 1px 2px white,0 6px 20px #0059ff55}
+#physical{padding:18px 12px;border-radius:22px;background:#201847;border:1px solid var(--glow);text-align:center;line-height:1.5}
+#physical h2{font-size:min(5.4cqw,3dvh);margin:10px 0}
+#physical small,#physical p{color:#e0dcff;font-size:14px}
+#scenarios[hidden],#prize[hidden]{display:none}
+#receipt #earned{font-size:min(10cqw,5.3dvh)}
+@media(max-height:620px){.orbit{height:22dvh}.upgrade-panel{padding:14px 4%}}

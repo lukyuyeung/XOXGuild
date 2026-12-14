@@ -27,13 +27,19 @@
           </svg>
         </button>
       </header>
-      <div id="intro">
-        <div class="star">✦</div>
-        <p>LEVEL UP</p>
-        <h1>VIP <span id="level">1</span></h1>
-        <h2 id="unlock">已解鎖先鋒盲盒</h2>
-        <p id="reason">首筆合資格成交　＋1,000 VIP XP</p>
-        <div id="load"></div>
+      <div id="intro" role="dialog" aria-labelledby="unlock">
+        <div class="upgrade-panel">
+          <p id="phase-name">LEVEL UP</p>
+          <h1>VIP <span id="level">1</span></h1>
+          <small id="new-title">菜鳥交易員　·　手續費率已下降</small>
+          <div class="orbit">
+            <img id="unlock-img" src="poster.webp" alt="" />
+          </div>
+          <h2 id="unlock">先鋒盲盒 × 1</h2>
+          <p id="reason"></p>
+          <div id="load"></div>
+          <button id="open-now">立即開箱　›</button>
+        </div>
       </div>
       <div id="machine">
         <div class="title">
@@ -55,6 +61,11 @@
             role="img"
             aria-label="雙螺旋能源艙"
           ></canvas>
+          <article id="physical" hidden>
+            <small>先鋒盲盒　·　進階獎</small>
+            <h2>Logitech Pebble 2 無線滑鼠<br />或 Anker 磁吸電源</h2>
+            <p>示範獎品 · 金額為參考價值</p>
+          </article>
           <img id="prize" alt="USDT 獎勵" src="usdt.webp" />
         </div>
         <div class="bottom">
@@ -75,7 +86,9 @@
         <p class="check">✓</p>
         <h2>獎勵已收下</h2>
         <h1 id="earned"></h1>
-        <p>VIP <span id="historyLevel">1</span>　·　先鋒盲盒</p>
+        <p id="historyName">
+          VIP <span id="historyLevel">1</span>　·　先鋒盲盒
+        </p>
         <small>已存入本機示範紀錄</small>
         <div id="scenarios">
           <h3>試玩五階獎金 · USDT</h3>
