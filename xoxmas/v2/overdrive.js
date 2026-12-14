@@ -50,9 +50,68 @@ const canvas = $("#drums"),
   ctx = canvas.getContext("2d"),
   fx = $("#fx"),
   g = fx.getContext("2d");
-const digits = (n) => String(n).split("").map(Number);
+const digits = (n) => String(n).padStart(width, "0").split("").map(Number);
+let width, plan, tier, pulse, finalTier;
+const colors = ["#34beff", "#22f6ab", "#b680ff", "#ff922e", "#ffe294"];
+const names = ["藍光", "翡翠", "紫電", "熾金", "白金"];
+// Demo only. Production should supply box maximum and tier with the award.
+function prepare() {
+  const params = new URLSearchParams(location.search);
+  const preview = reward.origin === "preview";
+  const max = preview ? Number(params.get("max")) : 99;
+  const ceiling =
+    Number.isInteger(max) && max >= 10 && max <= 99999 && max >= reward.amount
+      ? max
+      : reward.amount > 99
+        ? 99999
+        : 99;
+  width = String(ceiling).length;
+  finalTier = [4, 15, 30, 99].filter((n) => reward.amount >= n).length;
+  // Seed the choreography per award so rewind/reload cannot reshuffle it.
+  let seed = parseInt(reward.id, 36) >>> 0;
+  const rand = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  plan = [];
+  const late = (preview && params.get("cue") === "late") || rand() < 0.28;
+  if (finalTier) {
+    const end = late ? 4.22 + rand() * 0.45 : 0.85 + rand() * 3.64;
+    let next = end;
+    plan.push({ at: end, t: finalTier });
+    if (!late)
+      for (let t = finalTier - 1; t > 0; t--) {
+        if (rand() < 0.28) continue;
+        next -= 0.82 + rand() * 0.55;
+        if (next < 0.58) break;
+        plan.unshift({ at: next, t });
+      }
+  }
+  tier = -1;
+  pulse = -10000;
+  tint(0);
+}
+function tint(n) {
+  tier = n;
+  app.dataset.tier = n + 1;
+  app.style.setProperty("--glow", colors[n]);
+  app.style.setProperty("--hue", [0, -59, 69, 181, 200][n] + "deg");
+  app.style.setProperty("--sat", n === 4 ? ".48" : "1.16");
+}
+function advance(now) {
+  const n = plan.filter((e) => e.at <= p * 5).at(-1)?.t || 0;
+  if (n === tier) return;
+  const up = n > tier;
+  tint(n);
+  pulse = up ? now : -10000;
+  if (up) {
+    tone(105, 0.45, 0.1, 34);
+    tone(330 + n * 120, 0.45, 0.045, 880 + n * 160);
+    if (!reduced && enabled) navigator.vibrate?.(n === 4 ? [45, 50, 90] : 35);
+  }
+}
 const steps = [...document.querySelectorAll(".energy i")];
-const palettes = ["#27bcff", "#01e4ff", "#31ffff", "#76e6ff", "#bafaff"];
+
 const fragments = Array.from({ length: 125 }, (_, i) => ({
   angle: i * 2.39996,
   speed: 0.32 + Math.random() * 0.85,
@@ -130,6 +189,7 @@ function change(x) {
   auto.textContent = automatic || x === "stop" ? "直接揭曉" : "自動充能";
 }
 function boot() {
+  prepare();
   p = 0;
   held = automatic = false;
   activePointer = null;
@@ -226,12 +286,15 @@ function replay(amount) {
   boot();
 }
 for (const [title, n] of [
-  ["保底 3", 3],
+  ["3", 3],
+  ["8", 8],
+  ["18", 18],
   ["35", 35],
-  ["99,999", 99999],
+  ["99", 99],
 ]) {
   const b = document.createElement("button");
   b.textContent = title;
+  b.style.setProperty("--sample", colors[$(".examples").childElementCount]);
   b.onclick = () => replay(n);
   $(".examples").append(b);
 }
@@ -254,7 +317,9 @@ function stop(now) {
 function finish(burst = true) {
   if (phase === "done") return;
   rewardState.set(reward, "revealed");
+  tint(finalTier);
   change("done");
+  $("#label").textContent = names[tier] + "獎金";
   video.pause();
   blast = burst ? performance.now() : -10000;
   p = 1;
@@ -274,7 +339,7 @@ function paint(now = performance.now()) {
   const done = phase === "done",
     rest = phase === "idle" || p === 0;
   const target = digits(reward.amount);
-  cols = rest && !done ? 1 : target.length;
+  cols = width;
   const step = Math.min(W / cols, H * 0.76),
     size = Math.min(H * 1.09, step * 1.38);
   ctx.clearRect(0, 0, W, H);
@@ -287,7 +352,9 @@ function paint(now = performance.now()) {
     let pos = done
       ? target[i]
       : rest
-        ? 3
+        ? i === cols - 1
+          ? 3
+          : 0
         : turns * (1 + i * 0.093) + (i === cols - 1 ? 3 : 0);
     if (phase === "stop") {
       const progress = clamp((now - start) / (780 + i * 88));
@@ -321,18 +388,25 @@ function paint(now = performance.now()) {
           : 1);
       const glyph = String((j + 100) % 10);
       const grad = ctx.createLinearGradient(0, -size * 0.385, 0, size * 0.34);
-      const colors = done
-        ? ["#fffbd1", "#ffe174", "#ffa509", "#fff4ab", "#ffaf10", "#fff2a3"]
+      const stops = done
+        ? [
+            "#ffffff",
+            "#ffffff",
+            colors[tier],
+            "#ffffff",
+            colors[tier],
+            "#ffffff",
+          ]
         : ["#b3d1f3", "#ffffff", "#bad1ef", "#f8ffff", "#92b4dd", "#ffffff"];
-      colors.forEach((v, k) =>
+      stops.forEach((v, k) =>
         grad.addColorStop([0, 0.16, 0.42, 0.51, 0.8, 1][k], v),
       );
-      ctx.fillStyle = done ? "#965112" : "#355581";
-      ctx.shadowColor = done ? "#ffab12aa" : "#349bff88";
+      ctx.fillStyle = done ? "#273d59" : "#355581";
+      ctx.shadowColor = done ? colors[tier] + "aa" : "#349bff88";
       ctx.shadowBlur = 13;
       ctx.fillText(glyph, 0, 4, step * 0.94);
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = done ? "#fff7bd" : "#e5f6ff";
+      ctx.strokeStyle = done ? "#fff" : "#e5f6ff";
       ctx.lineWidth = 1.4;
       ctx.strokeText(glyph, 0, step * 0.002, step * 0.94);
       ctx.fillStyle = grad;
@@ -366,7 +440,7 @@ function effects(now) {
         g.translate(cx, cy);
         g.rotate(angle);
         const grad = g.createLinearGradient(0, 0, 0, -w);
-        grad.addColorStop(0, "#fff4ad");
+        grad.addColorStop(0, colors[tier]);
         grad.addColorStop(1, "transparent");
         g.globalAlpha = 0.42 * clamp(1 - elapsed / 2.6);
         g.fillStyle = grad;
@@ -379,10 +453,10 @@ function effects(now) {
       }
       const r = elapsed * 1.65;
       if (r < 1.2) {
-        glow(cx, cy, w * 0.85, "#ffebad", 1 - r);
+        glow(cx, cy, w * 0.85, colors[tier], 1 - r);
         g.beginPath();
         g.arc(cx, cy, w * r, 0, 2 * PI);
-        g.strokeStyle = "#ffdf74";
+        g.strokeStyle = colors[tier];
         g.lineWidth = 6 * clamp(1 - r);
         g.globalAlpha = clamp(1 - r);
         g.stroke();
@@ -398,7 +472,7 @@ function effects(now) {
         g.translate(x, y);
         g.rotate(a + t * 4);
         g.globalAlpha = clamp((2.45 - t) * 1.1);
-        g.fillStyle = f.speed > 0.87 ? "#fff3b3" : "#ffb324";
+        g.fillStyle = f.speed > 0.87 ? "#ffffff" : colors[tier];
         g.fillRect(
           0,
           0,
@@ -415,48 +489,109 @@ function effects(now) {
     const f = fragments[j],
       y = h * ((10 + f.delay * 10 - time * 0.047 * f.speed) % 1),
       x = w * (0.5 + 0.5 * Math.sin(f.angle * 21));
-    glow(x, y, f.size, "#3cafff", 0.3 + 0.22 * Math.sin(f.angle + time * 2));
+    glow(x, y, f.size, colors[tier], 0.3 + 0.22 * Math.sin(f.angle + time * 2));
   }
   if (p > 0) {
-    const energy = phase === "stop" ? 1 : p;
-    glow(cx, cy, w * 0.45, "#007cfc", energy * 0.44);
-    g.shadowColor = "#05cfff";
-    g.shadowBlur = 5;
-    for (let j = 0; j < 3; j++) {
-      g.beginPath();
-      for (let k = 0; k <= 90; k++) {
-        const t = k / 90,
-          ang = t * 9 + time * 6 + (2 * PI * j) / 3;
-        const r = w * (0.27 - 0.22 * t + 0.05 * Math.sin(t * 4));
-        const x = cx + w * 0.1 * Math.sin((t - 0.3) * 4) + r * Math.cos(ang),
-          y = cy + (cy - dy) * (0.64 - t * 1.73) + r * 0.43 * Math.sin(ang);
-        if (k === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      }
-      g.strokeStyle = "#018cff";
-      g.lineWidth = 7 + j;
-      g.globalAlpha = 0.05 + energy * 0.17;
-      g.stroke();
-      g.strokeStyle = palettes[j];
-      g.lineWidth = 1.5 + j * 0.55;
-      g.globalAlpha = 0.28 + energy * 0.52;
-      g.stroke();
+    const c = colors[tier],
+      unit = (cy - dy) * 2,
+      age = (now - pulse) / 1000;
+    const peak = tier === 4;
+    const next = plan.find((e) => e.at > p * 5);
+    if (next && phase === "charge") {
+      const hush = clamp(1 - (next.at - p * 5) / 0.14);
+      g.save();
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = "rgba(0,3,19," + 0.58 * hush + ")";
+      g.fillRect(0, 0, w, h);
+      g.restore();
     }
-    g.shadowBlur = 0;
-    for (let j = 0; j < 68; j++) {
-      const f = fragments[j],
-        q = (time * f.speed * 1.45 + f.angle) % 1;
-      const x =
-        cx +
-        (q - 0.5) * w * 0.21 +
-        Math.sin(f.angle * 10 + q * 4) * w * (0.33 - 0.22 * q);
-      const y = cy + (cy - dy) * (0.8 - 2 * q);
-      g.globalAlpha = clamp(energy * 1.65) * Math.sin(q * PI);
-      g.fillStyle = "#acfdff";
-      g.fillRect(x, y, 1 + f.size * 0.45, f.size * (1 + energy * 2));
+    glow(cx, cy, unit * 0.56, c, 0.1 + p * 0.12);
+    // Project the fast inner double helix onto the glass axis only.
+    g.save();
+    g.translate(cx - unit * 0.02, cy + unit * 0.014);
+    g.rotate(0.51);
+    g.scale(unit, unit);
+    g.beginPath();
+    g.roundRect(-0.177, -0.198, 0.354, 0.41, 0.055);
+    g.clip();
+    const spin = 2 * PI * p * 23;
+    for (let k = 0; k < 2; k++) {
+      for (let i = 0; i < 38; i++) {
+        const a = spin + i * 0.23 + k * PI,
+          depth = 0.5 + 0.5 * Math.sin(a);
+        const x = 0.139 * Math.cos(a),
+          y = i * 0.0106 - 0.195;
+        g.globalAlpha = (0.23 + 0.66 * depth) * clamp(p * 11);
+        g.strokeStyle = depth > 0.76 ? "#fff" : c;
+        g.lineWidth = 0.005 + depth * 0.007;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(0.139 * Math.cos(a + 0.23), y + 0.0106);
+        g.stroke();
+      }
+    }
+    for (const f of fragments.slice(0, 44)) {
+      const q = (p * 13 * f.speed + f.angle) % 1;
+      g.fillStyle = "#fff";
+      g.globalAlpha = Math.sin(q * PI) * 0.8;
+      g.fillRect(
+        0.155 * Math.cos(f.angle + spin),
+        0.21 - 0.42 * q,
+        0.005,
+        0.016,
+      );
+    }
+    g.restore();
+    if (tier >= 2) {
+      g.save();
+      g.beginPath();
+      g.rect(0, dy, w, unit);
+      g.clip();
+      for (let i = 0; i < 3 + tier; i++) {
+        const a = time * 1.8 + i * 2.4;
+        g.beginPath();
+        for (let j = 0; j <= 16; j++) {
+          const u = a + j * 0.039,
+            r =
+              unit *
+              (0.35 + 0.024 * Math.sin(15 * j + Math.floor(time * 16) + i));
+          g.lineTo(cx + Math.cos(u) * r, cy + Math.sin(u) * r);
+        }
+        g.strokeStyle = c;
+        g.globalAlpha = 0.48 + 0.32 * Math.cos(time * 14 + i);
+        g.lineWidth = 1.5;
+        g.stroke();
+      }
+      g.restore();
+    }
+    if (age >= 0 && age < 1) {
+      const fade = (1 - age) ** 2;
+      if (peak) {
+        glow(cx, cy, h * 1.32, "#fff8da", fade * 0.92);
+        glow(cx, cy, h * 0.72, "#fff", fade);
+      }
+      glow(cx, cy, w * 0.62, c, fade);
+      g.save();
+      g.translate(cx, cy);
+      for (const f of fragments.slice(0, peak ? 125 : 25 + tier * 12)) {
+        g.save();
+        g.rotate(f.angle);
+        const r = (1 - Math.exp(-age * 4)) * f.speed * (peak ? h : w * 0.58);
+        g.globalAlpha = fade;
+        g.fillStyle = f.size > 2.5 ? "white" : c;
+        g.fillRect(r, 0, (peak ? 110 : 32) * fade * f.speed, f.size * 0.7);
+        g.restore();
+      }
+      g.globalAlpha = fade;
+      g.strokeStyle = c;
+      g.lineWidth = 6 * fade;
+      g.beginPath();
+      g.arc(0, 0, unit * (0.15 + age * 1.22), 0, 2 * PI);
+      g.stroke();
+      g.restore();
     }
     if (phase === "stop")
-      glow(cx, cy, w * 0.55, "#cfffff", clamp((now - start) / 1030) * 0.68);
+      glow(cx, cy, unit * 0.54, c, clamp((now - start) / 1050) * 0.65);
   }
   g.restore();
 }
@@ -469,8 +604,9 @@ function tick(now) {
     paint();
   }
   if (phase === "charge" || phase === "rewind") {
-    p = clamp(p + dt * (held || automatic ? 1 / 3.8 : -0.53));
-    turns = 76 * p;
+    p = clamp(p + dt * (held || automatic ? 1 / 5 : -0.53));
+    advance(now);
+    turns = 96 * p;
     if (p <= 0) change("idle");
     if (p >= 1) {
       cols = digits(reward.amount).length;
@@ -488,8 +624,11 @@ function tick(now) {
   if (phase !== "receipt") {
     app.style.setProperty("--p", p);
     app.style.setProperty("--power", reduced ? 0 : p);
-    if (!reduced && Math.abs(video.playbackRate - (1 + p * 1.6)) > 0.1)
-      video.playbackRate = 1 + p * 1.6;
+    if (
+      !reduced &&
+      Math.abs(video.playbackRate - (1 + Math.min(1, p * 9) * 2.5)) > 0.1
+    )
+      video.playbackRate = 1 + Math.min(1, p * 9) * 2.5;
     if ((phase !== "done" && phase !== "idle") || now - lastPaint > 110) {
       paint(now);
       lastPaint = now;
