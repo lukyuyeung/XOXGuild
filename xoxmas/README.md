@@ -1,5 +1,7 @@
 # XOXMAS 2026–2027 跨年大賽
 
+[新版四頁互動預覽與接線說明](v2/) · [私密 Site](https://xoxmas-sprint-2627.almondcrab34.chatgpt.site)
+
 以 v11 首頁為入口的獨立靜態前端。從本目錄執行 `python3 -m http.server 8124`，開啟 http://localhost:8124/ 。可將本目錄原樣部署到子路徑。原始 v11 的說明及檔案清單僅供比對。
 
 | 手機版 |  |  |

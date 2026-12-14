@@ -1,0 +1,442 @@
+const $ = (s) => document.querySelector(s);
+const paths = {
+  profile: "M12 3a4 4 0 1 0 .01 8A4 4 0 0 0 12 3M3 21a9 7 0 0 1 18 0",
+  trade:
+    "M6 3h12v6a6 6 0 0 1-12 0V3M6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v6M7 21h10",
+  vip: "M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C1 9 5 -3 12 9c7-12 11 0 0 0",
+  invite:
+    "M15 21a7 7 0 0 0-14 0M8 3a4 4 0 1 0 .01 8A4 4 0 0 0 8 3M19 7v8m-4-4h8",
+  rules:
+    "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M8 7h8m-8 5h8m-8 5h4",
+  back: "M15 5l-7 7 7 7",
+  close: "M6 6l12 12m0-12L6 18",
+  check: "M4 13l5 5L20 6",
+  lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3",
+  date: "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18",
+  copy: "M8 8h13v13H8zM4 16H3V3h13v1",
+};
+const icon = (k) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
+const art = (n = 1, t = 0) =>
+  `<i aria-hidden="true" class="art a${n}" style="--h:${[0, 28, -40, 80, 160, 203, 240, 290, 100, 125, 313, 180][t]}deg"></i>`;
+const pages = {
+  profile: "我的檔案",
+  trade: "衝榜活動",
+  invite: "邀請活動",
+  vip: "升級禮遇",
+};
+const btn = (key, text, c = "") =>
+  `<button class="${c}" data-do="${key}">${text}</button>`;
+const dlg = $("dialog");
+let page,
+  board = "trade",
+  timer;
+const demo = {
+  joined: false,
+  claimed: false,
+  spent: 0,
+  auth: false,
+  face: 1,
+  name: "Nova Trader",
+  history: [],
+};
+try {
+  Object.assign(demo, JSON.parse(localStorage.xoxDemo2 || "{}"));
+} catch {}
+const save = () => {
+  try {
+    localStorage.xoxDemo2 = JSON.stringify(demo);
+  } catch {}
+};
+const fmt = (n) => n.toLocaleString("en-US");
+const bar = (n, total) =>
+  `<progress value="${n}" max="${total}" aria-label="完成度"></progress>`;
+function modal(title, body) {
+  dlg.innerHTML = `<div class="row"><h2 id="title">${title}</h2><button aria-label="關閉" data-do="close">${icon("close")}</button></div>${body}`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  dlg.querySelector("button").focus();
+}
+function toast(msg) {
+  clearTimeout(timer);
+  $("[role=status]").textContent = msg;
+  timer = setTimeout(() => ($("[role=status]").textContent = ""), 3000);
+}
+const table = (heads, rows) =>
+  `<table><thead><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const tier = (l) => prizes.tiers.findLastIndex((t) => t.min <= l);
+const level = 8,
+  xp = 300000,
+  target = 350000;
+function vip() {
+  const next = prizes.tiers[tier(level) + 1];
+  return `<aside><section class="hero">
+${art()}<span class="tag">✦　活動 XP ×2</span><p>目前等級</p><strong>VIP ${level}</strong>
+<div class="row"><b>下一級 VIP ${level + 1}</b><em>${((xp / target) * 100).toFixed(1)}%</em></div>
+${bar(xp, target)}<small>${fmt(xp)} / ${fmt(target)} VIP XP</small>
+<p>再交易 <em>${fmt((target - xp) / 2)} USD</em> 即可升級</p></section>
+<section class="next"><div class="row"><h2>下一檔盲盒</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
+<div class="row">${art(1, 1)}<div><h3>${next.name[0]}</h3><em>VIP ${next.min} 解鎖</em></div>${btn("box1", "預覽", "soft")}</div>
+<small>尚欠 ${fmt((Number(next.xp.replaceAll(",", "")) - xp) / 2)} USD 交易量</small></section></aside>
+<section class="ladder"><div class="row"><h2>逐級獎勵</h2><em>${demo.claimed ? "已領取所有可用獎勵" : "1 份獎勵可領取"}</em></div>
+<div class="steps" tabindex="0" aria-label="VIP 1 至 75 級獎勵">${Array.from(
+    { length: 75 },
+    (_, i) => {
+      const l = i + 1,
+        t = tier(l),
+        n = prizes.tiers[t].name;
+      return `<div class="step ${l === level ? "current" : l < level ? "past" : ""}"><div>VIP <b>${l}</b>${l === level ? "<small>目前</small>" : ""}</div><u></u>
+${btn("box" + t, `${art(1, t)}<span>${n[0]}<small>${n[1]} ×1</small></span>`, "prize")}
+${l === level && !demo.claimed ? btn("claim", "領取") : `<small>${l <= level ? icon("check") + "已領取" : icon("lock") + "未解鎖"}</small>`}</div>`;
+    },
+  ).join("")}</div></section>`;
+}
+const people = [
+  "BlueWave",
+  "Orion",
+  "Mochi",
+  "Skyline",
+  "PolarFox",
+  "晴空",
+  "Frost",
+  "NorthStar",
+  "Kuma",
+  "Ocean",
+  "Yuki",
+  "Atlas",
+  "月光",
+  "Luna",
+  "Neo",
+  "Ivy",
+  "Leo",
+  "阿森",
+  "Zen",
+  "Pine",
+];
+const scores = [
+  92, 78, 65, 58, 52, 44, 36, 32, 29, 26, 23, 19, 16, 12, 10, 8, 7, 6, 4, 2,
+];
+
+const nameHTML = () =>
+  demo.name.replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const avatar = (i = demo.face) =>
+  `<i class="avatar" style="background-position:${(i * 100) / 3}% center"></i>`;
+const profileLine = () =>
+  `<div class="identity">${avatar()}<div><h2>${nameHTML()}</h2><em>VIP ${level}</em></div>${btn("edit", "編輯檔案", "soft")}</div>`;
+const stat = (a, b) => `<div><small>${a}</small><b>${b}</b></div>`;
+const progress = () =>
+  `<div class="row"><b>VIP 8</b><em>VIP 9</em></div>${bar(xp, target)}<div class="row"><small>${fmt(xp)} / ${fmt(target)} VIP XP</small><em>85.7%</em></div><p>再交易 <em>25,000 USD</em> 即可升級</p>`;
+function profile() {
+  return `<section class="personal">${profileLine()}${progress()}<div class="boost"><b>VIP XP ×2</b><small>2026/12/21 00:00 – 2027/01/31 23:59 UTC</small></div><div class="row fee">VIP 8 交易費率<em>待官方費率表</em></div></section>
+<section class="personal"><div class="row"><h2>活動戰績</h2><em>個人交易賽</em></div>
+<div class="stats">${stat("交易量 (USDT)", "150,000")}${stat("交易總筆數", "48")}${stat("勝負 · 勝率", "30 W / 18 L · 62.5%")}${stat("總回報率", "+8.42%")}${stat("個人獎池排名", demo.joined ? "第 18 名" : "尚未報名")}${stat("預估獎金", demo.joined ? "390 USDT" : "—")}</div>
+${demo.joined ? '<a class="btn wide" href="#trade">查看衝榜活動 ›</a>' : btn("register", "報名個人交易賽", "wide")}
+${btn("logout", "登出示範帳戶", "link wide")}</section>`;
+}
+const badge = (r) =>
+  r <= 3
+    ? `<i aria-label="第 ${r} 名" class="award" style="background-position:${(r - 1) * 50}% center"></i>`
+    : r <= 10
+      ? `<b class="toprank">${String(r).padStart(2, "0")}</b>`
+      : r;
+function ranks(k) {
+  const inv = k === "invite",
+    v = k === "vip";
+  const rows = people.map((n, i) => {
+    const r = i + 1,
+      me = inv ? r === 15 : !v && demo.joined && r === 18;
+    const who = me ? `<em>${nameHTML()}</em>` : n;
+    if (inv) return [badge(r), who, (r === 15 ? 11 : scores[i]) + " 分"];
+    const pct = parseFloat(
+      prizes[k][
+        v ? Math.min(10, i) : Math.min(6, i < 5 ? i : i < 10 ? 5 : 6)
+      ][1],
+    );
+    const volume =
+      i < 17 ? (19 - i) ** 3 * 3100 + 150000 : [150000, 130000, 105000][i - 17];
+    return [
+      badge(r),
+      `<b>VIP ${me ? 8 : Math.max(5, (v ? 29 : 23) - i)}</b><small>${who}</small>`,
+      fmt(volume),
+      fmt(Math.round(((v ? 36000 : 26000) * pct) / 100)),
+    ];
+  });
+  return `<section class="ranking"><div class="row"><h2>${inv ? "邀請人榜" : "排行榜"}</h2>${btn("awards", "名次獎勵 ›", "link")}</div>
+${inv ? "" : `<div class="tabs">${["trade", "vip"].map((n, i) => btn(n + "Rank", ["交易量榜", "VIP 榜"][i], n === k ? "active" : "")).join("")}</div>`}
+${table(inv ? ["排名", "邀請人", "累積積分"] : ["排名", "VIP 等級", "交易量 (USDT)", "預估 (USDT)"], rows)}</section>`;
+}
+function trade() {
+  return `<section class="summary">${profileLine()}<div class="stats">${stat("交易量排名", demo.joined ? "#18" : "未報名")}${stat("VIP XP", "300,000")}${stat("預估獎金", demo.joined ? "390 USDT" : "—")}</div>${demo.joined ? "" : btn("register", "報名個人交易賽", "wide")}<small>以上為個人交易賽估算。雙倍 XP 僅用於升級。</small></section>
+<div class="row pool">目前${board === "vip" ? " VIP " : "個人交易"}獎池 <b>${board === "vip" ? "36,000" : "26,000"} USDT</b></div>${ranks(board)}`;
+}
+function invite() {
+  return `<section class="summary"><div class="row"><div><small>可用邀請積分</small><strong>${11 - demo.spent} 分</strong></div>${btn("shop", "兌換盲盒")}</div>
+<div class="stats">${stat("邀請排名", "#15")}${stat("累積積分", "11 分")}${stat("有效邀請", "5 人")}</div>
+<div class="row">${btn("share", "邀請好友", "soft")}${btn("history", "兌換紀錄 ›", "link")}</div></section>${ranks("invite")}`;
+}
+function guest() {
+  return `<section class="guest">${art(0)}<h2>加入 XOXMAS 跨年大賽</h2><p>請先註冊新的 XOX 帳戶。活動期間已開戶的交易者可直接登入。</p>
+${btn("signup", "註冊新 XOX 帳戶", "wide")}${btn("signin", "已有活動新戶？登入", "soft wide")}
+<small>互動預覽 · 僅使用示範帳戶，無需提供密碼</small></section>`;
+}
+
+function render() {
+  page = Object.hasOwn(pages, location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "profile";
+  if (!demo.auth) page = "profile";
+  document.body.dataset.page = page;
+  document.title = pages[page] + " · XOXMAS";
+  $("nav").innerHTML = Object.entries(pages)
+    .map(
+      ([k, n]) =>
+        `<a href="#${k}" ${k === page ? 'aria-current="page"' : ""}>${icon(k)}${n}</a>`,
+    )
+    .join("");
+  $("header button").innerHTML = icon("rules") + "活動規則";
+  $("main").innerHTML =
+    `<div class="heading"><a aria-label="返回首頁" href="index.html#home">${icon("back")}</a><h1>${pages[page]}</h1><span>${icon("date")}2026.12.21 — 2027.01.31</span></div>
+<div class="grid">${demo.auth ? { profile, vip, trade, invite }[page]() : guest()}</div><footer><span>XOXMAS 2026–2027　 ·　 前端示範資料</span></footer>`;
+  if (page === "vip") $(".steps").scrollTop = $(".step").offsetHeight * 6;
+}
+
+function awards(k) {
+  if (k === "invite")
+    return (
+      table(
+        ["名次", "排名箱", "永久佣金"],
+        prizes.invite.map(([r, n, q, c]) => [
+          r,
+          n.split("|").pop() + " ×" + q,
+          c.replace("佣金率 ", ""),
+        ]),
+      ) +
+      `<p>前 10 名另享官方 X 表揚、公會創建支援及公會戰段位優先資格。第 1–3 名為 Platinum，第 4–10 名為 Diamond。</p>${btn("redeem0", "查看 XOX 排名箱", "soft")}`
+    );
+  return (
+    `<p>${k === "vip" ? "保底 10,000 USDT。按最高核實 VIP 等級排名，同級比較實際合資格交易量。" : "獎池從零起算，無保底。按報名後累積有效交易量排名。"}每滿 1,000 萬 USDT 解鎖 1,000 USDT，依活動表於 99 億 USDT 封頂 1,000,000 USDT。</p>` +
+    table(["名次", "每人", "組別合計"], prizes[k]) +
+    `<p>前 10 名獲限定稱號。${k === "vip" ? "前 10 名另享賽後 12 個月交易量獎勵，單月 500 萬 USDT 可獲 100 USDT，2,000 萬可獲 2,000 USDT。" : "前三名佣金率依序為 40%、35%、30%，另享賽後 12 個月按月度有效量計算的額外 USDT。"}</p>`
+  );
+}
+function rules() {
+  modal(
+    "活動規則",
+    `<p>2026/12/21 00:00 至 2027/01/31 23:59（UTC）</p>
+<p>限活動期間開戶的 XOX 新用戶。符合各賽規則的同一筆成交可同時計入兩賽。個人賽及受邀人均須累積 3 個活躍交易日、20 筆有效成交、100,000 USDT 有效交易量並通過審核。交易日按 UTC 計，可不連續。</p>` +
+      Object.entries(pages)
+        .slice(1)
+        .map(
+          ([k, n]) =>
+            `<details ${page === k ? "open" : ""}><summary>${n}</summary>${
+              {
+                trade: "<p>全賽期可報名，自報名成功起計算個人賽成績。</p>",
+                vip: `<p>新戶自動參加，從第一筆合資格成交起，每 1 USD 合資格交易量永久累積 2 VIP XP。每升一級可領一個盲盒。活動結束後恢復正常倍率，實際交易量不加倍。</p><h3>XOX Rewind</h3><p>${prizes.rewind}</p>`,
+                invite: `<p>此預覽採個人邀請制，邀請人可零交易。只計綁定後的合資格交易，直接及第二層受邀人（L1、L2）均計分。</p>
+${table(
+  ["每名合資格受邀人交易量 (USDT)", "積分"],
+  [
+    "10 萬至未滿 100 萬",
+    "100 萬至未滿 1,000 萬",
+    "1,000 萬至未滿 5,000 萬",
+    "5,000 萬至未滿 1 億",
+    "1 億以上",
+  ].map((n, i) => [n, i + 1]),
+)}
+<p>每人只計最高一檔，未通過審核為 0 分。同分比較所有合資格直邀的完整有效量，不設上限。積分兌換、排名箱與額外福利可疊加。</p>`,
+              }[k]
+            }${awards(k)}</details>`,
+        )
+        .join("") +
+      `<p>${prizes.review}</p><small>本頁為前端示範，不會實際報名、入隊或派獎。</small>`,
+  );
+}
+document.addEventListener("click", async (e) => {
+  const key = e.target.closest("[data-do]")?.dataset.do;
+  if (!key) return;
+  if (key.startsWith("face")) {
+    dlg
+      .querySelectorAll(".faces button")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.do === key));
+    return;
+  }
+  const i = Number(key.match(/\d+/)?.[0] || 0);
+  const k = page === "invite" ? page : board;
+  const box = prizes.boxes[i];
+  if (key.startsWith("box")) {
+    const t = prizes.tiers[i];
+    return modal(
+      t.name[0],
+      `${art(1, i)}<center>${t.name[1]} · VIP ${t.min}–${(prizes.tiers[i + 1]?.min || 76) - 1}</center><p>解鎖門檻 ${t.xp} VIP XP</p>` +
+        table(
+          ["獎品", "機率"],
+          t.items.map(([, p, n, v]) => [n + " " + v, p]),
+        ) +
+        btn("tiers", "全部檔位", "soft wide"),
+    );
+  }
+  if (key.startsWith("redeem"))
+    return modal(
+      box[0] + "盲盒",
+      art(1, i) +
+        box[2]
+          .split("\n")
+          .map((s) => `<p>${s}</p>`)
+          .join("") +
+        (i
+          ? demo.auth && 11 - demo.spent >= +box[1]
+            ? btn("buy" + i, `確認兌換 · ${box[1]} 分`, "wide")
+            : `<small>需要 ${box[1]} 分，目前積分不足</small>`
+          : "<small>邀請榜前三名專屬</small>"),
+    );
+  if (key.startsWith("buy") && demo.auth && i && 11 - demo.spent >= +box[1]) {
+    demo.spent += +box[1];
+    demo.history.unshift(box[0] + "盲盒　−" + box[1] + " 分");
+    save();
+    render();
+    return modal(
+      "已兌換 " + box[0] + "盲盒",
+      '<div id="opening-stage">' +
+        art(1, i) +
+        "</div><p>已加入兌換紀錄。此版本尚未開放抽獎。</p>" +
+        btn("history", "兌換紀錄", "wide"),
+    );
+  } else
+    switch (key) {
+      case "signup":
+      case "signin":
+        return modal(
+          key === "signup" ? "註冊新 XOX 帳戶" : "登入 XOX",
+          `<p>正式版將由 XOX 驗證活動期間新開戶的 UID。這裡只載入本機範例，不會建立真實帳戶。</p>${btn("auth", "使用示範帳戶體驗", "wide")}`,
+        );
+      case "auth":
+        demo.auth = true;
+        location.hash = "profile";
+        break;
+      case "logout":
+        demo.auth = false;
+        break;
+      case "edit":
+        return modal(
+          "編輯我的檔案",
+          `<p>選擇頭像</p><div class="faces">${[0, 1, 2, 3].map((n) => `<button data-do="face${n}" aria-label="頭像 ${n + 1}" aria-pressed="${n === demo.face}">${avatar(n)}</button>`).join("")}</div><label>用戶名稱<input maxlength="14" value="${nameHTML()}"></label>${btn("save", "儲存", "wide")}`,
+        );
+      case "save": {
+        let input = dlg.querySelector("input");
+        if (!input.value.trim()) {
+          input.focus();
+          return;
+        }
+        demo.name = input.value.trim();
+        demo.face = Number(
+          dlg.querySelector("[aria-pressed=true]").dataset.do.slice(-1),
+        );
+        break;
+      }
+      case "shop":
+        return modal(
+          "兌換盲盒",
+          `<p>可用 ${11 - demo.spent} 分 · 兌換不影響排名</p><div class="shop">${prizes.boxes
+            .map(([n, c], j) =>
+              j
+                ? btn(
+                    "redeem" + j,
+                    `${art(1, j)}${n}<small>${c} 分</small>`,
+                    "soft",
+                  )
+                : "",
+            )
+            .reverse()
+            .join("")}</div><p>點選盲盒預覽獎品及機率。</p>`,
+        );
+
+      case "rules":
+        return rules();
+      case "close":
+        return dlg.close();
+      case "tiers":
+        return modal(
+          "盲盒檔位",
+          prizes.tiers
+            .map((t, i) =>
+              btn(
+                "box" + i,
+                `${art(1, i)}${t.name[0]}<small>VIP ${t.min} 起　›</small>`,
+                "tier",
+              ),
+            )
+            .join(""),
+        );
+      case "claim":
+        return modal(
+          "VIP 8 升級獎勵",
+          `${art()}<center>先鋒盲盒 ×1</center><p>此為示範領取，紀錄只保留在這個瀏覽器。</p>${btn("receive", "確認領取", "wide")}`,
+        );
+      case "receive":
+        demo.claimed = true;
+        toast("已領取先鋒盲盒 ×1（示範）");
+        break;
+      case "tradeRank":
+      case "vipRank":
+        board = key.replace("Rank", "");
+        break;
+      case "awards":
+        return modal(
+          { vip: "VIP 榜", trade: "交易量榜", invite: "邀請人榜" }[k] + "獎勵",
+          awards(k),
+        );
+      case "register":
+        return modal(
+          "個人交易競賽",
+          "<p>僅限活動期間開戶的新用戶。自成功報名後開始累積有效交易量。示範報名後會載入樣本戰績。</p>" +
+            btn("join", "確認示範報名", "wide"),
+        );
+      case "join":
+        demo.joined = true;
+        toast("已載入示範戰績");
+        break;
+      case "history":
+        return modal(
+          "兌換紀錄",
+          demo.history.length
+            ? demo.history.map((s) => `<p>${s}</p>`).join("")
+            : "<p>還沒有兌換紀錄</p>",
+        );
+      case "share":
+        return modal(
+          "邀請好友",
+          `<p>示範邀請碼，尚未連接正式邀請服務。</p><div class="row"><code>XOXMAS-0826</code>${btn("copy", icon("copy") + "複製邀請碼")}</div>`,
+        );
+      case "copy":
+        try {
+          await navigator.clipboard.writeText("XOXMAS-0826");
+          e.target.closest("button").textContent = "已複製";
+        } catch {
+          getSelection().selectAllChildren($("code"));
+          e.target.closest("button").textContent = "請手動複製";
+        }
+        return;
+      default:
+        return;
+    }
+  dlg.close();
+  save();
+  render();
+});
+$("nav").onclick = (e) => {
+  if (!demo.auth) {
+    e.preventDefault();
+    modal(
+      "請先登入",
+      "<p>請先註冊或登入活動期間新開的 XOX 帳戶。</p>" +
+        btn("signup", "註冊新 XOX 帳戶", "wide") +
+        btn("signin", "登入", "soft wide"),
+    );
+  }
+};
+window.onhashchange = () => {
+  dlg.close();
+  render();
+  scrollTo(0, 0);
+};
+render();
