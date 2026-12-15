@@ -93,12 +93,16 @@ const first = demo.starter === true,
   ready = level < 75 && xp >= target;
 const points = () => (first && !demo.spent ? 0 : 11);
 const available = () => points() - demo.spent;
+function milestone() {
+  const i = Math.min(unlockedTier(level) + 1, tiers.length - 1);
+  return `<button data-do="stylePreview" class="milestone shade${i + 4}"><img alt="" src="${crestFile(i)}"><span><small>VIP ${tiers[i]} · ${level >= tiers[i] ? "已解鎖" : "造型預告"}</small><b>${metals[i]}系列 ›</b><small>封面、頭像框、分享框</small></span></button>`;
+}
 function vip() {
   const nextIndex = Math.min(tier(level) + 1, prizes.tiers.length - 1),
     next = prizes.tiers[nextIndex];
   return `<aside><section class="next passDock">${particles("snow", 14)}
   ${btn("box" + nextIndex, `${vanguard(nextIndex)}<span><small>VIP ${next.min} 解鎖</small>${next.name[0]} ›</span>`, "dockPrize")}
-  </section></aside>
+  </section>${milestone()}</aside>
 <section class="ladder"><div class="row holidayHead">${particles("snow", 16)}<h2>聖誕升級禮</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
 <div class="steps" tabindex="0" aria-label="VIP 1 至 75 級獎勵">${Array.from(
     { length: 75 },
@@ -175,6 +179,7 @@ const honors = [
   ["星火召集者", "邀請活動季軍", false],
   ["人脈領航員", "邀請活動前十", false],
   ["連結先鋒", "邀請活動前二十", false],
+  ...[30, 50, 75].map((n) => [titleForVIP[n], "VIP " + n, level >= n]),
 ];
 function awardsFor(inv, r) {
   const top = inv ? [0, 11, 12, 13] : [0, 6, 8, 9];
@@ -198,46 +203,96 @@ function seasonalCover() {
     at < Date.parse("2027-02-01T00:00:00Z")
   );
 }
-function currentCover() {
-  return demo.cover === 4
-    ? seasonalCover()
-      ? 4
-      : 0
-    : Math.min(demo.cover || 0, 3);
+function frameChoice(k) {
+  const max = unlockedTier(level);
+  return Number.isInteger(demo[k]) && demo[k] >= 0 && demo[k] <= max
+    ? demo[k]
+    : max;
 }
-function chooseCover() {
-  let choice = currentCover();
-  const names = ["XOX 藍", "午夜黑", "極光青", "星雲紫", "XOXMAS 聖誕夜"];
-  modal(
-    "選擇檔案封面",
-    `<div class="coverLive"><div class="arena"></div><div class="frameArt">${avatar()}<img class="wing" src="crest.svg" alt=""><b>VIP ${level}</b></div><strong>${nameHTML()}</strong></div><div class="coverGrid">${names.map((n, i) => `<button data-cover="${i}"><span class="scenery shade${i}"></span>${n}</button>`).join("")}</div><p id="coverHelp"></p><button id="applyCover" class="wide">套用封面</button>`,
-  );
-  function select(i) {
-    choice = i;
-    $(".coverLive .arena").className = "arena shade" + i;
-    dlg
-      .querySelectorAll("[data-cover]")
-      .forEach((b) =>
-        b.setAttribute("aria-pressed", Number(b.dataset.cover) === i),
-      );
-    $("#coverHelp").textContent =
-      i === 4
-        ? seasonalCover()
-          ? "XOXMAS 活動限定 · 已解鎖"
-          : "活動期間透過本站開戶解鎖"
-        : "基本封面 · " + names[i];
-    $("#applyCover").disabled = i === 4 && !seasonalCover();
+function canWear(tab, i) {
+  return !tab && i === 4
+    ? seasonalCover()
+    : (tab ? i : i - 4) <= unlockedTier(level);
+}
+function currentCover() {
+  return vistas[demo.cover] && canWear(0, demo.cover) ? demo.cover : 0;
+}
+function chooseCover(preview = false) {
+  let tab = 0,
+    set = [
+      currentCover(),
+      frameChoice("portraitFrame"),
+      frameChoice("cardFrame"),
+    ];
+  const tabs = ["封面", "頭像框", "分享框"];
+  if (preview) {
+    tab = 1;
+    set[1] = Math.min(unlockedTier(level) + 1, tiers.length - 1);
   }
-  dlg
-    .querySelectorAll("[data-cover]")
-    .forEach((b) => (b.onclick = () => select(Number(b.dataset.cover))));
-  select(choice);
+  modal(
+    "檔案造型",
+    `<div class="coverLive"><div class="arena"></div><div class="frameArt">${avatar()}<img class="wing" alt=""><b>VIP ${level}</b></div><strong>${nameHTML()}</strong><img class="proof" alt=""></div><div class="dressTabs">${tabs.map((n, i) => `<button data-mode="${i}">${n}</button>`).join("")}</div><div class="coverGrid"></div><p id="coverHelp"></p><button id="applyCover" class="wide">套用造型</button>`,
+  );
+  function show() {
+    const [c, f, b] = set;
+    $(".coverLive .arena").className = "arena shade" + c;
+    $(".coverLive .wing").src = crestFile(f);
+    $(".coverLive").classList.toggle("square", tab === 2);
+    $(".proof").hidden = tab !== 2 || !b;
+    if (b) $(".proof").src = "border" + b + ".svg";
+    const list = tab ? metals : vistas;
+    dlg
+      .querySelectorAll("[data-mode]")
+      .forEach((el, i) => el.setAttribute("aria-pressed", tab === i));
+    $(".coverGrid").innerHTML = list
+      .map(
+        (name, i) =>
+          `<button data-cover="${i}" aria-pressed="${i === set[tab]}" class="${canWear(tab, i) ? "" : "tryOn"}">${!tab ? `<span class="scenery shade${i}"></span>` : tab === 2 && !i ? '<span class="blankFrame">—</span>' : `<img src="${tab === 1 ? crestFile(i) : "border" + i + ".svg"}" alt="">`}${name}${canWear(tab, i) ? "" : icon("lock")}</button>`,
+      )
+      .join("");
+    dlg.querySelectorAll("[data-cover]").forEach(
+      (el, i) =>
+        (el.onclick = () => {
+          set[tab] = i;
+          show();
+        }),
+    );
+    const i = set[tab],
+      tier = tab ? i : i - 4;
+    $("#coverHelp").textContent =
+      list[i] +
+      " · " +
+      (!tab && i === 4
+        ? "XOXMAS 活動開戶限定"
+        : tier > 0
+          ? "VIP " + tiers[tier] + " 解鎖"
+          : "基本款");
+    $("#applyCover").disabled = !canWear(tab, i);
+    $("#applyCover").textContent = canWear(tab, i)
+      ? "套用造型"
+      : "尚未解鎖 · 僅供預覽";
+  }
+  dlg.querySelectorAll("[data-mode]").forEach(
+    (el, i) =>
+      (el.onclick = () => {
+        if (!canWear(tab, set[tab]))
+          set[tab] = [
+            currentCover(),
+            frameChoice("portraitFrame"),
+            frameChoice("cardFrame"),
+          ][tab];
+        tab = i;
+        show();
+      }),
+  );
   $("#applyCover").onclick = () => {
-    demo.cover = choice;
+    if (!set.every((i, t) => canWear(t, i))) return;
+    [demo.cover, demo.portraitFrame, demo.cardFrame] = set;
     save();
     dlg.close();
     render();
   };
+  show();
 }
 function worn() {
   if (demo.hideTitle) return 0;
@@ -272,7 +327,7 @@ function player() {
           );
 
   return `<section class="passport"><div class="sideCover scenery shade${currentCover()}"></div>
- <div class="identity"><button class="portrait" data-do="openSelf" aria-label="完整交易員檔案">${avatar()}</button><div><h2><a class="ownLink" href="#trader/me">${nameHTML()} ›</a></h2><span class="vipChip">VIP ${level}</span> <button class="wear" data-do="titles">${worn() ? chip(worn()) : '<span class="titleChip fx0">選擇稱號 ›</span>'}</button></div></div>
+ <div class="identity"><button class="portrait trim${frameChoice("portraitFrame")}" data-do="openSelf" aria-label="完整交易員檔案">${avatar()}</button><div><h2><a class="ownLink" href="#trader/me">${nameHTML()} ›</a></h2><span class="vipChip">VIP ${level}</span> <button class="wear" data-do="titles">${worn() ? chip(worn()) : '<span class="titleChip fx0">選擇稱號 ›</span>'}</button></div></div>
  <div class="row goal"><b>${ready ? "升級已就緒" : level === 75 ? "VIP 75 已達最高級" : "距離 VIP " + (level + 1)}</b>${ready ? btn("upgrade", "升級 VIP " + (level + 1) + " ↑", "raise") : level === 75 ? "" : "尚差 " + fmt((target - xp) / 2) + " USD 交易量"}</div>
  ${bar(pct, 100)}
  <div class="row xp"><span>${fmt(xp)} / ${fmt(goal)} XP · ${pct}%</span><span class="boostWrap"><button class="xpBoost" data-do="fees" aria-describedby="xpDetails">XP ×2</button><span id="xpDetails" role="tooltip">${xpText}</span></span></div>
@@ -289,7 +344,7 @@ function profile() {
  <section class="myRanks"><div><h2>我的排名</h2><small>預估獎勵</small></div>
  <a href="#trade">衝榜活動 <b>${first ? "待達標" : "#18"}</b><strong>${first ? "—" : "390 USDT"}</strong></a>
  <a href="#invite">邀請人榜 <b>${points() ? "#15" : "未上榜"}</b><strong>${points() ? "白金盲盒 ×2" : "—"}</strong></a></section>
- <div class="locker">${btn("vault", "獎品倉庫 <b>" + n + "</b>")}</div>`;
+ <div class="locker">${milestone()}${btn("vault", "獎品倉庫 <b>" + n + "</b>")}</div>`;
 }
 const badge = (r) => String(r);
 const seasonPool = Math.min(1000000, Math.floor(260000000 / 10000000) * 1000);
@@ -399,8 +454,8 @@ function traderPage(d) {
   const set = [...new Set([active, ...collected].filter(Boolean))];
   $("main").innerHTML = `<div class="folio">
  <div class="arena shade${d.cover}"></div>${particles("snow", 20)}
- <div class="folioTop"><span>TRADER　/　26–27</span>${mine ? btn("cover", "封面", "glass") : ""}${tool}</div>
- <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="crest.svg" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
+ <div class="folioTop"><span>TRADER　/　26–27</span>${mine ? btn("cover", "造型", "glass") : ""}${tool}</div>
+ <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="${crestFile(mine ? frameChoice("portraitFrame") : unlockedTier(vip))}" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
  <h1>${name}</h1>
  ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${chip(active)}</button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}<small>公會　—</small></div>` : `<p>未公開個人檔案</p><p>${d.inv ? "邀請活動" : "衝榜活動"}　#${d.r}</p>`}
  </div>
@@ -832,7 +887,13 @@ function awards(k) {
   );
 }
 function rules(
-  active = page === "trade" ? "pool" : page === "invite" ? "invite" : page === "vip" ? "vip" : "entry",
+  active = page === "trade"
+    ? "pool"
+    : page === "invite"
+      ? "invite"
+      : page === "vip"
+        ? "vip"
+        : "entry",
 ) {
   const groups = [
     [
@@ -938,6 +999,8 @@ document.addEventListener("click", async (e) => {
       case "openSelf":
         location.hash = "trader/me";
         return;
+      case "stylePreview":
+        return chooseCover(true);
       case "cover":
         return chooseCover();
       case "shareID":
@@ -1141,9 +1204,11 @@ function editPlayer(showTitles = false) {
   $("#facesTab").onclick = () => switchPane(false);
   $("#honorTab").onclick = () => switchPane(true);
   switchPane(showTitles);
+  const championArt = $("#effectStage").innerHTML;
   $("#effects").onclick = () => {
     const stage = $("#effectStage"),
       b = $("#effects");
+    stage.innerHTML = championArt;
     stage.hidden = !stage.hidden;
     b.setAttribute("aria-expanded", !stage.hidden);
     b.textContent = stage.hidden ? "預覽冠軍特效 ›" : "收起特效預覽";
@@ -1157,7 +1222,21 @@ function editPlayer(showTitles = false) {
           [title, rule, open] = honors[i];
         $("#honorNote").textContent =
           title + " · " + rule + (open ? " · 儲存後生效" : " 解鎖");
-        if (!open) return;
+        if (!open) {
+          const stage = $("#effectStage");
+          stage.innerHTML =
+            i === 6
+              ? championArt
+              : chip(i) + `<small>${rule} 解鎖 · 僅供預覽</small>`;
+          stage.hidden = false;
+          $("#effects").setAttribute("aria-expanded", "true");
+          $("#effects").textContent = "收起特效預覽";
+          stage.scrollIntoView({ block: "nearest" });
+          return;
+        }
+        $("#effectStage").hidden = true;
+        $("#effects").setAttribute("aria-expanded", "false");
+        $("#effects").textContent = "預覽冠軍特效 ›";
         honor = i;
         dlg
           .querySelectorAll("[data-title-id]")

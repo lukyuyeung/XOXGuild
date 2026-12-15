@@ -4,25 +4,17 @@ function shareCard(invite = false, prize = null, identity = false) {
   const time = prize
     ? prize.date + " UTC"
     : new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
-  const themes = identity
-    ? [
-        "XOX 藍",
-        "午夜黑",
-        "極光青",
-        "星雲紫",
-        ...(seasonalCover() ? ["XOXMAS 聖誕夜"] : []),
-      ]
-    : ["聖誕夜", "星際航行", "極光", "黑曜金"];
+  const available = vistas.map((_, i) => i).filter((i) => canWear(0, i)),
+    themes = identity
+      ? available.map((i) => vistas[i])
+      : ["聖誕夜", "星際航行", "極光", "黑曜金"];
   const labels = ["個人資料", "邀請碼", "時間", "交易量", "排名", "回報率"];
-  const frame =
-    level >= 50 ? 4 : level >= 30 ? 3 : level >= 16 ? 2 : level >= 5 ? 1 : 0;
-  const unlock = [
-    "VIP 5 冰藍框",
-    "VIP 16 紫晶框",
-    "VIP 30 鎏金框",
-    "VIP 50 星耀框",
-  ][frame];
-  if (frame) labels.push(["", "冰藍框", "紫晶框", "鎏金框", "星耀框"][frame]);
+  const frame = frameChoice("cardFrame"),
+    next = unlockedTier(level) + 1,
+    unlock = tiers[next]
+      ? "VIP " + tiers[next] + " " + metals[next] + "框"
+      : "";
+  if (frame) labels.push(metals[frame] + "框");
   if (identity) labels.push("稱號", "勝率");
   modal(
     identity
@@ -43,7 +35,7 @@ function shareCard(invite = false, prize = null, identity = false) {
     boxes = [...dlg.querySelectorAll(".checks input")],
     actions = [...dlg.querySelectorAll(".actions button")],
     notice = $("#notice");
-  let index = identity ? currentCover() : 0,
+  let index = identity ? available.indexOf(currentCover()) : 0,
     x,
     loaded = false;
   const url = () => root + (boxes[1].checked ? "?ref=" + code : "");
@@ -58,7 +50,12 @@ function shareCard(invite = false, prize = null, identity = false) {
     "perk-5.webp",
     "perk-0.webp",
     ...(identity
-      ? ["alpine.webp", "crest.svg", "../assets/xoxmas-v10/tree.png"]
+      ? [
+          "alpine.webp",
+          crestFile(frameChoice("portraitFrame")),
+          "../assets/xoxmas-v10/tree.png",
+          ...[1, 2, 3, 4].map((i) => "vista" + i + ".svg"),
+        ]
       : []),
     ...(prize
       ? [
@@ -72,6 +69,7 @@ function shareCard(invite = false, prize = null, identity = false) {
             : []),
         ]
       : []),
+    ...(frame ? ["border" + frame + ".svg"] : []),
   ].map((src) => {
     let im = new Image();
     im.src = src;
@@ -88,12 +86,12 @@ function shareCard(invite = false, prize = null, identity = false) {
       (b) => b.checked,
     );
     const accent = ["#90eaff", "#d4bcff", "#98ffed", "#ffe3a8", "#ffdf93"][
-      index
+      index % 5
     ];
     const grad = c.createRadialGradient(888, 324, 1, 736, 470, 920);
     grad.addColorStop(
       0,
-      ["#066cef", "#6042bc", "#007776", "#895320", "#096be2"][index],
+      ["#066cef", "#6042bc", "#007776", "#895320", "#096be2"][index % 5],
     );
     grad.addColorStop(1, "#040913");
     c.fillStyle = grad;
@@ -114,11 +112,14 @@ function shareCard(invite = false, prize = null, identity = false) {
         c.fill();
       }
       c.save();
-      if (index === 4) {
+      const skin = available[index];
+      if (skin > 4) {
+        c.drawImage(pics[skin + 4], 0, 0, 1080, 480);
+      } else if (skin === 4) {
         c.drawImage(pics[6], 0, -125, 1080, 608);
         c.drawImage(pics[8], 770, 100, 292, 420);
       } else {
-        c.fillStyle = ["#076bf5", "#121724", "#087e85", "#5939a6"][index];
+        c.fillStyle = ["#076bf5", "#121724", "#087e85", "#5939a6"][skin];
         c.fillRect(0, 0, 1080, 480);
       }
       c.restore();
@@ -185,8 +186,8 @@ function shareCard(invite = false, prize = null, identity = false) {
       c.save();
       c.shadowColor = accent;
       c.shadowBlur = 48;
-      if (pics[7]) {
-        pics.slice(6).forEach((img, j) => {
+      if (prize.name.includes(" / ") && pics[7]) {
+        pics.slice(6, 8).forEach((img, j) => {
           const ratio = 270 / Math.max(img.width, img.height);
           c.drawImage(
             img,
@@ -324,39 +325,7 @@ function shareCard(invite = false, prize = null, identity = false) {
             c.fillRect(ox + (b + 4) * step, oy + (a + 4) * step, step, step);
     }
     if (frame && boxes[6].checked && personal) {
-      const edge = c.createLinearGradient(0, 0, 1080, 1080);
-      const hue = ["", "#38baff", "#ba75ff", "#ffb72f", "#76fff3"][frame];
-      [
-        hue,
-        "white",
-        hue,
-        frame === 4 ? "#c283ff" : "#192843",
-        hue,
-        "white",
-        hue,
-      ].forEach((v, i) => edge.addColorStop(i / 6, v));
-      c.strokeStyle = edge;
-      c.lineWidth = 14;
-      c.strokeRect(7, 7, 1066, 1066);
-      c.lineWidth = 3;
-      c.strokeRect(23, 23, 1034, 1034);
-      for (let i = 0; i < 4; i++) {
-        c.save();
-        c.translate(540, 540);
-        c.rotate((i * Math.PI) / 2);
-        c.translate(-540, -540);
-        c.fillStyle = edge;
-        c.beginPath();
-        c.moveTo(0, 0);
-        c.lineTo(178, 0);
-        c.lineTo(115, 31);
-        c.lineTo(54, 31);
-        c.lineTo(31, 54);
-        c.lineTo(31, 115);
-        c.lineTo(0, 178);
-        c.fill();
-        c.restore();
-      }
+      c.drawImage(pics.at(-1), 0, 0, 1080, 1080);
     }
     if (frame) {
       boxes[6].disabled = !personal;

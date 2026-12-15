@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>XOXMAS · mobile</title
+  ><style>
+    * {
+      margin: 0;
+      border: 0;
+    }
+    body {
+      background: #060910;
+      overflow: hidden;
+    }
+    iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(var(--s));
+      box-shadow: 0 0 60px #10234a50;
+    }</style
+  ><iframe
+    title="XOXMAS mobile"
+    allow="clipboard-read; clipboard-write"
+  ></iframe>
+  <script>
+    const f = document.querySelector("iframe"),
+      mobile = "mobile" === "mobile",
+      page = new URLSearchParams(location.search).get("page");
+    function fit() {
+      const w = mobile
+          ? Math.min(430, innerWidth)
+          : innerWidth < 960
+            ? 1440
+            : innerWidth,
+        h = mobile
+          ? Math.min(932, innerHeight)
+          : innerWidth < 960
+            ? 900
+            : innerHeight;
+      f.width = w;
+      f.height = h;
+      f.style.setProperty("--s", Math.min(1, innerWidth / w, innerHeight / h));
+    }
+    fit();
+    onresize = fit;
+    f.src = ["profile", "trade", "invite", "vip", "trader"].includes(page)
+      ? "race.html?review=signin#" + (page === "trader" ? "trader/me" : page)
+      : "index.html";
+  </script>
+</html>

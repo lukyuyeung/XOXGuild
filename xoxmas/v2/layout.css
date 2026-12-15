@@ -999,9 +999,8 @@ body #hall .seat .plinth:after {
     width: 100%;
     height: max(630px, 100dvh);
     background:
-      linear-gradient(90deg, #010a21f7, #031938d6 34%, #03163929 77%),
-      linear-gradient(transparent 65%, #061337d9),
-      url(alpine.webp) center/cover;
+      linear-gradient(90deg, #020b211c, transparent),
+      url(station.png) center/100% 100%;
   }
   body .scene:after {
     content: "";
@@ -1400,4 +1399,353 @@ body .shelfPage .nameSlot[aria-pressed="true"] {
       display: flex;
     }
   }
+}
+.shade5 {
+  --cover: url(vista1.svg) center/cover;
+}
+.shade6 {
+  --cover: url(vista2.svg) center/cover;
+}
+.shade7 {
+  --cover: url(vista3.svg) center/cover;
+}
+.shade8 {
+  --cover: url(vista4.svg) center/cover;
+}
+body.signed[data-page="profile"] #player .passport .sideCover:not(.shade4) {
+  background: var(--cover) !important;
+}
+.trim1 {
+  --glint: #57dbff;
+}
+.trim2 {
+  --glint: #dba1ff;
+}
+.trim3 {
+  --glint: #ffc151;
+}
+.trim4 {
+  --glint: #58ffe4;
+}
+body.signed .passport .portrait:not(.trim0) {
+  border: 3px solid var(--glint);
+  box-shadow:
+    0 0 0 2px #122549,
+    0 0 14px var(--glint);
+}
+.dressTabs {
+  display: flex;
+  gap: 5px;
+  margin-top: 12px;
+}
+.dressTabs button {
+  flex: 1;
+  padding: 9px 0;
+  background: #798ea530;
+  color: inherit;
+}
+.dressTabs [aria-pressed="true"] {
+  color: white;
+  background: #075feb;
+}
+.coverLive.square {
+  width: min(200px, 52vw);
+  aspect-ratio: 1;
+  margin: 8px auto;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  border-radius: 2px;
+}
+.coverLive .proof {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+dialog .coverGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+dialog .coverGrid button {
+  background: #0a1931;
+  grid-column: auto !important;
+  position: relative;
+  padding: 0 0 5px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+dialog .coverGrid :is(.scenery, img, .blankFrame) {
+  display: block;
+  height: 42px;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+dialog .coverGrid [aria-pressed="true"] {
+  border-color: #1787ff;
+  box-shadow: 0 0 0 1px #1787ff;
+}
+.tryOn svg {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  padding: 3px;
+  background: #020811cc;
+  color: #fff;
+  border-radius: 5px;
+  width: 21px;
+  height: 21px;
+}
+.titleChip:is(.fx16, .fx17, .fx18) {
+  color: white;
+  border: 1px solid #ffe8a7;
+  background: linear-gradient(
+    110deg,
+    #541d03,
+    #af6913 36%,
+    #81450c 49%,
+    #ffefce 52%,
+    #542804 59%
+  );
+  background-size: 300%;
+  animation: luster 5s ease-in-out infinite;
+}
+.titleChip.fx17 {
+  filter: hue-rotate(145deg);
+}
+.titleChip.fx18 {
+  filter: hue-rotate(230deg);
+  box-shadow: 0 0 8px #ffc83f;
+}
+@keyframes luster {
+  0%,
+  30% {
+    background-position: 100%;
+  }
+  75%,
+  100% {
+    background-position: 0%;
+  }
+}
+@media (min-width: 960px) {
+  body.signed:has(#player):is(
+      [data-page="trade"],
+      [data-page="invite"],
+      [data-page="vip"],
+      [data-page="profile"]
+    ) {
+    grid-template-rows: 74px 54px auto auto auto;
+    align-content: start;
+  }
+  body.signed #hall,
+  body.signed .ladder {
+    grid-row: 3/6;
+    align-self: stretch;
+  }
+  body.signed:is([data-page="trade"], [data-page="invite"], [data-page="vip"])
+    :is(#player, .contest, .festive, aside) {
+    align-self: stretch;
+  }
+  body.signed:is([data-page="trade"], [data-page="invite"], [data-page="vip"])
+    .passport {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  body.signed[data-page="vip"] aside,
+  body.signed[data-page="profile"] .locker {
+    grid-row: 4/6;
+    align-self: end;
+  }
+  body.signed[data-page="vip"] .next.passDock {
+    min-height: 190px;
+  }
+  body.signed[data-page="profile"] .myRanks {
+    align-self: end;
+  }
+}
+.levelup #intro {
+  inset: 0;
+  overflow: auto;
+}
+.levelup .upgrade-panel {
+  background:
+    linear-gradient(180deg, #00143345, #041436df 41%, #031431 92%),
+    url(alpine.webp) center top/auto 65% no-repeat,
+    #041436;
+  border-color: #a2e3ff;
+  padding: min(3vh, 26px) 5%;
+}
+.levelup #intro h1 {
+  color: #ffebbd;
+  text-shadow:
+    0 3px 0 #693915,
+    0 0 22px #ffbc6259;
+}
+.levelup #new-title {
+  color: white;
+}
+.levelup #reason {
+  background: #051432c9;
+  border: 1px solid #a3ccff42;
+  padding: 10px 12px;
+  border-radius: 16px;
+  margin-top: 14px;
+}
+.fees {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.levelup #reason .fees b {
+  color: #64ffcf;
+}
+.gained {
+  color: #ffe4a2;
+  margin-top: 7px;
+  border-top: 1px solid #badbff35;
+  padding-top: 7px;
+}
+.levelup .orbit {
+  height: min(20dvh, 47cqw);
+  background: radial-gradient(ellipse closest-side, #3ab4ff66, transparent);
+}
+.levelup #unlock {
+  margin: 0 0 15px;
+}
+@media (max-height: 680px) {
+  .levelup .orbit {
+    height: 15vh;
+  }
+}
+body.signed .milestone {
+  display: none;
+}
+.levelup .upgrade-panel {
+  max-width: 580px;
+  background-size: cover, cover, cover;
+  background-position: center;
+}
+.levelup #reason {
+  max-width: 430px;
+  margin: 14px auto 0;
+}
+.coverLive.square .frameArt {
+  height: min(78px, 19vw);
+}
+@media (min-width: 960px) {
+  body .scene .window {
+    left: 83%;
+    top: 14%;
+  }
+  body.signed[data-page="profile"] .locker,
+  body.signed[data-page="vip"] aside {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  body.signed .locker button[data-do="vault"] {
+    flex: 0 0 64px;
+  }
+  body.signed .milestone,
+  body.signed .locker .milestone {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 90px;
+    flex: 1;
+    padding: 10px;
+    background: linear-gradient(90deg, #08193260, #00112bc4), var(--cover);
+    color: white;
+    text-align: left;
+    border: 1px solid #8da4dc70;
+    border-radius: 18px;
+  }
+  body.signed .milestone img {
+    width: 42%;
+    max-height: 80px;
+  }
+  body.signed .milestone span {
+    display: grid;
+    gap: 4px;
+  }
+  body.signed .milestone span b {
+    background: none;
+    padding: 0;
+    font-size: 20px;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    color: white;
+  }
+  body.signed .milestone small {
+    font-size: 13px;
+    color: #d3e6ff;
+  }
+  body.signed #hall.subpage {
+    display: flex;
+    flex-direction: column;
+  }
+  body.signed #hall.subpage table {
+    flex: 1;
+  }
+  body.signed #hall.subpage .pager {
+    margin-top: auto;
+  }
+  body.signed[data-page="invite"] #hall.podium td {
+    line-height: 1.18;
+  }
+  body.signed[data-page="invite"] #hall.podium table tr > td {
+    padding-block: 4px !important;
+  }
+  body.signed[data-page="invite"] #hall.podium td .peek {
+    min-height: 0;
+    padding: 2px 0;
+  }
+}
+@media (min-width: 960px) {
+  body.signed[data-page="vip"]:has(#player) aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  body.signed[data-page="vip"] aside .next.passDock {
+    margin: 0;
+    flex: 1.45;
+  }
+  body.signed .locker button[data-do="vault"] {
+    width: 100%;
+  }
+  body.signed[data-page="invite"] #hall.podium td:last-child {
+    font-size: 14px;
+  }
+  body.signed[data-page="invite"] #hall.podium td:last-child small {
+    display: inline-block;
+    margin-left: 6px;
+  }
+}
+@media (min-width: 960px) {
+  body.signed[data-page="profile"] .myRanks {
+    align-self: stretch;
+    margin: 0;
+  }
+  body.signed[data-page="invite"] #hall.podium table tr > td {
+    padding-block: 2px !important;
+  }
+  body.signed[data-page="invite"] #hall.podium .honorHead {
+    flex-basis: 66px;
+  }
+  body.signed[data-page="invite"] #hall.podium .seat .plinth {
+    margin-top: 8px;
+  }
+}
+#effectStage .titleChip {
+  font-size: 16px;
+  padding: 6px 15px;
 }

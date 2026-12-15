@@ -397,14 +397,16 @@ function boot() {
     const to = reward.level || (reward.origin === "vip8" ? 8 : 1),
       prev = feeTable[to - 1],
       after = feeTable[to];
-    $("#new-title").textContent =
-      "VIP " +
-      (to - 1) +
-      " → VIP " +
-      to +
-      (to === 1 ? " · 解鎖「菜鳥交易員」" : " · 永久保級");
+    const t = tiers.indexOf(Number(to)),
+      boxIndex = prizes.tiers.findLastIndex((x) => x.min <= to);
+    if (boxIndex > 0) {
+      $("#unlock-img").src = "vip-" + boxIndex + ".webp";
+      $("#unlock").textContent = prizes.tiers[boxIndex].name[0] + " × 1";
+    }
+
+    $("#new-title").textContent = `VIP ${to - 1} → VIP ${to}　·　永久保級`;
     $("#reason").innerHTML =
-      `<span>合約費率　升級前 → 升級後</span><br>Maker　${prev[1]} → <b>${after[1]}</b><br>Taker　${prev[2]} → <b>${after[2]}</b>`;
+      `<div class="fees"><span>合約費率</span><span>升級前</span><span>升級後</span>${["Maker", "Taker"].map((k, i) => `<strong>${k}</strong><span>${prev[i + 1]}</span><b>${after[i + 1]}</b>`).join("")}</div>${titleForVIP[to] ? `<div class="gained">解鎖稱號「${titleForVIP[to]}」${t > 0 ? `<br>${metals[t]}系列 · 封面、頭像框及分享框` : ""}</div>` : ""}`;
     $(".upgrade-panel").insertBefore($("#reason"), $(".orbit"));
   }
   change("upgrade");
