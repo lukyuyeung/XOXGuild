@@ -30,12 +30,12 @@
       page = new URLSearchParams(location.search).get("page");
     function fit() {
       const w = mobile
-          ? Math.min(430, innerWidth)
+          ? Math.min(430, document.documentElement.clientWidth)
           : innerWidth < 960
             ? 1440
             : innerWidth,
         h = mobile
-          ? Math.min(932, innerHeight)
+          ? Math.min(932, document.documentElement.clientHeight)
           : innerWidth < 960
             ? 900
             : innerHeight;

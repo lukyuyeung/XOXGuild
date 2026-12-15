@@ -92,8 +92,7 @@ body.signed[data-page="profile"] main .locker {
 body.signed main .locker > button {
   width: 100%;
 }
-body.signed main .locker button.accelerate,
-.partner .accelerate {
+body.signed main .locker button.accelerate {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -124,7 +123,7 @@ body.signed main .locker button.accelerate,
   z-index: -1;
 }
 .accelerate:before {
-  background: url(orbit37.svg) right center/36% auto no-repeat;
+  background: url(summit.svg) right center/36% auto no-repeat;
   animation: rise 5s ease-in-out infinite;
 }
 .accelerate:after {
@@ -168,27 +167,6 @@ body.signed main .locker button.accelerate,
 .accelerate b {
   color: #ffdaa0;
   font-size: 14px;
-}
-.partner {
-  padding-top: 14px;
-  text-align: left;
-}
-.partner h3,
-.partner h4 {
-  margin: 18px 0 4px;
-}
-.partner p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  opacity: 0.85;
-}
-.partner .pendingForm {
-  margin-top: 18px;
-  text-align: center;
-  padding: 13px;
-  background: #7899d423;
-  border-radius: 12px;
 }
 body.signed[data-page] #hall .contestRow .who small.rankReward {
   display: inline-block;
@@ -276,20 +254,6 @@ body.signed[data-page] nav:not([hidden]) {
     letter-spacing: 0.06em;
   }
 }
-body:has(#player) dialog[open]:has(.partner) {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  max-height: 90dvh;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-body dialog .partner {
-  overflow: auto;
-  min-height: 0;
-}
 body .accelerate {
   -webkit-tap-highlight-color: transparent;
 }
@@ -304,5 +268,281 @@ body .accelerate:before {
   body.signed:has(#player) nav:not([hidden]) {
     width: calc(100% - 12px);
     margin-inline: auto;
+  }
+}
+@media (max-width: 959px) {
+  body.signed[data-page="vip"]:has(#player) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  body.signed[data-page="vip"]:has(#player) main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-block: 0;
+  }
+  body.signed[data-page="vip"]:has(#player) main .grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+  }
+  body.signed[data-page="vip"]:has(#player) main .ladder {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: auto;
+    max-height: none;
+  }
+  body.signed[data-page="vip"]:has(#player) main .ladder .steps {
+    height: 0;
+    flex: 1 0 70px;
+    max-height: none;
+    min-height: 70px;
+    container-type: size;
+    overflow-y: auto;
+  }
+  body.signed[data-page="vip"]:has(#player) main .ladder .steps .step {
+    min-height: 54px;
+  }
+}
+body.signed main .locker button.accelerate {
+  background:
+    radial-gradient(ellipse at 82% 45%, #2457a0, transparent 55%),
+    linear-gradient(110deg, #061327, #0a2249);
+  border: 1px solid #6382b2;
+  box-shadow: inset 0 1px #fff3;
+}
+body .accelerate:before {
+  background-size: auto 94%;
+  background-position: right bottom;
+  animation: none;
+}
+body .locker .accelerate b {
+  color: #cae2ff;
+}
+body .accelerate strong,
+.partnerHero strong {
+  background: linear-gradient(#fff9e8 10%, #ffda89 70%, #ecb568);
+  background-clip: text;
+  color: transparent;
+}
+body:has(#player) dialog[open]:has(.partner) {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 450px);
+  min-width: 0;
+  max-height: 93dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #081425;
+  color: #f6f9ff;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #7894ba;
+  border-radius: 24px;
+  box-shadow: 0 25px 100px #0008;
+}
+dialog:has(.partner) > .row {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  margin: 0;
+}
+dialog:has(.partner) #title {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+body dialog:has(.partner) > .row button[aria-label] {
+  display: grid;
+  place-items: center;
+  background: #04142bbe;
+  color: #fff;
+  border: 1px solid #a3c2eb75;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+}
+dialog .partner {
+  overflow: auto;
+  min-height: 0;
+  text-align: left;
+  scrollbar-width: thin;
+}
+.partnerHero {
+  position: relative;
+  isolation: isolate;
+  padding: 23px 5% 19px;
+  overflow: hidden;
+  border-bottom: 1px solid #6992c7;
+  background:
+    radial-gradient(ellipse at 78% 68%, #205ab2, transparent 58%),
+    linear-gradient(128deg, #04142b, #0d3266);
+  line-height: 1.15;
+}
+.partnerHero:before,
+.partnerHero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.partnerHero:before {
+  background: url(summit.svg) right bottom/50% auto no-repeat;
+}
+.partnerHero:after {
+  background: linear-gradient(
+    115deg,
+    transparent 41%,
+    #e8f5ff23 50%,
+    transparent 59%
+  );
+  animation: sweep 6s infinite;
+}
+.partnerHero img {
+  width: 65px;
+  height: auto;
+  margin: 0;
+  display: block;
+}
+.partnerHero small {
+  display: block;
+  margin: 18px 0 6px;
+  color: #b5d6ff;
+  font: 700 11px Arial;
+  letter-spacing: 2px;
+}
+body dialog .partnerHero h3 {
+  margin: 0;
+  font-size: clamp(20px, 5.8vw, 26px);
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  color: white;
+}
+body dialog .partnerHero p {
+  margin: 21px 0 3px;
+  color: #ffdda3;
+  font-size: 14px;
+}
+.partnerHero strong {
+  font: 750 clamp(29px, 8vw, 39px) Arial;
+  letter-spacing: -1.5px;
+}
+.partnerBody {
+  padding: 0 5%;
+}
+body dialog .partnerBody p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c4d4e9;
+  margin: 0;
+}
+body dialog .partnerBody > p {
+  padding: 15px 0;
+  color: #eef5ff;
+  font-size: 15px;
+}
+.partnerBody .benefitLine {
+  display: flex;
+  gap: 13px;
+  padding: 13px 0;
+  border-top: 1px solid #97baf731;
+  background: none;
+  border-radius: 0;
+}
+.partnerBody svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  stroke: #ffdc9e;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.partnerBody h4 {
+  font-size: 17px;
+  margin: 0 0 3px;
+  color: white;
+  line-height: 1.35;
+}
+.pendingForm,
+.partnerApply {
+  padding: 13px 0;
+  margin: 3px 5% 16px;
+  border-radius: 13px;
+  background: #122947;
+  color: #cddff5;
+  border: 1px solid #30507b;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.partnerApply {
+  background: #166fff;
+  color: white;
+}
+@media (max-width: 360px) {
+  body .accelerate:before {
+    background-size: 34% auto;
+  }
+  .partnerHero:before {
+    background-size: 46% auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partnerHero:after {
+    animation: none;
+  }
+}
+body dialog .partnerBody .benefitLine {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #87ade437;
+}
+@media (max-width: 959px) {
+  body.signed[data-page="vip"]:has(#player) main {
+    padding-inline: 10px;
+    box-sizing: border-box;
+  }
+  body.signed[data-page="vip"]:has(#player) main .ladder .steps .step {
+    height: 100cqh;
+  }
+  @container (min-height:110px) {
+    body.signed[data-page="vip"]:has(#player) main .ladder .steps .step {
+      height: 50cqh;
+    }
+  }
+  @container (min-height:171px) {
+    body.signed[data-page="vip"]:has(#player) main .ladder .steps .step {
+      height: calc(100cqh / 3);
+    }
+  }
+  @container (min-height:240px) {
+    body.signed[data-page="vip"]:has(#player) main .ladder .steps .step {
+      height: 25cqh;
+    }
+  }
+  @container (min-height:300px) {
+    body.signed[data-page="vip"]:has(#player) main .ladder .steps .step {
+      height: 20cqh;
+    }
+  }
+  @container (min-height:380px) {
+    body.signed[data-page="vip"]:has(#player) main .ladder .steps .step {
+      height: calc(100cqh / 6);
+    }
   }
 }

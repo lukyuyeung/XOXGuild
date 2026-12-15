@@ -364,22 +364,39 @@ function player() {
  </section>`;
 }
 function accelerator() {
-  return `<button class="accelerate" data-do="affiliate"><small>XOX TRADER ACCELERATOR</small><span>最高 <strong>US$10,000</strong> 交易資金</span><b>申請成為 XOX Affiliate　›</b></button>`;
+  return `<button class="accelerate" data-do="affiliate"><small>XOX TRADER ACCELERATOR</small><span>最高 <strong>US$10,000</strong> 交易資金</span><b>探索 XOX Affiliate 計劃　›</b></button>`;
 }
 function affiliate() {
   const url = document.body.dataset.applicationUrl;
-  if (url) return window.open(url, "_blank", "noopener,noreferrer");
+  const benefits = [
+    [
+      "M3 18v-6h4v6m3 0V8h4v10m3 0V4h4v14M2 21h20",
+      "品牌推廣",
+      "與 XOX 團隊策劃推廣活動，讓更多人認識你的交易風格。",
+    ],
+    [
+      "M14 20v-2a6 6 0 0 0-12 0v2m6-10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m7-6a3.5 3.5 0 0 1 0 7m2 2q5 1 5 7",
+      "社群營運",
+      "從內容規劃到社群活動，協助你建立自己的交易社群。",
+    ],
+    [
+      "M2 9l10-6 10 6H2Zm3 3v6m7-6v6m7-6v6M2 21h20",
+      "基金發展",
+      "合資格者可洽談由 FOFO（NASDAQ: FOFO）協助籌建基金的方案。合作安排待確認。",
+    ],
+  ];
   modal(
     "XOX Trader Accelerator",
     `<div class="partner">
-<div class="accelerate"><small>XOX AFFILIATE</small><span>最高 <strong>US$10,000</strong></span><b>交易資金支持</b></div>
-<h3>用交易成績，開拓你的社群</h3>
-<p>提交個人交易紀錄及社群資料，申請成為 XOX Affiliate。團隊會按你的交易表現及發展計劃評估支援方案。</p>
-<h4>交易資金</h4><p>獲選交易員可獲最高 US$10,000 交易資金，實際額度視審核結果而定。</p>
-<h4>品牌推廣與社群營運</h4><p>與 XOX 團隊策劃推廣活動，建立你的交易社群。</p>
-<h4>基金發展</h4><p>合資格者可進一步洽談由 FOFO（NASDAQ: FOFO）協助籌建個人基金的方案。合作安排待確認。</p>
-<div class="pendingForm">申請表準備中 · 暫未開放申請</div></div>`,
+<div class="partnerHero"><img src="xox.png" alt="XOX"><small>TRADER ACCELERATOR</small>
+<h3>成為 XOX Affiliate</h3><p>最高交易資金</p><strong>US$10,000</strong></div>
+<div class="partnerBody">
+<p>提交交易成績及社群資料，申請交易資金與團隊支援。實際額度視審核結果而定。</p>
+${benefits.map(([d, name, copy]) => `<div class="benefitLine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><div><h4>${name}</h4><p>${copy}</p></div></div>`).join("")}
+</div></div>
+${url ? '<a class="partnerApply" target="_blank" rel="noopener noreferrer">提交交易成績　↗</a>' : '<div class="pendingForm">申請表準備中 · 暫未開放申請</div>'}`,
   );
+  if (url) dlg.querySelector(".partnerApply").href = url;
 }
 function profile() {
   const n = inventory().filter((r) => !r.claim).length;
