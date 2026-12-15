@@ -1,0 +1,127 @@
+body.signed[data-page=trader] main.wrap:has(.pass46){display:block;height:auto;overflow:visible;padding-block:10px 20px}
+body.signed[data-page=trader] main .folio.pass46{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;align-content:start;
+ background:linear-gradient(165deg,#112743,#080f21 75%);color:#f3f7ff;
+ padding:0;margin:0;min-height:0;height:auto;max-height:none;overflow:hidden;
+ border:1px solid #57749b7d;border-radius:24px;box-shadow:0 24px 60px #0003
+}
+.pass46 section.front46{position:relative;min-width:0;overflow:hidden;isolation:isolate;padding:13px 14px 8px;text-align:center;background:radial-gradient(ellipse at center,#2d71cb45,transparent 70%)}
+body.signed[data-page=trader] .pass46 .front46 .arena{position:absolute;inset:0;width:100%;height:100%;background:var(--cover);mask-image:linear-gradient(black 52%,transparent);z-index:-2;opacity:.98}
+body.signed[data-page=trader] .pass46 .front46 .arena.shade4:after{inset:18% -3% 0 68%;opacity:.95}
+body.signed .pass46 .front46 .folioTop{position:relative;inset:auto;display:flex;align-items:center;gap:6px;height:auto;margin:0;padding:0}
+body.signed .pass46 .front46 .folioTop span{margin-right:auto;font:700 12px Manrope;color:#bddbff;letter-spacing:.08em}
+body.signed .pass46 .front46 .folioTop :is(button,a),body.signed .pass46 .mainHonor button.glass{padding:7px 11px;background:#091a32cc;border:1px solid #c3daff50;color:#f5f9ff;font-size:13px;line-height:1.25;border-radius:19px;min-height:33px}
+body.signed[data-page=trader] .pass46 .front46 .pilot{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:-4px 0 0;padding:0;gap:0;min-height:0}
+body.signed .pass46 .front46 .pilot .frameArt{width:clamp(98px,13.4dvh,132px);height:clamp(98px,13.4dvh,132px);margin:0 auto 12px;filter:drop-shadow(0 6px 16px #050d1e85)}
+body.signed .pass46 .front46 .pilot h1{margin:5px 0 2px;color:white;line-height:1.2;font-size:clamp(22px,6vw,30px);letter-spacing:-.025em;overflow-wrap:anywhere;max-width:100%}
+body.signed .pass46 .front46 .mainHonor{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-height:38px;margin:0}
+body.signed .pass46 .front46 .mainHonor small{font-size:13px;color:#c3d0e3}
+body.signed .pass46 .back46{padding:7px clamp(12px,3.7vw,22px) 16px;min-width:0;display:flex;flex-direction:column;gap:15px;justify-content:center}
+.pass46 .tabs46{display:flex;gap:10px;border-bottom:1px solid #51678780;justify-content:space-between}
+.pass46 .tabs46 button{position:relative;flex:1;background:none;border:0;color:#a5b6cf;padding:9px 0 13px;font-size:14px;white-space:nowrap}
+.pass46 .tabs46 button[aria-pressed=true]{color:white}
+.pass46 .tabs46 button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 9% -1px;height:3px;border-radius:4px;background:#61b0ff;box-shadow:0 0 13px #398bff99}
+.pass46 .pane46{min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.pass46 .figures46,.pass46 .ranks46{display:flex;justify-content:space-between;text-align:center;align-items:center}
+.pass46 .figures46:empty{display:none}
+.pass46 :is(.figures46,.ranks46)>div{flex:1;display:grid;gap:4px}
+.pass46 :is(.figures46,.ranks46)>div+div{border-left:1px solid #849cc838}
+.pass46 .figures46:not(:empty){padding:10px 0 13px;border-bottom:1px solid #849cc838}
+.pass46 .pane46 small,.pass46 .caption46{font-size:13px;color:#adbed8;line-height:1.32}
+.pass46 .figures46 b{font-size:clamp(20px,5.6vw,29px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.pass46 .gain46 b{color:#64e8be}
+.pass46 .ranks46 b{font-size:clamp(14px,4vw,19px)}
+.pass46 .caption46{display:block;text-align:center}
+.pass46 .dna46{display:flex;align-items:center;gap:16px}
+.pass46 .market46{display:grid;place-items:center;background:conic-gradient(#669fff var(--btc),#7eebd9 var(--btc) var(--eth),#6a7494 var(--eth));width:clamp(74px,22vw,105px);aspect-ratio:1;border-radius:50%;flex:none}
+.pass46 .market46 strong{display:grid;place-items:center;width:80%;height:80%;border-radius:50%;background:#0d1930}
+.pass46 .data46{flex:1;display:grid;gap:8px;font-size:13px}
+.pass46 :is(.legend46,.split46){display:flex;align-items:center;justify-content:space-between}
+.pass46 .legend46 span{display:grid;gap:2px;color:#afbed4}
+.pass46 .legend46 span:first-child{color:#8abaff}
+.pass46 .legend46 span:nth-child(2){color:#7eebd9}
+.pass46 .legend46 b{font-size:15px;color:#fff}
+.pass46 .ratio46{background:linear-gradient(90deg,#56dcb6 var(--long),#f78390 var(--long));height:5px;border-radius:6px}
+.pass46 .timeline46>div{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #849cc838;font-size:14px}
+.pass46 .timeline46 time{color:#a0b4d2}
+.pass46 .timeline46 b{margin-left:auto;color:#f8db90}
+.pass46 .empty46{text-align:center;color:#bfcee1;font-size:15px}
+body.signed .pass46 .collection46 .caseHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;padding:0}
+body.signed .pass46 .collection46 .caseHead h2{margin:0}
+body.signed .pass46 .back46 .folioActions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0;margin:0}
+.pass46 button[data-do=privacy46]{background:none;border:none;color:#bfcce2;font-size:14px;padding:9px 0}
+body.signed .pass46 .back46 .shareID{flex:1;min-height:44px;font-size:15px;justify-content:center}
+.pass46 .displayPiece[data-pinned=true]:before{content:"";position:absolute;top:6%;left:50%;height:3px;width:27%;transform:translateX(-50%);background:#ffe3a2;box-shadow:0 1px 10px #ffc572;border-radius:4px}
+#privacy46{border-block:1px solid #8296b341;padding-block:10px;margin:12px 0}
+#privacy46 summary{cursor:pointer;font-size:15px;font-weight:650}
+#privacy46 fieldset{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:none;padding:10px 0;margin:0}
+#privacy46 fieldset:disabled{opacity:.45}
+#privacy46 fieldset label{display:flex;align-items:center;gap:6px;margin:0;font-size:14px}
+#privacy46 input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#1479ff}
+#privacy46 small{font-size:13px}
+.pinBar [data-place]:not([data-place="0"]):before{content:attr(data-place);display:inline-grid;place-items:center;background:#1172ed;color:white;border-radius:50%;width:17px;height:17px;margin-right:4px}
+@media(min-width:960px){
+ body.signed[data-page=trader] main .folio.pass46{grid-template-columns:42% minmax(0,1fr);min-height:535px;align-items:stretch}
+ body.signed .pass46 .front46{display:flex;flex-direction:column;padding:22px;border-right:1px solid #7b9bd147}
+ body.signed .pass46 .front46 .pilot{flex:1}
+ body.signed .pass46 .front46 .pilot .frameArt{width:164px;height:164px}
+ body.signed .pass46 .back46{padding:30px;gap:24px}
+ body.signed .pass46 .tabs46 button{font-size:16px}
+ body.signed .pass46 .back46 .pane46{min-height:170px}
+ body.signed .pass46 .back46 .pane46 small{font-size:15px}
+ body.signed .pass46 .back46 .data46{font-size:16px}
+ body.signed .pass46 .back46 .shareID{max-width:280px}
+}
+@media(max-width:360px){.pass46 .tabs46 button{font-size:12px}.pass46 .pane46 small{font-size:11px}.pass46 .data46{font-size:12px}}
+body.signed[data-page=trader] .pass46 :is(.front46,.back46,.insights46){border:none;box-shadow:none;border-radius:0}
+body.signed[data-page=trader] .pass46 .back46{background:linear-gradient(160deg,#132540,#081324 77%);color:#f5f8ff}
+body.signed[data-page=trader] .pass46 .insights46{background:none;padding:0;color:inherit}
+body.signed[data-page=trader] .pass46 .market46 strong{font:750 19px Manrope;color:white;line-height:1}
+body.signed[data-page=trader] .pass46 .pilot>svg{width:40px;height:40px;margin:20px 0}
+body.signed .pass46 .front46:has(.pilot>p){min-height:320px;display:flex;flex-direction:column}
+body.signed .pass46 .front46:has(.pilot>p) .pilot{flex:1}
+body.signed .pass46:not(:has(.back46)) .front46{grid-column:1/-1}
+.sharePanel .checks label:has(input:disabled){opacity:.5}
+body.signed .pass46 .front46:has(.frameArt):before{content:"";position:absolute;inset:0;z-index:-1;background:url(orbit46.svg) center 40%/100% auto no-repeat;pointer-events:none;animation:orbitGlow46 6s ease-in-out infinite alternate}
+@keyframes orbitGlow46{from{opacity:.4}to{opacity:.94}}
+@media(prefers-reduced-motion:reduce){body.signed .pass46 .front46:before{animation:none!important}}
+body.signed .pass46 .front46 .mainHonor .titlePlate{max-width:100%;line-height:1.2}
+body.signed .pass46 .front46 .mainHonor .titlePlate .engraved{font-size:15px}
+body.signed .pass46 .front46 .pilot h1{padding-inline:8px}
+body.signed .pass46 .back46 .pane46{padding-top:8px}
+body.signed .pass46 .back46 .ranks46{padding-bottom:6px}
+body.signed .pass46 .back46 .gallery44{margin-top:4px}
+body.signed .pass46 .back46 .tabs46 button{min-height:44px}
+body.signed .pass46 .front46 button{cursor:pointer}
+body.signed .pass46 .front46 .pilot .mainHonor .titlePlate:has(.medalist){margin-block:12px}
+body.signed .pass46 .front46 .mainHonor:has(.medalist){gap:26px}
+@media(min-width:960px){
+ body.signed[data-page=trader] main.wrap:has(.pass46){padding-top:36px}
+ body.signed[data-page=trader] main .folio.pass46{min-height:min(72dvh,705px)}
+ body.signed .pass46 .back46{justify-content:space-evenly}
+ body.signed .pass46 .back46 .tabs46 button{font-size:17px}
+ body.signed .pass46 .front46 .mainHonor .titlePlate .engraved{font-size:18px}
+ body.signed .pass46 .front46:has(.frameArt):before{background-position:center 33%;background-size:116%}
+}
+@media(min-height:880px) and (max-width:959px){
+ body.signed .pass46 .back46{gap:20px;padding-bottom:21px}
+ body.signed .pass46 .front46{padding-block:16px}
+ body.signed .pass46 .back46 .pane46{min-height:164px}
+}
+@media(max-width:959px){
+ body.signed .pass46:has(.shelfNav) .back46{gap:10px;padding-block:5px 11px}
+ body.signed .pass46:has(.shelfNav) .shelfNav{margin:0;height:34px}
+ body.signed .pass46:has(.shelfNav) .back46 .gallery44 .rack44{--shelf:clamp(60px,7.8dvh,75px)}
+ body.signed .pass46:has(.shelfNav) .front46{padding-block:10px 3px}
+ body.signed .pass46:has(.shelfNav) .back46 .pane46{min-height:130px;gap:8px}
+ body.signed .pass46:has(.shelfNav) .back46 .figures46{padding-block:4px 9px}
+ body.signed .pass46:has(.shelfNav) .front46 .pilot .frameArt{height:clamp(88px,12dvh,120px);width:clamp(88px,12dvh,120px)}
+ body.signed .pass46 .front46 #preview46{white-space:nowrap}
+}
+@media(max-width:355px){
+ body.signed .pass46 .front46 .folioTop span{font-size:10px;letter-spacing:0}
+ body.signed .pass46 .front46 .folioTop :is(button,a){font-size:12px;padding-inline:7px}
+ body.signed .pass46 .front46 .mainHonor .titlePlate .engraved{font-size:13px}
+ body.signed .pass46 .back46 .pane46 small{font-size:11px}
+ body.signed .pass46 .back46 .timeline46>div{font-size:12px;gap:6px}
+}

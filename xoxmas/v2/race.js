@@ -521,6 +521,7 @@ function playerRoute() {
         ];
   return {
     mine: self,
+    ownAccount: mine,
     cover: open ? 4 : 0,
     open,
     name,
@@ -547,39 +548,43 @@ function playerRoute() {
         : "—",
   };
 }
-function traderPage(d) {
-  const { mine, open, name, active, face, collected, vip } = d;
+function traderPage(d, visitor=false) {
+  hideCondition();
+  const {name,face,vip}=d;
+  const mine=d.mine && !visitor;
+  const open=visitor ? !!demo.openStats : d.open;
+  const visible=k=>open && (mine || !d.ownAccount || demo.visibility?.[k]!==false);
+  const active=visible("titles")?d.active:0, collected=visible("titles")?d.collected:[];
+  const pins=d.ownAccount?demo.featured||[]:collected.slice(0,3);
   const back =
     history.state?.from || (mine ? "#profile" : d.inv ? "#invite" : "#trade");
   $(".backHome").href = back;
+  $("header button").textContent="規則";
   document.body.dataset.page = "trader";
   document.body.classList.add("signed");
   document.title = "交易員檔案 · XOXMAS";
   $("#player").innerHTML = "";
   $("nav").hidden = true;
   $("nav").innerHTML = "";
-  const tool = mine
-    ? btn("edit", "編輯", "glass")
+  const tool = visitor ? '<button id="preview46">返回自己檔案</button>' : mine
+    ? '<button id="preview46">訪客預覽</button>'+btn("edit","編輯","glass")
     : `<a href="${back}">返回榮譽榜</a>`;
   const set = [
     ...new Set(
-      [...(mine ? demo.featured || [] : []), active, ...collected].filter(
+      [...pins,active,...collected].filter(
         (id) => collected.includes(id),
       ),
     ),
   ];
-  $("main").innerHTML = `<div class="folio">
- <div class="arena shade${d.cover}"></div>${particles("snow", 20)}
- <div class="folioTop"><span>TRADER　/　26–27</span>${tool}</div>
- <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="${crestFile(mine ? frameChoice("portraitFrame") : unlockedTier(vip))}" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
+  $("main").innerHTML = `<div class="folio pass46">
+ <section class="front46"><div class="arena shade${d.cover}"></div>${particles("snow", 20)}
+ <div class="folioTop"><span>XOX　/　26–27</span>${tool}</div>
+ <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="${crestFile(d.ownAccount ? frameChoice("portraitFrame") : unlockedTier(vip))}" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
  <h1 translate="no">${name}</h1>
- ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${chip(active)}</button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}<small>公會　—</small></div>` : `<p>未公開個人檔案</p><p>${d.inv ? "好友邀請衝刺" : "VIP 升級衝刺"}　#${d.r}</p>`}
- </div>
- ${
-   open
-     ? `<div class="folioStats"><h2>本期戰績</h2>
- <div class="duo">${stat("合資格交易量 · USDT", d.volume)}${stat("總回報率", d.roi)}</div>
- <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("VIP衝刺", d.trade)}${stat("邀請衝刺", d.invite)}</div></div>
+ ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${chip(active)}</button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}${visible('guild')?'<small>公會　—</small>':''}</div>` : `<p>未公開個人檔案</p>${d.r?`<p>${d.inv ? "好友邀請衝刺" : "VIP 升級衝刺"}　#${d.r}</p>`:""}`}
+ </div></section>
+ ${open ? `<section class="back46">${profileTabs(d,visible)}
+ ${visible("titles") && set.length ? `<div class="collection46">
  <div class="caseHead"><h2>稱號收藏 <small>${set.length}</small></h2>${mine ? btn("titles", "精選展示 ›", "link") : set.length > 6 ? "<small>左右滑動</small>" : ""}</div>
  <div class="trophies gallery44">${Array.from(
    { length: Math.ceil(set.length / 6) },
@@ -588,15 +593,21 @@ function traderPage(d) {
        .slice(j * 6, j * 6 + 6)
        .map(
          (i) =>
-           `<button class="displayPiece" data-pinned="${mine && !!demo.featured?.includes(i)}" data-emblem="${i}" aria-pressed="${active === i}">${chip(i)}</button>`,
+           `<button class="displayPiece" data-pinned="${pins.includes(i)}" data-emblem="${i}" aria-pressed="${active === i}">${chip(i)}</button>`,
        )
        .join("")}</div>`,
  ).join("")}</div>
  ${set.length > 6 ? '<div class="shelfNav"><button aria-label="向左">‹</button><small>1 / ' + Math.ceil(set.length / 6) + '</small><button aria-label="向右">›</button></div>' : ""}
- ${mine ? `<div class="folioActions"><small>${demo.openStats ? "已公開" : "僅自己可見"}</small>${btn("shareID", actionArt("share")+"分享完整檔案", "shareID")}</div>` : "<small>私人預覽 · 戰績及稱號為示例</small>"}`
+ </div>`:""}
+ ${mine ? `<div class="folioActions"><button data-do="privacy46">${demo.openStats ? "已公開" : "僅自己可見"} ›</button>${btn("shareID", actionArt("share")+"分享完整檔案", "shareID")}</div>` : "<small class='caption46'>私人預覽 · 戰績及稱號為示例</small>"}</section>`
      : ""
  }
  </div>`;
+  if ($("#preview46")) $("#preview46").onclick=()=>traderPage(d,!visitor);
+  document.querySelectorAll(".tabs46 button").forEach(button=>button.onclick=()=>{
+    document.querySelectorAll(".tabs46 button").forEach(t=>t.setAttribute("aria-pressed",t===button));
+    $(".pane46").innerHTML=profilePane(d,visible,button.dataset.pane);
+  });
   const shelf = $(".trophies"),
     nav = $(".shelfNav");
   if (nav) {
@@ -1008,6 +1019,8 @@ function switchAccount(data) {
 
   dlg.close();
   save();
+  if (demo.auth && new URLSearchParams(location.search).get("review")==="profile")
+    history.replaceState(null,"","#trader/me");
   render();
   scrollTo(0, 0);
   restoreDraw();
@@ -1362,6 +1375,11 @@ document.addEventListener("click", async (e) => {
           ...JSON.parse(localStorage.xoxDemo2 || "{}"),
           auth: false,
         });
+      case "privacy46":
+        editPlayer();
+        $("#privacy46").open=true;
+        $("#privacy46").scrollIntoView({block:"center"});
+        return;
       case "edit":
         return editPlayer();
       case "shop":
@@ -1470,8 +1488,8 @@ function restoreDraw() {
 restoreDraw();
 // A preview URL never creates an account without a tap.
 const reviewAction = new URLSearchParams(location.search).get("review");
-if (!demo.auth && reviewAction === "signin") {
-  document.querySelector('[data-do="' + reviewAction + '"]')?.click();
+if (!demo.auth && ["signin","profile"].includes(reviewAction)) {
+  document.querySelector('[data-do="signin"]')?.click();
 }
 
 function editPlayer(showTitles = false, mode = 0) {
@@ -1493,10 +1511,12 @@ function editPlayer(showTitles = false, mode = 0) {
  <label class="upload">上載個人頭像<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
  <small id="hint">512 × 512 px · JPG、PNG 或 WebP · 2 MB 以內</small></div>
  <div id="honorPane"><div class="pinBar"><small>精選展示 · 最多 3 個</small>${honors.map(([n, , own], i) => (i && own ? `<button data-pin="${i}" aria-pressed="${pins.includes(i)}">${n}</button>` : "")).join("")}</div><div class="honorList">${honors.map(([title, rule, own], i) => (own ? `<button data-title-id="${i}" aria-pressed="${honor === i}">${chip(i)}</button>` : "")).join("")}</div><small id="honorNote">排名稱號於活動結算後發放</small></div>
- <label class="pubOpt"><input id="openStats" type="checkbox" ${demo.openStats ? "checked" : ""}>公開戰績、稱號與公會</label><small>關閉後，榜上仍顯示名稱、排名及榜單數據。</small>
+ <details id="privacy46"><summary>公開設定</summary><label class="pubOpt"><input id="openStats" type="checkbox" ${demo.openStats ? "checked" : ""}>公開個人檔案</label><fieldset>${profilePrivacy()}</fieldset><small>名稱、排名及榜單數據仍會在排行榜顯示。</small></details>
  <label>用戶名稱<input type="text" maxlength="14" value="${nameHTML()}"></label>
  <button id="saveProfile" class="wide">儲存變更</button>${btn("logout", "登出", "link wide")}</div>`,
   );
+  $("#openStats").onchange=()=>$("#privacy46 fieldset").disabled=!$("#openStats").checked;
+  $("#openStats").onchange();
   const styleButtons = [...dlg.querySelectorAll("[data-mode]")],
     saveBtn = $("#saveProfile");
   function show(mode) {
@@ -1568,6 +1588,10 @@ function editPlayer(showTitles = false, mode = 0) {
       if (saveBtn.disabled) saveBtn.textContent = "僅供預覽";
     }
   }
+  function orderPins(){
+    dlg.querySelectorAll("[data-pin]").forEach(el=>el.dataset.place=String(pins.indexOf(+el.dataset.pin)+1));
+  }
+  orderPins();
   dlg.querySelectorAll("[data-pin]").forEach(
     (el) =>
       (el.onclick = () => {
@@ -1578,7 +1602,7 @@ function editPlayer(showTitles = false, mode = 0) {
           $("#honorNote").textContent = "請先取消一個精選稱號";
           return;
         }
-        el.setAttribute("aria-pressed", pins.includes(i));
+        el.setAttribute("aria-pressed", pins.includes(i));orderPins();
       }),
   );
   styleButtons.forEach((el, i) => (el.onclick = () => show(i + 1)));
@@ -1675,6 +1699,7 @@ function editPlayer(showTitles = false, mode = 0) {
       featured: pins,
       name,
       openStats: $("#openStats").checked,
+      visibility: Object.fromEntries([...dlg.querySelectorAll("[data-visibility]")].map(x=>[x.dataset.visibility,x.checked])),
       face: selected,
       honor,
       hideTitle: !honor,

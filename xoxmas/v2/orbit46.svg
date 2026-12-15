@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 228">
+<defs>
+<radialGradient id="pulse"><stop stop-color="#f4fcff"/><stop offset=".13" stop-color="#c9e8ff"/><stop offset=".35" stop-color="#7dbeff" stop-opacity=".31"/><stop offset="1" stop-color="#58a3ff" stop-opacity="0"/></radialGradient>
+<g id="beacon"><circle r="13" fill="url(#pulse)"/><path fill="#e9f8ff" d="M0-8 1-1 6 0 1 1 0 8-1 1-6 0-1-1Z"/></g>
+<linearGradient id="sky"><stop stop-color="#74bcfb" stop-opacity="0"/><stop offset=".25" stop-color="#8fc4ff" stop-opacity=".5"/><stop offset=".6" stop-color="#81b6f8" stop-opacity=".6"/><stop offset="1" stop-color="#9bd6ff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M4 157 56 132 90 74 126 95 174 50 190 56M56 132 111 143 126 95M310 40 337 82 382 60 402 96 448 110" fill="none" stroke="url(#sky)" stroke-width=".8"/>
+<use href="#beacon" x="56" y="132"/><use href="#beacon" x="126" y="95"/><use href="#beacon" x="337" y="82"/>
+<path stroke="#ceebff" stroke-width="4" stroke-linecap="round" d="M90 74h.1M111 143h.1M382 60h.1M402 96h.1M174 50h.1"/>
+</svg>

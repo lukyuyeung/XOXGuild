@@ -1,5 +1,8 @@
 (() => {
 const copy={
+ "未公開的戰績與稱號不會出現在檔案卡":"Hidden stats and titles stay off this card.",
+  "公開設定":"Profile visibility","公開個人檔案":"Public profile","訪客預覽":"View as visitor","返回自己檔案":"Exit preview","交易風格":"Trading DNA","活動紀錄":"Seasons","公會":"Guild","名稱、排名及榜單數據仍會在排行榜顯示。":"Your name, rank and leaderboard data stay visible on the leaderboard.",
+  "尚無已平倉交易可供分析":"No closed trades to analyze yet.","示例 · 按已平倉交易筆數計算":"Sample · Based on closed trades","示例 · 本期排名尚未結算":"Sample · Current ranks are provisional","尚未有已結算的活動":"No completed seasons yet","做多":"Long ","做空":"Short ","平均持倉":"Avg. hold","其他":"Other","僅自己可見 ›":"Private ›","已公開 ›":"Public ›",
   "重播稱號特效":"Replay title effect",
   "點按稱號重播特效":"Tap the title to replay",
   "取得日期": "Earned ",
