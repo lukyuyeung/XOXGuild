@@ -164,6 +164,7 @@ const honors = [
   ["巔峰交易員", "衝榜活動前十", false],
   ["XOXMAS 聖誕星", "活動開戶限定", true],
   ["交易王者", "衝榜活動冠軍", false],
+  ["百強交易員", "衝榜活動前百", false],
 ];
 function worn() {
   if (demo.hideTitle) return 0;
@@ -198,7 +199,7 @@ function player() {
           );
 
   return `<section class="passport">
- <div class="identity"><button class="portrait" data-do="edit" aria-label="編輯頭像">${avatar()}</button><div><h2>${nameHTML()}</h2><span class="vipChip">VIP ${level}</span> <button class="wear" data-do="titles">${worn() ? chip(worn()) : '<span class="titleChip fx0">選擇稱號 ›</span>'}</button></div>${btn("edit", "編輯", "soft")}</div>
+ <div class="identity"><button class="portrait" data-do="edit" aria-label="編輯頭像">${avatar()}</button><div><h2><a class="ownLink" href="#trader/me">${nameHTML()} ›</a></h2><span class="vipChip">VIP ${level}</span> <button class="wear" data-do="titles">${worn() ? chip(worn()) : '<span class="titleChip fx0">選擇稱號 ›</span>'}</button></div>${btn("edit", "編輯", "soft")}</div>
  <div class="row goal"><b>${ready ? "升級已就緒" : level === 75 ? "VIP 75 已達最高級" : "距離 VIP " + (level + 1)}</b>${ready ? btn("upgrade", "升級 VIP " + (level + 1) + " ↑", "raise") : level === 75 ? "" : "尚差 " + fmt((target - xp) / 2) + " USD 交易量"}</div>
  ${bar(pct, 100)}
  <div class="row xp"><span>${fmt(xp)} / ${fmt(goal)} XP · ${pct}%</span><span class="boostWrap"><button class="xpBoost" data-do="fees" aria-describedby="xpDetails">XP ×2</button><span id="xpDetails" role="tooltip">${xpText}</span></span></div>
@@ -208,7 +209,7 @@ function player() {
 function profile() {
   const n = inventory().filter((r) => !r.claim).length;
   return `<section class="score">
- <div class="row"><h2>本期戰績</h2>${btn("card", "分享戰績 ↗", "soft")}</div>
+ <div class="row"><h2>本期戰績</h2><a class="visitMe" href="#trader/me">完整檔案 ›</a>${btn("card", "分享戰績 ↗", "soft")}</div>
  <div class="numbers"><div><small>合資格交易量 · USDT</small><strong>${activityVolume()}</strong></div><div><small>總回報率</small><strong>${first ? "—" : "+8.42%"}</strong></div></div>
  <div class="winLine"><span>勝率 <b>${first ? "—" : "62.5%"}</b></span><span>${first ? "1 筆交易" : "48 筆交易　30 勝 / 18 負"}</span></div>
  ${first ? "" : '<div class="winMeter"></div>'}</section>
@@ -267,69 +268,89 @@ function portal() {
 function rankLink(r, label) {
   return `<button class="rankLink" data-member="${r}">${label}</button>`;
 }
-function publicBadge(r) {
-  const inv = page === "invite",
-    mine = inv ? r === 15 && points() > 0 : members[r - 1].me;
-  const open = mine ? demo.openStats : r % 4 !== 2;
-  return open
-    ? mine
-      ? worn()
-      : r === 1 && !inv
-        ? 6
-        : r < 11 && !inv
-          ? 4
-          : 5
-    : 0;
+function playerRoute() {
+  const m = location.hash.match(/^#trader\/(me|trade|invite)(?:\/(\d+))?$/);
+  if (!m || !demo.auth) return;
+  const inv = m[1] === "invite",
+    r = Number(m[2]),
+    self = m[1] === "me";
+  if (!self && !(r >= 1 && r <= (inv ? 20 : 100))) return;
+  const mine = self || (inv ? r === 15 && points() > 0 : members[r - 1].me);
+  const person = members[r - 1];
+  const name = mine ? nameHTML() : inv ? people[r - 1] : person.name;
+  const open = self || (mine ? demo.openStats === true : r % 4 !== 2);
+  const collected = mine
+    ? honors
+        .map((h, i) => (h[2] ? i : 0))
+        .filter(Boolean)
+        .reverse()
+    : !open
+      ? []
+      : [
+          ...(!inv
+            ? [...(r === 1 ? [6] : []), ...(r <= 10 ? [4] : []), 7]
+            : []),
+          5,
+          ...(person.vip >= 5 ? [2] : []),
+          1,
+        ];
+  return {
+    mine: self,
+    cover: open ? (mine ? demo.cover || 0 : r % 4) : 0,
+    open,
+    name,
+    inv,
+    r,
+    collected,
+    active: !open ? 0 : mine ? worn() : collected[0],
+    vip: mine ? level : person.vip,
+    face: mine ? demo.face : ((inv ? [0, 2, 4, 0] : [0, 3, 1, 5])[r] ?? r % 6),
+    volume: mine ? activityVolume() : fmt(person.volume),
+    rate: mine ? (first ? "—" : "62.5%") : 72 - (r % 23) + "%",
+    roi: mine
+      ? first
+        ? "—"
+        : "+8.42%"
+      : "+" + (20 / (1 + r / 9)).toFixed(2) + "%",
+    trade: mine ? (first ? "待達標" : "#18") : inv ? "—" : "#" + r,
+    invite: mine ? (points() ? "#15" : "未上榜") : inv ? "#" + r : "—",
+  };
 }
-function showBadge(e) {
-  const b = e.target.closest("[data-member]");
-  if (!b || dlg.open) return;
-  const t = publicBadge(+b.dataset.member);
-  if (!t) return;
-  hideBadge();
-  const tip = document.createElement("div"),
-    rect = b.getBoundingClientRect();
-  tip.id = "rankTip";
-  tip.innerHTML = chip(t);
-  document.body.append(tip);
-  tip.style.left =
-    Math.max(
-      8,
-      Math.min(
-        innerWidth - tip.offsetWidth - 8,
-        rect.x + rect.width / 2 - tip.offsetWidth / 2,
-      ),
-    ) + "px";
-  tip.style.top =
-    (rect.y < 65 ? rect.bottom + 4 : rect.top - tip.offsetHeight - 4) + "px";
+function traderPage(d) {
+  const { mine, open, name, active, face, collected, vip } = d;
+  const back =
+    history.state?.from || (mine ? "#profile" : d.inv ? "#invite" : "#trade");
+  $(".backHome").href = back;
+  document.body.dataset.page = "trader";
+  document.title = "交易員檔案 · XOXMAS";
+  $("#player").innerHTML = "";
+  $("nav").hidden = true;
+  $("nav").innerHTML = "";
+  $("main").innerHTML = `<div class="folio">
+ <div class="row folioTop"><h2>${mine ? "我的交易員檔案" : "交易員檔案"}</h2>${mine ? btn("shareID", "分享完整檔案 ↗", "shareID") : `<a href="${back}">返回榮譽榜 ›</a>`}</div>
+ <section class="skyID">
+ <div class="scenery shade${d.cover}"><img src="../assets/xoxmas-v8/ship.png" alt="">${particles("snow", 24)}${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}</div>${mine ? btn("cover", "更換封面", "coverPick") : ""}
+ <div class="pilot">${open ? avatar(face) : icon("lock")}<div><h2>${name}</h2>${open ? `<span class="vipChip">VIP ${vip}</span>　公會　—` : "未公開個人檔案"}</div>${mine ? btn("edit", "編輯", "link") : ""}</div>
+ ${open ? `<div class="equipped"><span>佩戴稱號</span>${active ? chip(active) : "—"}${mine ? btn("titles", "更換 ›", "link") : ""}</div>` : `<p>${d.inv ? "邀請活動" : "衝榜活動"}　#${d.r}</p>`}
+ </section>
+ ${
+   open
+     ? `<section class="score folioStats"><div class="row"><h2>本期戰績</h2><small>XOXMAS　26 / 27</small></div>
+ <div class="numbers"><div><small>合資格交易量 · USDT</small><strong>${d.volume}</strong></div><div><small>總回報率</small><strong>${d.roi}</strong></div></div>
+ <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("衝榜活動", d.trade)}${stat("邀請活動", d.invite)}</div></section>
+ <section class="trophyCase"><div class="row"><h2>稱號收藏</h2><small>${collected.length} 枚</small></div>
+ <div class="trophies">${collected.map((i) => `<div>${chip(i)}<small>${honors[i][1]}</small></div>`).join("")}</div></section>
+ ${mine ? `<div class="privacyCaption"><small>${demo.openStats ? "公開檔案" : "僅自己可見"} · 分享圖片不會更改公開設定</small></div>` : "<small>私人預覽 · 戰績及稱號為示例</small>"}`
+     : ""
+ }
+ </div>`;
 }
-function hideBadge() {
-  document.getElementById("rankTip")?.remove();
-}
-document.addEventListener("pointerover", (e) => {
-  if (e.pointerType === "mouse") showBadge(e);
-});
-document.addEventListener("focusin", showBadge);
-for (const type of ["pointerout", "focusout", "scroll", "click"])
-  document.addEventListener(type, hideBadge, true);
 function viewPlayer(r) {
-  const t = members[r - 1],
-    inv = page === "invite",
-    mine = inv ? r === 15 && points() > 0 : t.me;
-  const open = mine ? demo.openStats : r % 4 !== 2;
-  const who = mine ? nameHTML() : inv ? people[r - 1] : t.name;
-  const top = inv ? [0, 2, 4, 0] : [0, 3, 1, 5];
-  const title = publicBadge(r);
-  const face = mine ? demo.face : (top[r] ?? r % 6);
-  const history = mine
-    ? honors.map((h, i) => (h[2] ? i : 0)).filter(Boolean)
-    : [...new Set([title, 5, 2, 1])];
-  modal(
-    "交易員檔案",
-    `<div class="traderView"><div class="traderHero">${title === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${particles("snow", 16)}${open ? avatar(face) : icon("lock")}<h2>${who}</h2><small>${inv ? "邀請活動" : "衝榜活動"}　#${r}</small>${open && title ? chip(title) : ""}</div>
- ${open ? `<div class="playerData">${stat("本期交易量 · USDT", mine ? activityVolume() : fmt(t.volume))}${stat("等級", "VIP " + (mine ? level : t.vip))}${stat("交易勝率", mine ? "62.5%" : 72 - (r % 23) + "%")}${stat("總回報率", mine ? "+8.42%" : "+" + (20 / (1 + r / 9)).toFixed(2) + "%")}</div><h3>稱號收藏</h3><div class="collected">${history.map(chip).join("")}</div><p>公會　${mine || r % 3 === 0 ? "尚未加入" : r % 2 ? "Aurora" : "North Star"}</p><small>私人預覽 · 示意戰績與公會</small>` : "<p>此交易員未公開個人檔案</p>"}
- ${mine ? btn("edit", "編輯公開設定", "wide") : ""}</div>`,
-  );
+  const from = "#" + page;
+  history.replaceState({ rankPage, top: scrollY }, "", location.href);
+  history.pushState({ from }, "", "#trader/" + page + "/" + r);
+  render();
+  scrollTo(0, 0);
 }
 document.addEventListener("click", (e) => {
   const member = e.target.closest("[data-member]"),
@@ -371,7 +392,7 @@ function hall() {
         r,
         `<b>VIP ${vip}</b><small>${rankLink(r, me ? "<em>我 · " + nameHTML() + "</em>" : name)}</small>`,
         fmt(volume),
-        `<b>${amount}</b>${r <= 10 ? chip(4) : ""}`,
+        `<b>${amount}</b>${r <= 10 ? chip(4) : chip(7)}`,
       ];
     });
   return `<section class="ranking hall ${firstPage ? "podium" : "subpage"}" id="hall" aria-label="${inv ? "邀請" : "衝榜"}榮譽榜">
@@ -411,7 +432,7 @@ function trade() {
   <div class="numbers"><div><small>我的排名</small><strong>${rank}</strong></div><div><small>預估獎金</small><strong>${earned}</strong></div></div>
 <div class="qualify">${checks.map(([num, min, label]) => `<div><span><i class="${num >= min ? "pass" : "fail"}" aria-label="${num >= min ? "已達標" : "未達標"}">${num >= min ? "✓" : "✕"}</i>${label}</span><b>${fmt(num)} / ${fmt(min)}</b></div>`).join("")}</div>
  ${inRank ? `<div class="chase"><span>距第 17 名差 ${fmt(members[16].volume - members[17].volume)} USDT</span></div>` : ""}</section>
- <button class="festive" data-do="awards">${particles("snow", 28)}<span>衝榜獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十限定　${chip(4)}</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img class="present" alt="" src="../assets/xoxmas-v10/gift-4.png"></button>
+ <button class="festive" data-do="awards">${particles("snow", 28)}<span>衝榜獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img class="present" alt="" src="../assets/xoxmas-v10/gift-4.png"></button>
  ${portal()}`;
 }
 const referralCode = "XOXMAS-0826";
@@ -588,7 +609,10 @@ function guest() {
  <small>私人試玩 · 不會建立真實帳戶</small></section>`;
 }
 function render() {
-  if (location.hash !== "#" + page) rankPage = 1;
+  const route = playerRoute();
+  if (route) return traderPage(route);
+  $(".backHome").href = "index.html#home";
+  if (location.hash !== "#" + page) rankPage = history.state?.rankPage || 1;
   page = Object.hasOwn(pages, location.hash.slice(1))
     ? location.hash.slice(1)
     : "profile";
@@ -627,13 +651,18 @@ function awards(k) {
       ) +
       `<p>前 10 名另享官方 X 表揚、公會創建支援及公會戰段位優先資格。第 1–3 名為 Platinum，第 4–10 名為 Diamond。</p>${btn("redeem0", "查看 XOX 盲盒", "soft")}`
     );
-  return table(
-    ["名次", "個人佔比", "預估 USDT"],
-    prizes.trade.map(([r, a, b], i) => [
-      i === 8 ? "第 51 名起" : r,
-      i === 8 ? "共分 " + b : a,
-      i === 8 ? "待結算" : fmt(Math.round((seasonPool * parseFloat(a)) / 100)),
-    ]),
+  return (
+    `<p>結算後前百獲「百強交易員」，前十再獲「巔峰交易員」，冠軍另獲「交易王者」。</p>` +
+    table(
+      ["名次", "個人佔比", "預估 USDT"],
+      prizes.trade.map(([r, a, b], i) => [
+        i === 8 ? "第 51 名起" : r,
+        i === 8 ? "共分 " + b : a,
+        i === 8
+          ? "待結算"
+          : fmt(Math.round((seasonPool * parseFloat(a)) / 100)),
+      ]),
+    )
   );
 }
 function rules(
@@ -654,7 +683,7 @@ function rules(
  <div class="formula">示例 · 合資格交易量 260,000,000 USDT<b>26 檔 × 1,000 = 26,000 USDT</b>第 18 名可獲 1.5%<b>26,000 × 1.5% = 390 USDT</b></div>
  <h3>按名次分配</h3>${awards("trade")}
  <p>第 51 名至最後一位合資格者共分 11%，個人比例待確認。榮譽榜只顯示前 100 名。獎池及名次以最終審核為準。</p>
- <h3>限定稱號</h3><div class="legend">冠軍 ${chip(6)}<br>前十 ${chip(4)}</div><p>前三名佣金率依序為 40%、35%、30%，另享賽後 12 個月按月度有效量計算的額外 USDT。</p>`,
+ <h3>限定稱號</h3><div class="legend">冠軍 ${chip(6)}<br>前十 ${chip(4)}<br>前百 ${chip(7)}</div><p>稱號按最終排名累積發放。</p><p>前三名佣金率依序為 40%、35%、30%，另享賽後 12 個月按月度有效量計算的額外 USDT。</p>`,
     ],
     [
       "invite",
@@ -740,6 +769,23 @@ document.addEventListener("click", async (e) => {
       case "vault":
         return vault();
 
+      case "cover":
+        modal(
+          "選擇檔案封面",
+          `<div class="coverGrid">${["聖誕夜", "星際航行", "極光", "黑曜金"].map((label, i) => `<button aria-pressed="${(demo.cover || 0) === i}" data-cover="${i}"><span class="scenery shade${i}"><img src="../assets/xoxmas-v8/ship.png" alt=""></span>${label}</button>`).join("")}</div>`,
+        );
+        dlg.querySelectorAll("[data-cover]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              demo.cover = Number(b.dataset.cover);
+              save();
+              dlg.close();
+              render();
+            }),
+        );
+        return;
+      case "shareID":
+        return shareCard(false, null, true);
       case "card":
         return shareCard();
       case "signup":
@@ -794,7 +840,10 @@ document.addEventListener("click", async (e) => {
       case "auth":
         demo.auth = true;
         demo.joined = true;
-        if (!["#trade", "#invite", "#vip"].includes(location.hash))
+        if (
+          !playerRoute() &&
+          !["#trade", "#invite", "#vip"].includes(location.hash)
+        )
           location.hash = "profile";
         break;
       case "logout":
@@ -809,6 +858,7 @@ document.addEventListener("click", async (e) => {
           return;
         }
         demo.auth = false;
+        history.replaceState(null, "", "race.html#profile");
         break;
       case "edit":
         return editPlayer();
@@ -883,9 +933,25 @@ $("nav").onclick = (e) => {
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) location.reload();
 });
+document.addEventListener("click", (e) => {
+  if (
+    document.body.dataset.page === "trader" &&
+    history.state?.from &&
+    e.target.closest(".backHome,.folioTop a")
+  ) {
+    e.preventDefault();
+    history.back();
+  }
+});
 window.onhashchange = () => {
+  const returning = document.body.dataset.page === "trader";
+  if (returning && history.state?.rankPage) rankPage = history.state.rankPage;
   dlg.close();
   render();
+  if (returning || playerRoute()) {
+    scrollTo(0, history.state?.top || 0);
+    return;
+  }
   scrollTo(
     0,
     demo.auth && scrollY >= $("nav").offsetTop

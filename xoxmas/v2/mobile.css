@@ -3026,63 +3026,6 @@ body:has(#player) .gate p {
   color: var(--blue);
   text-decoration: underline;
 }
-.traderView {
-  text-align: center;
-}
-.traderHero {
-  overflow: hidden;
-  isolation: isolate;
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 18px;
-  border-radius: 20px;
-  background: radial-gradient(
-    ellipse at 50% 20%,
-    #137de5,
-    #042455 68%,
-    #001330
-  );
-  color: white;
-}
-.traderHero .face,
-.traderHero > svg {
-  height: 82px;
-  width: 82px;
-  border-radius: 50%;
-  box-shadow: 0 0 20px #61cfff8f;
-}
-.traderHero h2,
-.traderHero small {
-  color: white;
-}
-.traderHero .regalia {
-  transform: scale(1.2);
-  margin: 7px;
-}
-.playerData {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 14px;
-  padding: 16px 0;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
-.playerData b,
-.playerData small {
-  display: block;
-}
-.playerData b {
-  font-size: 20px;
-}
-.collected {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 12px 0;
-}
 .editor .pubOpt {
   display: flex;
   align-items: center;
@@ -3165,35 +3108,9 @@ body:has(#player) .gate p {
   display: none !important;
 }
 
-#rankTip {
-  position: fixed;
-  z-index: 500;
-  pointer-events: none;
-  padding: 8px;
-  background: #061631;
-  border-radius: 16px;
-  box-shadow: 0 5px 20px #0004;
-}
 #hall .seat .rankLink {
   width: 100%;
   text-align: center;
-}
-.traderHero .tokenRain img {
-  animation-duration: 3.5s;
-}
-.traderHero .tokenRain img:nth-child(4n + 1) {
-  left: 14%;
-}
-.traderHero .tokenRain img:nth-child(4n) {
-  right: 14%;
-}
-.traderHero .face,
-.traderHero h2,
-.traderHero small {
-  position: relative;
-}
-.traderHero .shower {
-  z-index: -1;
 }
 .nextHint {
   display: block;
@@ -3207,11 +3124,359 @@ body:has(#player) .gate p {
 .receiptItem .prizeButtons button {
   padding: 7px;
 }
-@media(max-height:620px){
-.giftRecap button{min-height:41px}
-.giftRecap img{width:36px}
-.giftRecap small,.gate [data-do=signup]+p{display:none}
-body:has(#player) section.gate h1{font-size:19px}
-body:has(#player) section.gate>p:first-of-type{font-size:13px}
-body:has(#player) section.gate .limit strong{font-size:17px}
+@media (max-height: 620px) {
+  .giftRecap button {
+    min-height: 41px;
+  }
+  .giftRecap img {
+    width: 36px;
+  }
+  .giftRecap small,
+  .gate [data-do="signup"] + p {
+    display: none;
+  }
+  body:has(#player) section.gate h1 {
+    font-size: 19px;
+  }
+  body:has(#player) section.gate > p:first-of-type {
+    font-size: 13px;
+  }
+  body:has(#player) section.gate .limit strong {
+    font-size: 17px;
+  }
+}
+.ownLink,
+.visitMe,
+.folioTop a {
+  text-decoration: none;
+  color: inherit;
+}
+.visitMe,
+.folioTop a {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+}
+body[data-page="trader"] nav[hidden],
+body[data-page="trader"] #player {
+  display: none !important;
+}
+.folio {
+  display: grid;
+  gap: 10px;
+  padding: 10px 0 15px;
+}
+.folio .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.folio h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.folioTop {
+  padding: 0 6px;
+}
+.folioTop button {
+  padding: 8px 13px;
+}
+.folio section {
+  margin: 0;
+  padding: 15px;
+  border-radius: 19px;
+  overflow: hidden;
+}
+.folio .skyID {
+  background: #061836;
+  color: white;
+  padding: 0;
+  border: 1px solid #3063a6;
+}
+.scenery {
+  position: relative;
+  height: clamp(76px, 11dvh, 114px);
+  background: url(night-pass.svg) center/cover;
+  overflow: hidden;
+}
+.scenery img {
+  width: 29%;
+  position: absolute;
+  right: 24%;
+  top: 6%;
+  filter: drop-shadow(0 6px 9px #00183699);
+}
+.pilot {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  position: relative;
+  padding: 4px 16px 12px;
+  color: #cee3ff;
+  font-size: 14px;
+}
+.pilot .face,
+.pilot > svg {
+  box-sizing: border-box;
+  width: 84px;
+  height: 84px;
+  margin-top: -36px;
+  border-radius: 50%;
+  border: 3px solid #bfeaff;
+  outline: 4px solid #061836;
+  box-shadow: 0 2px 20px #008cff66;
+}
+.pilot h2 {
+  font-size: 21px;
+  color: white;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+.equipped {
+  border-top: 1px solid #a1caff35;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  background: #0b2652;
+  color: #d2e7ff;
+  font-size: 14px;
+}
+.equipped .link {
+  margin-left: auto;
+  color: #9adfff;
+  padding: 4px;
+}
+.folio .titleChip,
+.folio .regalia {
+  font-size: 14px;
+}
+.folio .skyID p {
+  padding: 0 18px 12px;
+  color: white;
+}
+.folioRanks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.folioRanks > div + div {
+  border-left: 1px solid var(--line);
+}
+.folioRanks b,
+.folioRanks small {
+  display: block;
+}
+.folioRanks b {
+  font-size: 18px;
+  margin-top: 4px;
+}
+.trophies {
+  max-height: clamp(98px, 18dvh, 208px);
+  overflow: auto;
+  margin-top: 6px;
+}
+.trophies > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  min-height: 46px;
+}
+.trophies > div + div {
+  border-top: 1px solid var(--line);
+}
+.trophies small {
+  justify-self: end;
+  font-size: 14px;
+}
+.shareID {
+  padding: 0 5px;
+}
+.shareID button {
+  min-width: 60%;
+}
+.titleChip.fx7 {
+  background: linear-gradient(115deg, #123378, #285fb4, #0c284d);
+  color: #cffaff;
+  border: 1px solid #82d7ff;
+}
+@media (max-height: 760px) {
+  .folio {
+    padding: 5px 0;
+    gap: 6px;
+  }
+  .folio section:not(.skyID) {
+    padding: 10px;
+  }
+  .scenery {
+    height: 65px;
+  }
+  .pilot .face {
+    height: 65px;
+    width: 65px;
+    margin-top: -20px;
+  }
+  .equipped {
+    padding: 5px 12px;
+  }
+  .folioRanks {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+  .trophies {
+    max-height: 85px;
+  }
+  .trophies > div {
+    min-height: 40px;
+  }
+}
+.folio .skyID {
+  position: relative;
+}
+.coverPick {
+  position: absolute;
+  bottom: auto;
+  top: 9px;
+  left: 10px;
+  color: white;
+  padding: 6px 11px;
+  font-size: 13px;
+  background: #061530aa;
+  border: 1px solid #bddfff66;
+}
+.pilot .link {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #b4deff;
+  padding: 5px 0;
+}
+.shade1 {
+  filter: hue-rotate(45deg);
+}
+.shade2 {
+  filter: hue-rotate(-45deg);
+}
+.shade3 {
+  filter: hue-rotate(177deg);
+}
+.coverGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+.coverGrid button {
+  background: #061836;
+  padding: 0 0 10px;
+  border: 2px solid transparent;
+  overflow: hidden;
+}
+.coverGrid [aria-pressed="true"] {
+  border-color: #2d94ff;
+}
+.coverGrid .scenery {
+  display: block;
+  height: 60px;
+  margin-bottom: 8px;
+}
+.coverGrid img {
+  width: 50%;
+}
+.privacyCaption {
+  text-align: center;
+}
+.folio .folioStats .numbers {
+  margin: 9px 0 0;
+}
+.folio .folioRanks {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+.folio .trophies > div {
+  min-height: 42px;
+}
+.folio .trophyCase {
+  padding: 10px 15px;
+}
+.folio .folioStats {
+  padding: 12px 15px;
+}
+@media (max-width: 365px) {
+  .folio .pilot {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .folio .pilot h2 {
+    font-size: 17px;
+  }
+  .folio .equipped {
+    gap: 6px;
+    padding-inline: 9px;
+  }
+  .folioTop .shareID {
+    font-size: 14px;
+  }
+}
+
+.scenery .tokenRain img {
+  width: 19px;
+  top: -22px;
+  right: auto;
+  left: 4%;
+  animation-duration: 3.7s;
+}
+.scenery .tokenRain img:nth-child(even) {
+  left: auto;
+  right: 4%;
+}
+.scenery .tokenRain img:nth-child(4n + 1) {
+  left: 15%;
+}
+.scenery .tokenRain img:nth-child(4n) {
+  right: 15%;
+}
+
+@media (max-height: 740px) {
+  .folio .trophies > div {
+    min-height: 37px;
+  }
+  .folio .trophyCase {
+    padding-block: 6px;
+  }
+  .folio .trophies {
+    max-height: 76px;
+  }
+  .folio .folioStats {
+    padding-block: 7px;
+  }
+  .folio .folioRanks {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+  .folio .folioStats .numbers {
+    margin-top: 4px;
+  }
+  .folio .scenery {
+    height: 56px;
+  }
+}
+@media (max-height: 610px) {
+  .folio .trophies {
+    max-height: 43px;
+  }
+  .folio .scenery {
+    height: 43px;
+  }
+  .folio .pilot {
+    padding-bottom: 5px;
+  }
+  .folio .coverPick {
+    left: auto;
+    right: 8px;
+    top: 4px;
+  }
 }

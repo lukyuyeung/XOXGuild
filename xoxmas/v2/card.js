@@ -1,4 +1,4 @@
-function shareCard(invite = false, prize = null) {
+function shareCard(invite = false, prize = null, identity = false) {
   const code = referralCode,
     root = new URL("index.html", location.href).href;
   const time = prize
@@ -15,8 +15,15 @@ function shareCard(invite = false, prize = null) {
     "VIP 50 星耀框",
   ][frame];
   if (frame) labels.push(["", "冰藍框", "紫晶框", "鎏金框", "星耀框"][frame]);
+  if (identity) labels.push("稱號", "勝率");
   modal(
-    prize ? "分享獎品" : invite ? "分享邀請" : "分享戰績",
+    identity
+      ? "分享交易員檔案"
+      : prize
+        ? "分享獎品"
+        : invite
+          ? "分享邀請"
+          : "分享戰績",
     `<div class="sharePanel">
  <div class="deck"><button aria-label="上一張">‹</button><canvas id="card" width="1080" height="1080" aria-label="分享卡"></canvas><button aria-label="下一張">›</button></div>
  <div class="dots"></div><div class="checks">${labels.map((x, i) => `<label ${prize && i >= 3 && i < 6 ? "hidden" : ""}><input type="checkbox" ${!invite || i < 3 || i === 6 ? "checked" : ""}>${x}</label>`).join("")}</div>
@@ -28,7 +35,7 @@ function shareCard(invite = false, prize = null) {
     boxes = [...dlg.querySelectorAll(".checks input")],
     actions = [...dlg.querySelectorAll(".actions button")],
     notice = $("#notice");
-  let index = 0,
+  let index = identity ? demo.cover || 0 : 0,
     x,
     loaded = false;
   const url = () => root + (boxes[1].checked ? "?ref=" + code : "");
@@ -42,6 +49,7 @@ function shareCard(invite = false, prize = null) {
     "../assets/xoxmas-v8/ship.png",
     "perk-5.webp",
     "perk-0.webp",
+    ...(identity ? ["night-pass.svg"] : []),
     ...(prize
       ? [
           prize.pic,
@@ -81,9 +89,97 @@ function shareCard(invite = false, prize = null) {
       c.arc((n * 271) % 1080, (n * n * 57) % 772, 1 + (n % 3), 0, 7);
       c.fill();
     }
-    if (prize) {
+    if (identity) {
+      const showTitles = boxes.at(-2).checked,
+        win = boxes.at(-1).checked;
+      function panel(x, y, w, h, fill) {
+        c.fillStyle = fill;
+        c.beginPath();
+        c.roundRect(x, y, w, h, 26);
+        c.fill();
+      }
+      c.save();
+      c.filter = [
+        "none",
+        "hue-rotate(45deg)",
+        "hue-rotate(-45deg)",
+        "hue-rotate(177deg)",
+      ][index];
+      c.drawImage(pics[6], 0, 0, 1080, 310);
+      c.restore();
+      c.drawImage(
+        pics[3],
+        473,
+        65,
+        290,
+        (290 * pics[3].height) / pics[3].width,
+      );
       c.drawImage(pics[0], 60, 48, 222, 72);
-      words("XOXMAS   /   PRIZE DROP", 60, 204, 40, accent);
+      words("XOXMAS  /  26–27", 62, 174, 32, "white", 320);
+      if (personal) {
+        c.save();
+        c.beginPath();
+        c.arc(165, 296, 106, 0, Math.PI * 2);
+        c.fillStyle = "#092349";
+        c.fill();
+        c.clip();
+        c.drawImage(pics[1], 59, 190, 212, 212);
+        c.restore();
+        c.strokeStyle = accent;
+        c.lineWidth = 8;
+        c.stroke();
+      }
+      const left = personal ? 314 : 60;
+      words(
+        personal ? demo.name : "XOXMAS 交易員",
+        left,
+        358,
+        56,
+        "white",
+        420,
+      );
+      words(
+        (personal ? "VIP " + level + "    ·    " : "") + "公會  —",
+        left,
+        416,
+        35,
+        accent,
+      );
+      if (showTitles && worn()) {
+        panel(749, 309, 280, 70, "#041435e6");
+        words(honors[worn()][0], 772, 357, 38, accent, 232);
+      }
+      const stats = [];
+      if (volume) stats.push(["合資格交易量 · USDT", activityVolume()]);
+      if (roi) stats.push(["總回報率", first ? "—" : "+8.42%"]);
+      if (win) stats.push(["交易勝率", first ? "—" : "62.5%"]);
+      if (rank)
+        stats.push(
+          ["衝榜活動", first ? "待達標" : "#18"],
+          ["邀請活動", points() ? "#15" : "未上榜"],
+        );
+      const split = Math.min(2, stats.length);
+      stats.forEach(([key, val], i) => {
+        const row = i >= split,
+          count = row ? stats.length - split : split,
+          w = 976 / count,
+          x = 58 + (row ? i - split : i) * w,
+          y = row ? 616 : 455;
+        panel(x, y, w - 12, 145, "#05132adc");
+        words(key, x + 24, y + 49, 34, "#cbddff", w - 50);
+        words(
+          val,
+          x + 24,
+          y + 116,
+          row ? 48 : 58,
+          key === "總回報率" && !first ? "#74ffd4" : "white",
+          w - 50,
+        );
+      });
+      if (!stats.length) words("XOXMAS　跨年活動", 60, 610, 62);
+    } else if (prize) {
+      c.drawImage(pics[0], 60, 48, 222, 72);
+      words("XOXMAS 跨年活動", 60, 209, 48, accent);
       words("私人預覽 · 示意獎品", 720, 95, 29, "white", 315);
       const art = pics[6],
         z = Math.min(450 / art.width, 420 / art.height);
@@ -110,7 +206,7 @@ function shareCard(invite = false, prize = null) {
           art.height * z,
         );
       c.restore();
-      words(prize.box + "盲盒", 60, 346, 50, accent);
+      words("我在" + prize.box + "盲盒抽中了", 60, 331, 46, "white", 524);
       const lines = prize.name.replace(/ 獎金.*$/, "").split(" / ");
       const display =
         lines.length > 1
@@ -119,7 +215,7 @@ function shareCard(invite = false, prize = null) {
             ? lines[0].split(/ (?=MacBook|Duo|Ultra)/)
             : lines;
       display.forEach((v, i) => {
-        const size = display.length > 1 ? 48 : 85;
+        const size = display.length > 1 ? 48 : 100;
         c.font = "bold " + size + "px Arial,sans-serif";
         words(
           v,
@@ -130,7 +226,16 @@ function shareCard(invite = false, prize = null) {
           510,
         );
       });
-      words("VIP 永久保級   ·   2× VIP XP during XOXMAS", 60, 714, 37, accent);
+      if (prize.pic === "token.svg") words("活動獎金", 60, 572, 42, accent);
+      words(
+        prize.source.includes("VIP")
+          ? "VIP 升級開盲盒，活動期間享雙倍 VIP XP"
+          : "邀請好友累積積分，兌換 XOXMAS 盲盒",
+        60,
+        711,
+        40,
+        accent,
+      );
     } else {
       const im = pics[index + 2],
         w = 370,
@@ -170,16 +275,34 @@ function shareCard(invite = false, prize = null) {
     }
     c.fillStyle = "#11161f";
     c.fillRect(0, 770, 1080, 310);
-    if (personal) {
-      c.save();
-      c.beginPath();
-      c.arc(111, 880, 57, 0, 7);
-      c.clip();
-      c.drawImage(pics[1], 54, 823, 114, 114);
-      c.restore();
-      words(demo.name + "   ·   VIP " + level, 195, 873, 47, "white", 544);
-    } else words("XOXMAS", 60, 872, 54);
-    if (date) words(time, personal ? 195 : 60, 927, 33, "#afbcd2");
+    if (identity) {
+      const collection = honors
+        .filter(([_, __, eligible], i) => eligible && i && i !== worn())
+        .map((h) => h[0]);
+      words(
+        boxes.at(-2).checked && collection.length
+          ? collection.join("　·　")
+          : "XOXMAS   /   TRADER PROFILE",
+        60,
+        855,
+        38,
+        accent,
+        650,
+      );
+      words("私人預覽 · 示意戰績", 60, 912, 34);
+      if (date) words(time, 60, 956, 30, "#b0c8ee");
+    } else {
+      if (personal) {
+        c.save();
+        c.beginPath();
+        c.arc(111, 880, 57, 0, 7);
+        c.clip();
+        c.drawImage(pics[1], 54, 823, 114, 114);
+        c.restore();
+        words(demo.name + "   ·   VIP " + level, 195, 873, 47, "white", 544);
+      } else words("XOXMAS", 60, 872, 54);
+      if (date) words(time, personal ? 195 : 60, 927, 33, "#afbcd2");
+    }
     if (ref) {
       words("邀請碼   " + code, 60, 1018, 44, accent);
       const qr = qrcode(0, "M");
