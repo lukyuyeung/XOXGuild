@@ -47,6 +47,8 @@
     onresize = fit;
     f.src = ["profile", "trade", "invite", "vip", "trader"].includes(page)
       ? "race.html?review=signin#" + (page === "trader" ? "trader/me" : page)
-      : "index.html";
+      : page === "entry"
+        ? "race.html"
+        : "index.html";
   </script>
 </html>

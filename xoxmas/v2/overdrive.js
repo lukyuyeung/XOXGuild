@@ -96,7 +96,8 @@ const pool = redeemed
     : null;
 const item = pool?.items.find((x) => x.amount === reward.amount);
 const realBox = !pool && (reward.origin !== "preview" || requested === "vip");
-const physical = item ? !item.cash : realBox && reward.amount === 19;
+const vipItem = vipPrize(reward.level || 1);
+const physical = item ? !item.cash : realBox;
 const floor = pool?.minimum ?? (physical ? 1 : 3);
 const grade = pool?.grade ?? 1;
 const aura = Aura.attach($(".stage"), grade);
@@ -118,7 +119,9 @@ if (physical) {
   };
   const ids = item
     ? item.description.split(" / ").map((name) => illustrations[name])
-    : [9, 10];
+    : vipItem.index
+      ? []
+      : [9, 10];
   for (const id of ids) {
     if (id === undefined) continue;
     const img = new Image();
@@ -127,7 +130,15 @@ if (physical) {
     $(".products").append(img);
   }
 }
-if (physical && !pool) $(".unit").textContent = "參考價值 USD";
+if (physical && !pool) {
+  $(".unit").textContent = "參考價值 USD";
+  if (vipItem.index) {
+    $(".products").innerHTML = `<img src="${vipItem.pic}" alt="">`;
+    $("#physical h2").textContent = vipItem.description;
+    $("#physical small").textContent = vipItem.box + "盲盒 · " + vipItem.rank;
+    $("#physical p").textContent = "示例獎品 · 圖示為所屬盲盒";
+  }
+}
 if (pool) {
   document.title = pool.name + "盲盒 · XOX";
   app.classList.add("invite-mode");
@@ -202,7 +213,14 @@ function prepare() {
   const max = pool
     ? pool.maximum
     : physical
-      ? 929
+      ? Math.min(
+          99999,
+          Math.max(
+            ...prizes.tiers[vipItem.index].items.map(
+              (x) => Number(x[3].replace(/[^0-9.]/g, "")) || 0,
+            ),
+          ),
+        )
       : preview
         ? Number(params.get("max"))
         : 99;
@@ -215,7 +233,11 @@ function prepare() {
   width = String(ceiling).length;
   finalTier = pool
     ? Math.round(4 * (1 - item.slot / (pool.items.length - 1)))
-    : [4, 15, 30, 99].filter((n) => reward.amount >= n).length;
+    : physical
+      ? vipItem.index
+        ? 0
+        : 2
+      : [4, 15, 30, 99].filter((n) => reward.amount >= n).length;
   // Seed the choreography per award so rewind/reload cannot reshuffle it.
   let seed = parseInt(reward.id, 36) >>> 0;
   const rand = () => {
@@ -401,7 +423,10 @@ function boot() {
       boxIndex = prizes.tiers.findLastIndex((x) => x.min <= to);
     if (boxIndex > 0) {
       $("#unlock-img").src = "vip-" + boxIndex + ".webp";
-      $("#unlock").textContent = prizes.tiers[boxIndex].name[0] + " × 1";
+      $("#unlock").textContent =
+        prizes.tiers[boxIndex].name[0] +
+        " × 1" +
+        (to > 70 ? "（示例 · 獎品待確認）" : "");
     }
 
     $("#new-title").textContent = `VIP ${to - 1} → VIP ${to}　·　永久保級`;
@@ -493,12 +518,13 @@ function collect() {
   $("#receipt").hidden = false;
   $("#earned").textContent = reward.amount.toLocaleString("en-US") + " USDT";
   if (physical)
-    $("#earned").textContent = item
-      ? item.description
-      : "Logitech Pebble 2 滑鼠 或 Anker 磁吸電源";
+    $("#earned").textContent = item ? item.description : vipItem.description;
   if (!pool)
     $("#historyLevel").textContent =
       reward.level || (reward.origin === "vip8" ? "8" : "1");
+  if (realBox)
+    $("#historyName").textContent =
+      `VIP ${reward.level || 8} · ${vipItem.box}盲盒`;
   if (reward.origin !== "preview") {
     const share = document.createElement("button");
     share.textContent = "分享獎品 ↗";
@@ -561,15 +587,13 @@ function finish(burst = true) {
   $("#label").textContent = item
     ? item.rank + " · " + (physical ? "實物獎品" : "USDT")
     : physical
-      ? "進階獎"
+      ? vipItem.rank
       : names[tier] + "獎金";
   if (pool) $(".unit").textContent = physical ? "參考價值 USD" : "USDT";
   $("#breakthrough").replaceChildren();
   if (physical) {
     $("#physical").hidden = false;
-    $(".sr").textContent = item
-      ? item.description
-      : "先鋒盲盒進階獎，參考價值 19 美元";
+    $(".sr").textContent = item ? item.description : vipItem.description;
   }
 
   blast = burst ? performance.now() : -10000;

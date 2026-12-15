@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>XOX · 玩家造型系列</title>
+    <link rel="stylesheet" href="atelier.css?v=27" />
+    <script src="stylebook.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: #f4f6fa;
+        background: #090b10;
+        margin: 0;
+        font:
+          15px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang TC",
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 26px 4vw 70px;
+      }
+      header,
+      section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        margin-bottom: 32px;
+      }
+      header img {
+        width: 87px;
+      }
+      a {
+        color: #b9cdec;
+        text-decoration: none;
+      }
+      header small {
+        color: #95a6bb;
+        letter-spacing: 2px;
+        font: 600 12px Arial;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: clamp(25px, 3vw, 36px);
+      }
+      h2 {
+        margin: 0;
+        font-size: 21px;
+      }
+      p {
+        color: #a7b2c4;
+        margin: 0 0 14px;
+      }
+      section {
+        border-top: 1px solid #2a313a;
+        margin: 26px 0 12px;
+        padding-top: 19px;
+      }
+      button {
+        background: none;
+        color: inherit;
+        cursor: pointer;
+        border: 1px solid transparent;
+        font: inherit;
+        border-radius: 10px;
+        padding: 6px;
+      }
+      button[aria-pressed="true"] {
+        background: #192944;
+        border-color: #397bd7;
+      }
+      .line,
+      .cards,
+      .covers {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+        text-align: center;
+      }
+      .line {
+        padding: 19px 2px;
+        background: linear-gradient(145deg, #101826, #121317);
+        border: 1px solid #273040;
+        border-radius: 16px;
+      }
+      .ring {
+        position: relative;
+        width: min(100%, var(--sz, 112px));
+        aspect-ratio: 1;
+        margin: 0 auto 13px;
+      }
+      .ring img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+      }
+      .ring img:first-child {
+        inset: 11%;
+        width: 78%;
+        border-radius: 50%;
+      }
+      .line small,
+      .covers small {
+        display: block;
+        color: #9daec4;
+      }
+      .cards {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .cards img {
+        width: 100%;
+        display: block;
+        margin-bottom: 8px;
+        border-radius: 9px;
+      }
+      .covers {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .covers article {
+        border-radius: 10px;
+        overflow: hidden;
+        background: #111722;
+        padding-bottom: 10px;
+      }
+      .sceneFrame {
+        aspect-ratio: 3.4;
+        position: relative;
+        overflow: hidden;
+        background: var(--cover);
+        margin-bottom: 8px;
+      }
+      .sceneFrame.shade4:after,
+      .sceneFrame.shade9:after {
+        inset: 5% 10% 0 50%;
+      }
+      .titleChip {
+        display: inline-block;
+        border: 1px solid;
+        padding: 4px 14px;
+        border-radius: 18px;
+        font: bold 14px/1.5 Arial;
+        color: #fff;
+      }
+      .fx8 {
+        background-color: #2c3b54;
+      }
+      .fx9 {
+        background-color: #502810;
+      }
+      footer {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        margin-top: 32px;
+      }
+      footer a {
+        color: #98c7ff;
+      }
+      @media (max-width: 740px) {
+        .line {
+          grid-template-columns: repeat(3, 1fr);
+          row-gap: 24px;
+        }
+        .cards,
+        .covers {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        header {
+          margin-bottom: 18px;
+        }
+        .line .ring {
+          max-width: 96px;
+        }
+        main {
+          padding: 18px 14px;
+        }
+        header small {
+          font-size: 10px;
+        }
+        .covers article {
+          font-size: 13px;
+        }
+        .sceneFrame {
+          aspect-ratio: 2.8;
+        }
+      }
+    </style>
+  </head>
+  <body class="signed">
+    <main>
+      <header>
+        <img src="xox.png" alt="XOX" /><small
+          >TRADER IDENTITY　 /　 26 — 27</small
+        >
+      </header>
+      <h1>玩家造型系列</h1>
+      <p>XOX 開口圓環與左上圓點。切換尺寸，看看頭像在不同位置的效果。</p>
+      <section>
+        <h2>頭像框</h2>
+        <div id="sizes">
+          <button>32 px</button><button>48 px</button
+          ><button aria-pressed="true">96 px</button>
+        </div>
+      </section>
+      <div class="line" style="--sz: 96px"></div>
+      <div
+        id="faces"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          margin-top: 12px;
+        "
+      ></div>
+      <section>
+        <h2>限定封面</h2>
+        <span>活動開戶限定及 VIP 解鎖</span>
+      </section>
+      <div class="covers"></div>
+      <section>
+        <h2>亞軍及季軍稱號</h2>
+        <span class="titleChip fx8">銀穹交易師</span
+        ><span class="titleChip fx9">赤曜交易師</span>
+      </section>
+      <section>
+        <h2>分享卡</h2>
+        <span>1:1　/　1080 × 1080</span>
+      </section>
+      <div class="cards"></div>
+      <footer>
+        <a href="mobile.html?page=trader">手機試戴 ›</a
+        ><a href="desktop.html?page=trader">桌面試戴 ›</a>
+      </footer>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      $("#faces").innerHTML = Array.from(
+        { length: 6 },
+        (_, i) =>
+          `<button aria-label="切換頭像 ${i + 1}" aria-pressed="${i === 0}"><img style="width:min(7vw,36px);display:block;border-radius:50%" src="pfp-${i}.webp" alt=""></button>`,
+      ).join("");
+      document.querySelectorAll("#faces button").forEach(
+        (el, i) =>
+          (el.onclick = () => {
+            document
+              .querySelectorAll("#faces button")
+              .forEach((b) => b.setAttribute("aria-pressed", b === el));
+            document
+              .querySelectorAll(".ring img:first-child")
+              .forEach((im) => (im.src = "pfp-" + i + ".webp"));
+          }),
+      );
+      $(".line").innerHTML = metals
+        .map(
+          (n, i) =>
+            `<div><div class="ring"><img src="pfp-0.webp" alt=""><img src="${crestFile(i)}" alt=""></div><b>${n}</b><small>${i ? "VIP " + tiers[i] : "基本款"}</small></div>`,
+        )
+        .join("");
+      document.querySelectorAll("#sizes button").forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll("#sizes button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            $(".line").style.setProperty("--sz", [32, 48, 96][i] + "px");
+          }),
+      );
+      $(".covers").innerHTML = vistas
+        .slice(4)
+        .map(
+          (n, i) =>
+            `<article><div class="sceneFrame shade${i + 4}"></div>${n}　·　${i ? "VIP " + tiers[i] : "活動限定"}</article>`,
+        )
+        .join("");
+      $(".cards").innerHTML = ["Identity", "Stats", "Rank", "Prize"]
+        .map(
+          (n, i) =>
+            `<a href="examples/${n}.png"><img src="examples/${n}.png" alt="">${["個人檔案", "交易戰績", "排名榮譽", "獎品"][i]}</a>`,
+        )
+        .join("");
+    </script>
+  </body>
+</html>

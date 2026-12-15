@@ -364,3 +364,6 @@ function updateEventClock(now=Date.now()){
 }
 updateEventClock();
 setInterval(updateEventClock,1000);
+
+const inbound=new URLSearchParams(location.search).get('ref');
+if(inbound&&/^[A-Za-z0-9-]{3,32}$/.test(inbound))sessionStorage.xoxRef=inbound;
