@@ -1,0 +1,396 @@
+.giftTrack .fixedPod {
+  display: block;
+  pointer-events: none;
+  background: url(poster.webp) center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M65 16C75 1 130 26 129 47L123 58 115 64 87 113 88 120 81 132Q78 138 70 138Q43 139 24 113Q18 104 23 96L28 88 34 85 62 35Q60 25 65 16Z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  animation: none !important;
+  opacity: 1 !important;
+}
+body #entryPoster.invitation36[open] {
+  display: block;
+  width: min(94vw, 430px);
+  padding: 0;
+  background: #081932;
+  border: 1px solid #819ec5;
+  color: #fff;
+  line-height: 1.3;
+  scrollbar-width: none;
+}
+#entryPoster .winterStage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: left;
+  padding: 20px 5% 24px;
+  min-height: 230px;
+  background:
+    radial-gradient(ellipse at 80% 56%, #367bbe, transparent 56%),
+    linear-gradient(145deg, #04142f, #0d4492 70%, #7ba3ca);
+}
+.winterStage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url(laurels.svg) top center/100% 65px no-repeat;
+  opacity: 0.45;
+}
+.winterStage:after {
+  content: "";
+  position: absolute;
+  inset: auto -5% -15px;
+  height: 30px;
+  background: #e1f1ff;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -4px 12px #99d1ff77;
+  transform: rotate(-2deg);
+}
+.masBrand {
+  display: block;
+  width: 43%;
+  margin: 2px 0 13px;
+}
+#entryPoster .winterStage h1 {
+  font-size: clamp(23px, 6.7vw, 31px);
+  margin: 0 0 1px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+.english36 {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #d1e3ff;
+}
+#entryPoster .toHome {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 36px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  background: #05162ed9;
+  border: 1px solid #cee4ff91;
+  border-radius: 30px;
+}
+.art36 {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  width: 47%;
+  height: 91%;
+  z-index: -1;
+}
+.art36 img {
+  position: absolute;
+  bottom: 0;
+  filter: drop-shadow(0 5px 7px #06183b60);
+}
+.art36 .tree36 {
+  height: 96%;
+  right: 0;
+  max-width: 89%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.wrap1 {
+  width: 30%;
+  right: 26%;
+}
+.wrap2 {
+  width: 27%;
+  right: 5%;
+  transform: rotate(9deg);
+}
+.wrap3 {
+  width: 24%;
+  right: 49%;
+  transform: rotate(-9deg);
+}
+.wrap4 {
+  width: 22%;
+  right: 34%;
+  transform: translateY(8%);
+}
+.jackpot36 {
+  margin-top: 21px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e7f4ff;
+}
+#entryPoster .jackpot36 strong {
+  display: block;
+  color: #ffe5a0;
+  font-size: clamp(33px, 10.5vw, 46px);
+  letter-spacing: -1.4px;
+  line-height: 1.13;
+  margin: 2px 0;
+  text-shadow: 0 3px 6px #01143366;
+}
+.jackpot36 b {
+  color: #ffe5a0;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+.inside36 {
+  padding: 0 4.5% 13px;
+  background: linear-gradient(#e1f1ff 0 62px, #0a2044 62px, #06122a);
+}
+.dates36 {
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #0d274a;
+  font-size: clamp(13px, 3.8vw, 16px);
+  gap: 5px;
+  padding-bottom: 5px;
+}
+.dates36 time {
+  font-size: clamp(11px, 3.22vw, 14px);
+  font-weight: 500;
+}
+.ribbon36 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: #ffe4a3;
+  margin: 16px 0 11px;
+}
+.ribbon36:after,
+.ribbon36:before {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d7b579);
+  width: 21%;
+}
+.ribbon36:after {
+  transform: scaleX(-1);
+}
+.loot36 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+#entryPoster .loot36 button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  grid-column: span 2;
+  padding: 9px 0;
+  background: radial-gradient(ellipse at top, #1e4e8a, #0d254b 75%);
+  border: 1px solid #598bc475;
+  color: white;
+  border-radius: 13px;
+  text-align: center;
+}
+#entryPoster .loot36 button:nth-child(-n + 2) {
+  grid-column: span 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loot36 img {
+  height: clamp(42px, 6.5dvh, 56px);
+  width: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px #01091ecc);
+}
+.loot36 button:nth-child(-n + 2) img {
+  width: 32%;
+}
+#entryPoster .loot36 b {
+  font-size: clamp(13px, 3.75vw, 16px);
+  white-space: nowrap;
+}
+#entryPoster .loot36 small {
+  display: block;
+  font-size: clamp(11px, 3.05vw, 13px);
+  color: #c1d7fa;
+  margin: 3px 0 0;
+}
+#entryPoster .loot36 button:hover {
+  background: #194c89;
+}
+.double36 {
+  font-size: 14px;
+  color: #deedff;
+  margin: 15px 0 10px;
+}
+.double36 b {
+  color: #ffe19b;
+}
+#entryPoster .join36 {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(#2996ff, #0558e1);
+  border: 1px solid #70b8ff;
+  box-shadow: 0 5px 20px #005ee13d;
+}
+#entryPoster .login36 {
+  background: none;
+  color: #a8d2ff;
+  min-height: 40px;
+  font-size: 14px;
+}
+#entryPoster .fine36 {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  color: #acbdd4;
+}
+@media (max-height: 740px) and (max-width: 959px) {
+  #entryPoster .winterStage {
+    min-height: 0;
+    padding-top: 14px;
+    padding-bottom: 17px;
+  }
+  .jackpot36 {
+    margin-top: 11px;
+  }
+  .masBrand {
+    margin-bottom: 8px;
+  }
+  .ribbon36,
+  .double36 {
+    margin: 8px 0;
+  }
+  #entryPoster .loot36 button {
+    padding: 5px 0;
+  }
+  .loot36 img {
+    height: 39px;
+  }
+}
+@media (min-width: 960px) {
+  body #entryPoster.invitation36[open] {
+    display: grid;
+    width: 890px;
+    grid-template-columns: 46% 54%;
+    gap: 0;
+  }
+  #entryPoster.invitation36 .winterStage {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 540px;
+    padding: 30px 0 0;
+    text-align: center;
+  }
+  .masBrand {
+    width: 51%;
+    margin: 0 auto 18px;
+  }
+  #entryPoster .toHome {
+    top: 10px;
+    right: 8px;
+    width: 60px;
+    font-size: 13px;
+  }
+  .art36 {
+    width: 62%;
+    height: 52%;
+    right: 19%;
+  }
+  .art36 .tree36 {
+    right: 9%;
+  }
+  .jackpot36 {
+    margin-top: 16px;
+  }
+  .inside36 {
+    background: linear-gradient(#e1f1ff 0 88px, #0a2044 88px, #06122a);
+    padding: 0 6% 20px;
+  }
+  .dates36 {
+    min-height: 88px;
+    font-size: 17px;
+  }
+  .ribbon36 {
+    margin: 22px 0 16px;
+  }
+  #entryPoster .loot36 button {
+    padding: 14px 0;
+  }
+  .double36 {
+    margin: 20px 0;
+  }
+}
+body:has(#player) dialog#entryPoster.invitation36[open] {
+  padding: 0;
+  gap: 0;
+  margin: auto;
+  border: 1px solid #739ac7;
+}
+#entryPoster .loot36 button:nth-child(-n + 2) {
+  gap: 2px;
+}
+#entryPoster .loot36 button:nth-child(-n + 2) img {
+  width: 28%;
+}
+#entryPoster .loot36 button:nth-child(-n + 2) small {
+  font-size: clamp(10px, 2.8vw, 12px);
+  white-space: nowrap;
+}
+@media (min-width: 960px) {
+  body:has(#player) dialog#entryPoster.invitation36[open] {
+    width: 890px;
+    grid-template-columns: 46% 54%;
+  }
+  #entryPoster .winterStage .toHome {
+    right: 14px;
+    top: 18px;
+  }
+  #entryPoster .winterStage .masBrand {
+    margin-top: 12px;
+  }
+  .inside36 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .dates36 {
+    margin-top: -8px;
+  }
+}
+@media (max-width: 959px) {
+  #entryPoster .art36 .tree36 {
+    height: 86%;
+  }
+  .art36 {
+    bottom: 9px;
+  }
+}
+@media (max-width: 355px) {
+  #entryPoster .loot36 button:nth-child(-n + 2) img {
+    width: 25%;
+  }
+  #entryPoster .loot36 button:nth-child(-n + 2) small {
+    font-size: 9px;
+  }
+  #entryPoster .loot36 b {
+    font-size: 12px;
+  }
+  .inside36 {
+    padding-inline: 3%;
+  }
+}
+button,a{touch-action:manipulation}
+body.signed #hall .standings .peek{position:relative}
+body.signed #hall .standings .peek:before{inset:-5px -1px -12px}

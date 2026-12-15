@@ -104,7 +104,7 @@ body .giftTrack .giftDetail {
   padding: 0;
   margin: 0;
 }
-.giftDetail img {
+.giftDetail .fixedPod {
   position: absolute;
   right: 18%;
   top: 9%;
@@ -248,14 +248,14 @@ body.signed dialog#levelPoster {
   .giftTrack .xpDone {
     padding: 0 8px;
   }
-  .giftTrack .giftDetail img {
+  .giftTrack .giftDetail .fixedPod {
     right: 21%;
     height: 52%;
     top: 1%;
   }
 }
 @media (min-width: 960px) {
-  .giftDetail img {
+  .giftDetail .fixedPod {
     right: 15%;
     height: 90%;
     top: 4%;
@@ -425,90 +425,4 @@ body.signed dialog#levelPoster.drawing {
   border-radius: 0;
   background: radial-gradient(ellipse at center, #0b407b, #030f21 72%);
   overflow: hidden;
-}
-.drawing iframe {
-  border: 0;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-}
-.drawing iframe.awake {
-  opacity: 1;
-  pointer-events: auto;
-}
-.waitingBox {
-  height: 100%;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 24px;
-}
-.waitingBox canvas,
-.waitingBox img {
-  display: block;
-  margin: 14px auto;
-  width: min(68vw, 33dvh, 300px);
-  aspect-ratio: 1;
-  object-fit: contain;
-}
-.waitingBox canvas {
-  background: url(poster.webp) center/contain no-repeat;
-  filter: drop-shadow(0 0 28px #1372b95c);
-}
-#levelPoster .waitingBox h2 {
-  color: white;
-  font-size: 24px;
-  margin: 7px 0;
-}
-#levelPoster .waitingBox small {
-  color: #ffe5a8;
-  letter-spacing: 2px;
-}
-#levelPoster .waitingBox p {
-  color: #c6deff;
-  font-size: 15px;
-}
-#levelPoster .waitingBox button {
-  border-radius: 13px;
-  background: #176fff;
-  color: white;
-  margin-top: 12px;
-  padding: 13px 28px;
-}
-#levelPoster .waitingBox button[hidden] {
-  display: none;
-}
-
-#levelPoster .waitingBox > div {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-#levelPoster .waitingBox canvas {
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse, #000 55%, transparent 73%);
-}
-#levelPoster .waitingBox button {
-  margin-inline: auto;
-  min-width: 150px;
-}
-#levelPoster .waitingBox p {
-  margin: 6px auto;
-  text-align: center;
-}
-@media (max-width: 360px) {
-  #levelPoster .unbox {
-    padding-inline: 10px;
-  }
-  #levelPoster .unboxArt small {
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
-  #levelPoster #levelHeading {
-    font-size: 23px;
-  }
 }

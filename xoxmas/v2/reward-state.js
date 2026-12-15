@@ -8,6 +8,10 @@ const rewardState = (() => {
     if (starter?.isolated && starter.uid) key += "." + starter.uid;
   } catch {}
 
+  function useAccount(user) {
+    key =
+      "xox.overdrive.v1" + (user.isolated && user.uid ? "." + user.uid : "");
+  }
   function read() {
     try {
       return JSON.parse(localStorage.getItem(key) || "{}");
@@ -62,6 +66,7 @@ const rewardState = (() => {
     }
   }
   function resume() {
+    if (location.pathname.endsWith("race.html")) return;
     if (
       /(index\.html|\/)$/.test(location.pathname) ||
       new URLSearchParams(location.search).has("entry") ||
@@ -142,5 +147,18 @@ const rewardState = (() => {
     });
     save(state);
   }
-  return { key, resume, examples, read, issue, set, collect, stash, claim };
+  return {
+    get key() {
+      return key;
+    },
+    useAccount,
+    resume,
+    examples,
+    read,
+    issue,
+    set,
+    collect,
+    stash,
+    claim,
+  };
 })();

@@ -40,7 +40,7 @@ dlg.id = "overlay";
 let page,
   rankPage = 1,
   timer;
-const demo = {
+const defaults = {
   joined: true,
   // Fixture for the preview account. Production must read eligibility from XOX.
   campaignSignup: "2026-12-22T12:00:00Z",
@@ -51,6 +51,7 @@ const demo = {
   name: "Nova Trader",
   history: [],
 };
+const demo = { ...defaults };
 try {
   Object.assign(
     demo,
@@ -91,14 +92,18 @@ function toast(msg) {
 const table = (heads, rows) =>
   `<table><thead><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 const tier = (l) => prizes.tiers.findLastIndex((t) => t.min <= l);
-const first = demo.starter === true,
-  level = demo.vip ?? (first ? (demo.beforeTrade ? 0 : 1) : 8),
-  xp = demo.xp ?? (first ? 1000 : 300000),
-  target = feeTable[level + 1]?.[0] ?? feeTable[level][0],
+let first, level, xp, target, ready, fills, practice, nextFill;
+function calculate() {
+  first = demo.starter === true;
+  level = demo.vip ?? (first ? (demo.beforeTrade ? 0 : 1) : 8);
+  xp = demo.xp ?? (first ? 1000 : 300000);
+  target = feeTable[level + 1]?.[0] ?? feeTable[level][0];
   ready = level < 75 && xp >= target;
-const fills = first ? (demo.fills ?? Number(xp > 0)) : 48;
-const practice = first && level < 2 && !ready;
-const nextFill = level === 0 && !xp ? 200 : (target - xp) / 2;
+  fills = first ? (demo.fills ?? Number(xp > 0)) : 48;
+  practice = first && level < 2 && !ready;
+  nextFill = level === 0 && !xp ? 200 : (target - xp) / 2;
+}
+calculate();
 const points = () => (first && !demo.spent ? 0 : 11);
 const available = () => points() - demo.spent;
 function milestone() {
@@ -268,7 +273,7 @@ function rookie() {
 function firstGift() {
   return `<section class="giftTrack">
  ${particles("snow", 12)}
- <button class="giftDetail" data-do="box0" aria-label="查看先鋒盲盒獎品"><img src="poster.webp" alt=""><small>VIP ${level + 1}　·　升級禮遇</small>
+ <button class="giftDetail" data-do="box0" aria-label="查看先鋒盲盒獎品"><i class="fixedPod" aria-hidden="true"></i><small>VIP ${level + 1}　·　升級禮遇</small>
  <strong>先鋒盲盒 × 1　<span>›</span></strong></button>
  <div class="bonusLine">${level === 0 ? "新稱號 " + rookie() : "合約手續費永久減免"}</div>
  ${ready ? '<b class="xpDone">已達標</b>' : btn("practice", "模擬成交", "fillAction")}</section>`;
@@ -297,8 +302,7 @@ function showLevelPoster(prize) {
  <small class="stashNote">開獎後，請到獎品倉庫確認領取</small></div>`;
   document.body.append(panel);
   panel.oncancel = (e) => e.preventDefault();
-  const atlas = new Image();
-  atlas.src = "idle-atlas.webp";
+
   panel.querySelector("button").onclick = () => {
     const current = rewardState.read().pending;
     if (!current || current.id !== prize.id) {
@@ -306,101 +310,38 @@ function showLevelPoster(prize) {
       return;
     }
     rewardState.set(current, "opened");
-    openReward(panel, current, atlas, gift);
+    openReward(panel, current);
   };
   panel.showModal();
   if (prize.stage !== "upgrade") panel.querySelector("button").click();
 }
-function openReward(panel, prize, atlas, gift) {
+function showExchange(prize) {
+  dlg.close();
+  const panel = document.createElement("dialog");
+  panel.id = "levelPoster";
+  panel.oncancel = (e) => e.preventDefault();
+  document.body.append(panel);
+  panel.showModal();
+  openReward(panel, prize);
+}
+function openReward(panel, prize) {
   panel.className = "drawing";
-  panel.innerHTML = `<div class="waitingBox"><div><small>XOXMAS</small><h2>${gift}</h2><canvas width="192" height="192" aria-hidden="true"></canvas><p aria-live="polite">正在準備開獎…</p><button hidden>直接揭曉</button></div></div>`;
-  const canvas = panel.querySelector("canvas"),
-    ctx = canvas.getContext("2d"),
-    skip = panel.querySelector("button"),
-    status = panel.querySelector("p");
-  let raf,
-    settled = false,
-    last = -1;
-  const start = performance.now(),
-    still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function flow(now) {
-    if (settled) return;
-    const i = Math.floor((now - start) * 0.024) % 48;
-    if (!still && ctx && atlas.naturalWidth && i !== last) {
-      last = i;
-      ctx.clearRect(0, 0, 192, 192);
-      ctx.drawImage(
-        atlas,
-        (i % 8) * 192,
-        Math.floor(i / 8) * 192,
-        192,
-        192,
-        0,
-        0,
-        192,
-        192,
-      );
-      canvas.style.backgroundImage = "none";
-    }
-    raf = requestAnimationFrame(flow);
-  }
-  flow(start);
-  const frame = document.createElement("iframe");
-  frame.title = "盲盒開獎";
-  frame.setAttribute("inert", "");
-  frame.src = "reveal.html?v=35&embedded=1";
-  const slow = setTimeout(() => {
-    skip.hidden = false;
-    status.textContent = "載入時間較長，可直接查看同一份獎品";
-  }, 3200);
-  function stop() {
-    settled = true;
-    clearTimeout(slow);
-    cancelAnimationFrame(raf);
-  }
-  skip.onclick = () => {
-    const current = rewardState.read().pending;
-    if (current?.id !== prize.id) return location.reload();
-    stop();
-    window.removeEventListener("message", receive);
-    frame.remove();
-    const win = vipPrize(prize.level, prize.amount);
-    rewardState.set(current, "revealed");
-    rewardState.stash(current);
-    panel.querySelector(".waitingBox").innerHTML =
-      `<div><small>${gift}　·　${win.rank}</small><img src="${win.pic}" alt=""><h2>${win.description}</h2><p>參考價值 ${win.amount} USD</p><button>前往獎品倉庫</button></div>`;
-    panel.querySelector("button").onclick = () => {
-      rewardState.collect(current);
-      location.replace("race.html?vault=1#profile");
-    };
-  };
-  function receive(e) {
-    if (
-      e.origin !== location.origin ||
-      e.source !== frame.contentWindow ||
-      e.data?.id !== prize.id
-    )
-      return;
-    if (e.data.type === "ready" && !settled) {
-      stop();
-      panel.querySelector(".waitingBox").remove();
-      frame.removeAttribute("inert");
-      frame.className = "awake";
-      frame.focus();
-    }
-    if (e.data.type === "vault" || e.data.type === "share") {
-      window.removeEventListener("message", receive);
-      location.replace(
-        "race.html?" +
-          (e.data.type === "vault"
-            ? "vault=1"
-            : "prize=" + encodeURIComponent(prize.id)) +
-          "#profile",
-      );
-    }
-  }
-  window.addEventListener("message", receive);
-  panel.append(frame);
+  panel.removeAttribute("aria-labelledby");
+  panel.setAttribute("aria-label", "開啟盲盒");
+  const stage = document.createElement("div");
+  panel.replaceChildren(stage);
+  const root = stage.attachShadow({ mode: "open" });
+  root.append($("#drawMarkup").content.cloneNode(true));
+  const rail = document.querySelector(".appRail");
+  if (rail) root.append(rail.cloneNode(true));
+  runCapsule(root, (action) => {
+    panel.close();
+    panel.remove();
+    render();
+    const reward = inventory().find((r) => r.id === prize.id);
+    if (action === "share" && reward) shareCard(false, prizeInfo(reward));
+    else vault();
+  });
 }
 function player() {
   const goal = target;
@@ -436,39 +377,43 @@ function profile() {
 }
 const badge = (r) => String(r);
 const seasonPool = Math.min(1000000, Math.floor(260000000 / 10000000) * 1000);
-const members = Array.from({ length: 100 }, (_, i) => {
-  const r = i + 1,
-    me = !first && demo.joined && r === 18;
-  const name = me
-    ? "我 · " + nameHTML()
-    : people[i] ||
-      ["Nova", "Orion", "Atlas", "Mint", "Pixel", "Comet", "Luna", "Zero"][
-        i % 8
-      ] +
-        (r + 7);
-  const volume =
-    r <= 3
-      ? [82999700, 63000000, 46000000][i]
-      : r < 18
-        ? (20 - r) ** 3 * 3100 + 150000
-        : r === 18
-          ? 150000
-          : r === 19
-            ? 130000
-            : 105000 - (r - 20) * 60;
-  const share =
-    prizes.trade[r <= 5 ? i : r <= 10 ? 5 : r <= 20 ? 6 : r <= 50 ? 7 : 8][1];
-  const amount =
-    r > 50 ? "待結算" : fmt(Math.round((seasonPool * parseFloat(share)) / 100));
-  return {
-    r,
-    name,
-    volume,
-    amount,
-    me,
-    vip: me ? level : Math.max(1, Math.round(23 - i * 0.94)),
-  };
-});
+const roster = () =>
+  Array.from({ length: 100 }, (_, i) => {
+    const r = i + 1,
+      me = !first && demo.joined && r === 18;
+    const name = me
+      ? "我 · " + nameHTML()
+      : people[i] ||
+        ["Nova", "Orion", "Atlas", "Mint", "Pixel", "Comet", "Luna", "Zero"][
+          i % 8
+        ] +
+          (r + 7);
+    const volume =
+      r <= 3
+        ? [82999700, 63000000, 46000000][i]
+        : r < 18
+          ? (20 - r) ** 3 * 3100 + 150000
+          : r === 18
+            ? 150000
+            : r === 19
+              ? 130000
+              : 105000 - (r - 20) * 60;
+    const share =
+      prizes.trade[r <= 5 ? i : r <= 10 ? 5 : r <= 20 ? 6 : r <= 50 ? 7 : 8][1];
+    const amount =
+      r > 50
+        ? "待結算"
+        : fmt(Math.round((seasonPool * parseFloat(share)) / 100));
+    return {
+      r,
+      name,
+      volume,
+      amount,
+      me,
+      vip: me ? level : Math.max(1, Math.round(23 - i * 0.94)),
+    };
+  });
+let members = roster();
 function invitePrize(r) {
   const j = r <= 3 ? r - 1 : r <= 5 ? 3 : r <= 10 ? 4 : 5;
   const [, name, n, commission] = prizes.invite[j];
@@ -487,7 +432,7 @@ function drift(r) {
   return `<span class="delta d${Math.sign(n)}" aria-label="${n > 0 ? "上升" : n < 0 ? "下降" : "持平"}${Math.abs(n)}">${n > 0 ? "▲" + n : n < 0 ? "▼" + -n : "–"}</span>`;
 }
 // Fixture UID shared by the two leaderboards. Rank is display data only.
-const ownUid = demo.uid || "nova";
+let ownUid = demo.uid || "nova";
 function participantId(inv, r) {
   if (inv ? r === 15 && points() : members[r - 1]?.me) return ownUid;
   const alias = people[r - 1] || members[r - 1]?.name;
@@ -807,10 +752,10 @@ function trade() {
  <button class="festive" data-do="awards">${particles("snow", 28)}<span>VIP 升級衝刺獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img class="present" alt="" src="../assets/xoxmas-v10/gift-4.png"></button>
  ${portal()}`;
 }
-const referralCode = demo.uid
+let referralCode = demo.uid
   ? "XOX-" + demo.uid.slice(0, 8).toUpperCase()
   : "XOXMAS-0826";
-const referralLink = new URL("index.html?ref=" + referralCode, location.href)
+let referralLink = new URL("index.html?ref=" + referralCode, location.href)
   .href;
 async function copyInvite() {
   const field = $("#inviteURL");
@@ -970,20 +915,67 @@ function giftSummary() {
   ]);
 }
 function guest() {
-  return `<dialog id="entryPoster" aria-label="新戶參賽資格"><div class="posterHero">
-<a class="entryReturn" href="index.html#home" aria-label="返回首頁"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M4 12h16"/></svg>返回</a><img src="../assets/xoxmas-v10/logo.png" alt="XOXMAS"><h1>跨年雙衝刺</h1><em>HOLIDAY DOUBLE SPRINT</em>
-<b>最高 1,000,000 USDT</b><span>衝榜獎池上限　·　VIP XP ×2</span></div>
-<div class="elig"><strong>只限活動期間新開立的 XOX 帳戶參加</strong><span>2026.12.21 00:00 — 2027.01.31 23:59 UTC</span></div>
-<div class="perks">${giftSummary()
-    .map(
-      ([title, brief, , img], i) =>
-        `<button data-gift="${i}"><img src="${img}" alt=""><span><b>${title}</b><small>${brief}</small></span>›</button>`,
-    )
-    .join("")}</div>
-${btn("signup", "註冊全新 XOX 帳戶　›", "wide")}<small>經此網站開戶即自動參加VIP 升級衝刺</small>
-${btn("signin", "已在活動期間開戶？登入", "link wide")}<small>私人預覽 · 不會建立真實帳戶</small></dialog>`;
+  const short = ["永久保級", "20% 入金加成", "10 USDT", "5 USDT", "150% 返還"];
+  const caption = [
+    "保留優惠費率",
+    "最高 5,000 USDT",
+    "體驗金",
+    "體驗券",
+    "手續費差額",
+  ];
+  return `<dialog id="entryPoster" class="invitation36" aria-label="跨年雙衝刺新戶邀請">
+ <div class="winterStage">
+ <a class="toHome" href="index.html#home" aria-label="返回首頁"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 5l-7 7 7 7M4 12h16"/></svg>返回</a>
+ ${particles("snow", 23)}
+ <img class="masBrand" src="../assets/xoxmas-v10/logo.png" alt="XOXMAS">
+ <h1>跨年雙衝刺</h1><div class="english36">HOLIDAY DOUBLE SPRINT</div>
+ <div class="art36"><img class="tree36" src="../assets/xoxmas-v10/tree.png" alt="">${[2, 3, 1, 4].map((i) => `<img class="wrap${i}" alt="" src="../assets/xoxmas-v10/gift-${i}.png">`).join("")}</div>
+ <div class="jackpot36"><span>衝刺獎池最高可達</span><strong>1,000,000</strong><b>USDT</b></div>
+ </div>
+ <div class="inside36">
+ <div class="dates36"><b>只限活動期間新開立的 XOX 帳戶參加</b><time>2026.12.21 00:00 — 2027.01.31 23:59 UTC</time></div>
+ <div class="ribbon36">聖誕五重禮</div>
+ <div class="loot36">${giftSummary()
+   .map(
+     ([name, brief, , img], i) =>
+       `<button aria-label="${name}，${brief}" data-gift="${i}"><img src="${img}" alt=""><span><b>${short[i]}</b><small>${caption[i]}</small></span></button>`,
+   )
+   .join("")}</div>
+ <div class="double36">活動期間 <b>VIP XP ×2</b>　·　開戶即自動參賽</div>
+ ${btn("signup", "註冊全新 XOX 帳戶　›", "join36")}
+ ${btn("signin", "已在活動期間開戶？登入", "login36")}
+ <small class="fine36">私人預覽 · 不會建立真實帳戶</small></div></dialog>`;
+}
+function switchAccount(data) {
+  for (const k of Object.keys(demo)) delete demo[k];
+  Object.assign(demo, defaults, data);
+  calculate();
+  rewardState.useAccount(demo);
+  ownUid = demo.uid || "nova";
+  referralCode = demo.uid
+    ? "XOX-" + demo.uid.slice(0, 8).toUpperCase()
+    : "XOXMAS-0826";
+  referralLink = new URL("index.html?ref=" + referralCode, location.href).href;
+  rankPage = 1;
+  history.replaceState(null, "", location.pathname + "#profile");
+  dlg.close();
+  save();
+  render();
+  scrollTo(0, 0);
+  restoreDraw();
 }
 function render() {
+  calculate();
+  members = roster();
+  for (const [i, t] of [
+    [1, 1],
+    [2, 5],
+    [3, 16],
+    [16, 30],
+    [17, 50],
+    [18, 75],
+  ])
+    honors[i][2] = level >= t;
   honors[5][2] = seasonalCover();
   $("#entryPoster")?.close();
   const route = playerRoute();
@@ -1125,7 +1117,7 @@ document.addEventListener("click", async (e) => {
       rewardState.read().pending?.origin &&
       rewardState.read().pending.origin !== "preview"
     ) {
-      location.replace("reveal.html");
+      showExchange(rewardState.read().pending);
       return;
     }
     rewardState.issue(prize.amount, "invite-" + i, "", owner());
@@ -1134,7 +1126,7 @@ document.addEventListener("click", async (e) => {
       pool.name + "盲盒　−" + pool.cost + " 分 · " + prize.description,
     );
     save();
-    location.replace("reveal.html");
+    showExchange(rewardState.read().pending);
     return;
   } else
     switch (key) {
@@ -1190,7 +1182,7 @@ document.addEventListener("click", async (e) => {
         if (!demo.auth || !practice) return;
         return modal(
           "模擬第 " + (fills + 1) + " 筆成交",
-          `<div class="practice"><small>私人試玩 · 不會下單或扣款</small><h2>${fmt(nextFill)} <small>USDT</small></h2>合資格交易量 × 2<b>+${fmt(nextFill * 2)} VIP XP</b>${bar(xp + nextFill * 2, target)}<p>累積 XP　${fmt(xp)} → ${fmt(xp + nextFill * 2)}</p><p>${xp + nextFill * 2 === target ? "達標後按「立即升級」領取先鋒盲盒。" : "再成交 300 USDT 就能升至 VIP 1。"}</p></div>${btn("fill", "確認模擬成交", "wide")}`,
+          `<div class="practice"><small>私人試玩 · 不會下單或扣款</small><h2>${fmt(nextFill)} <small>USDT</small></h2>合資格交易量 × 2<b>+${fmt(nextFill * 2)} VIP XP</b>${bar(xp + nextFill * 2, target)}<p>累積 XP　${fmt(xp)} → ${fmt(xp + nextFill * 2)}</p><p>${xp + nextFill * 2 === target ? "達標後按 VIP 等級旁的升級鍵領取先鋒盲盒。" : "再成交 300 USDT 就能升至 VIP 1。"}</p></div>${btn("fill", "確認模擬成交", "wide")}`,
         );
       case "fill":
         if (
@@ -1205,7 +1197,7 @@ document.addEventListener("click", async (e) => {
         demo.fills = fills + 1;
         demo.joinedBeforeTrade = true;
         save();
-        location.reload();
+        render();
         return;
       case "upgrade":
         if (!ready || demo.vip > level || !demo.auth) return;
@@ -1241,29 +1233,19 @@ document.addEventListener("click", async (e) => {
         showLevelPoster(award);
         return;
       case "resumeStarter":
-        if (localStorage.xoxStarterDemo) {
-          const previous = JSON.parse(localStorage.xoxStarterDemo);
-          previous.auth = true;
-          localStorage.xoxStarterDemo = JSON.stringify(previous);
-        }
         sessionStorage.xoxStarter = "yes";
-        history.replaceState(null, "", "race.html#profile");
-        location.reload();
-        return;
-      case "startVIP":
-        if (localStorage.xoxStarterDemo) {
-          localStorage[
-            "xoxStarterArchive." + JSON.parse(localStorage.xoxStarterDemo).uid
-          ] = localStorage.xoxStarterDemo;
-        }
-
-        rankPage = 1;
-        sessionStorage.xoxStarter = "yes";
-        localStorage.xoxStarterDemo = JSON.stringify({
+        return switchAccount({
+          ...JSON.parse(localStorage.xoxStarterDemo || "{}"),
+          auth: true,
+        });
+      case "startVIP": {
+        const user = {
           auth: true,
           starter: true,
           isolated: true,
-          uid: crypto.randomUUID(),
+          uid:
+            crypto.randomUUID?.() ||
+            Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-"),
           invitedBy: sessionStorage.xoxRef || null,
           beforeTrade: true,
           vip: 0,
@@ -1272,48 +1254,31 @@ document.addEventListener("click", async (e) => {
           joinedBeforeTrade: true,
           joined: true,
           claimed: false,
-          name: "Nova Trader",
-          face: 0,
           history: [],
           spent: 0,
-        });
-        history.replaceState(null, "", "race.html#profile");
-        location.reload();
-        return;
-      case "auth":
-        if (first) {
-          sessionStorage.removeItem("xoxStarter");
-          const member = JSON.parse(localStorage.xoxDemo2 || "{}");
-          member.auth = true;
-          localStorage.xoxDemo2 = JSON.stringify(member);
-          location.reload();
-          return;
-        }
-        if (!seasonalWindow(demo.campaignSignup))
+        };
+        try {
+          const prior = JSON.parse(localStorage.xoxStarterDemo || "null");
+          if (prior?.uid)
+            localStorage["xoxStarterArchive." + prior.uid] =
+              JSON.stringify(prior);
+          sessionStorage.xoxStarter = "yes";
+        } catch {}
+        return switchAccount(user);
+      }
+      case "auth": {
+        const user = JSON.parse(localStorage.xoxDemo2 || "{}");
+        if (!seasonalWindow(user.campaignSignup || defaults.campaignSignup))
           return toast("只限活動期間開立的新帳戶");
-        demo.auth = true;
-        setTimeout(rewardState.resume, 0);
-        demo.joined = true;
-        if (
-          !playerRoute() &&
-          !["#trade", "#invite", "#vip"].includes(location.hash)
-        )
-          location.hash = "profile";
-        break;
+        sessionStorage.removeItem("xoxStarter");
+        return switchAccount({ ...user, auth: true, joined: true });
+      }
       case "logout":
-        rankPage = 1;
-        if (first) {
-          sessionStorage.removeItem("xoxStarter");
-          const other = JSON.parse(localStorage.xoxDemo2 || "{}");
-          other.auth = false;
-          localStorage.xoxDemo2 = JSON.stringify(other);
-          history.replaceState(null, "", "race.html#profile");
-          location.reload();
-          return;
-        }
-        demo.auth = false;
-        history.replaceState(null, "", "race.html#profile");
-        break;
+        sessionStorage.removeItem("xoxStarter");
+        return switchAccount({
+          ...JSON.parse(localStorage.xoxDemo2 || "{}"),
+          auth: false,
+        });
       case "edit":
         return editPlayer();
       case "shop":
@@ -1354,7 +1319,7 @@ document.addEventListener("click", async (e) => {
       case "receive":
         if (first || demo.claimed || !demo.auth) return;
         rewardState.issue(drawVanguard(), "vip8", "", owner(), 8);
-        location.replace("reveal.html");
+        showExchange(rewardState.read().pending);
         return;
       case "awards":
         return k === "trade" ? rules("pool") : modal("邀請人榜獎勵", awards(k));
@@ -1409,15 +1374,19 @@ window.onhashchange = () => {
   scrollTo(0, 0);
 };
 render();
-const waiting = rewardState.read().pending;
-if (
-  demo.auth &&
-  waiting &&
-  waiting.level &&
-  waiting.origin !== "preview" &&
-  waiting.owner === owner()
-)
-  showLevelPoster(waiting);
+function restoreDraw() {
+  const waiting = rewardState.read().pending;
+  if (
+    !demo.auth ||
+    !waiting ||
+    waiting.origin === "preview" ||
+    waiting.owner !== owner()
+  )
+    return;
+  if (waiting.level && waiting.origin !== "vip8") showLevelPoster(waiting);
+  else showExchange(waiting);
+}
+restoreDraw();
 // Review links open the same confirmation dialogs as the public entry buttons.
 const reviewAction = new URLSearchParams(location.search).get("review");
 if (!demo.auth && ["signup", "signin"].includes(reviewAction)) {
