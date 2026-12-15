@@ -4,7 +4,15 @@ function shareCard(invite = false, prize = null, identity = false) {
   const time = prize
     ? prize.date + " UTC"
     : new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
-  const themes = ["聖誕夜", "星際航行", "極光", "黑曜金"];
+  const themes = identity
+    ? [
+        "XOX 藍",
+        "午夜黑",
+        "極光青",
+        "星雲紫",
+        ...(seasonalCover() ? ["XOXMAS 聖誕夜"] : []),
+      ]
+    : ["聖誕夜", "星際航行", "極光", "黑曜金"];
   const labels = ["個人資料", "邀請碼", "時間", "交易量", "排名", "回報率"];
   const frame =
     level >= 50 ? 4 : level >= 30 ? 3 : level >= 16 ? 2 : level >= 5 ? 1 : 0;
@@ -35,7 +43,7 @@ function shareCard(invite = false, prize = null, identity = false) {
     boxes = [...dlg.querySelectorAll(".checks input")],
     actions = [...dlg.querySelectorAll(".actions button")],
     notice = $("#notice");
-  let index = identity ? demo.cover || 0 : 0,
+  let index = identity ? currentCover() : 0,
     x,
     loaded = false;
   const url = () => root + (boxes[1].checked ? "?ref=" + code : "");
@@ -49,7 +57,9 @@ function shareCard(invite = false, prize = null, identity = false) {
     "../assets/xoxmas-v8/ship.png",
     "perk-5.webp",
     "perk-0.webp",
-    ...(identity ? ["alpine.webp", "crest.svg", "insignia.png"] : []),
+    ...(identity
+      ? ["alpine.webp", "crest.svg", "../assets/xoxmas-v10/tree.png"]
+      : []),
     ...(prize
       ? [
           prize.pic,
@@ -77,9 +87,14 @@ function shareCard(invite = false, prize = null, identity = false) {
     const [personal, ref, date, volume, rank, roi] = boxes.map(
       (b) => b.checked,
     );
-    const accent = ["#90eaff", "#d4bcff", "#98ffed", "#ffe3a8"][index];
+    const accent = ["#90eaff", "#d4bcff", "#98ffed", "#ffe3a8", "#ffdf93"][
+      index
+    ];
     const grad = c.createRadialGradient(888, 324, 1, 736, 470, 920);
-    grad.addColorStop(0, ["#066cef", "#6042bc", "#007776", "#895320"][index]);
+    grad.addColorStop(
+      0,
+      ["#066cef", "#6042bc", "#007776", "#895320", "#096be2"][index],
+    );
     grad.addColorStop(1, "#040913");
     c.fillStyle = grad;
     c.fillRect(0, 0, 1080, 1080);
@@ -99,13 +114,13 @@ function shareCard(invite = false, prize = null, identity = false) {
         c.fill();
       }
       c.save();
-      c.filter = [
-        "none",
-        "hue-rotate(45deg)",
-        "hue-rotate(-45deg)",
-        "hue-rotate(177deg)",
-      ][index];
-      c.drawImage(pics[6], 0, -125, 1080, 608);
+      if (index === 4) {
+        c.drawImage(pics[6], 0, -125, 1080, 608);
+        c.drawImage(pics[8], 770, 100, 292, 420);
+      } else {
+        c.fillStyle = ["#076bf5", "#121724", "#087e85", "#5939a6"][index];
+        c.fillRect(0, 0, 1080, 480);
+      }
       c.restore();
       const dusk = c.createLinearGradient(0, 150, 0, 476);
       dusk.addColorStop(0, "#06142a00");
@@ -129,20 +144,8 @@ function shareCard(invite = false, prize = null, identity = false) {
       if (personal) words("VIP " + level, 540, 279, 32, "#362212", 122);
       words(personal ? demo.name : "XOXMAS 交易員", 540, 356, 58, "white", 960);
       if (showTitles && worn()) {
-        const i = worn() - 1;
         panel(325, 374, 430, 64, "#081737");
-        c.drawImage(
-          pics[8],
-          (i % 4) * 443.5,
-          i < 4 ? 0 : 417,
-          443.5,
-          440,
-          356,
-          379,
-          54,
-          54,
-        );
-        words(honors[worn()][0], 564, 419, 39, "#ffe6a9", 286);
+        words(honors[worn()][0], 540, 419, 39, "#ffe6a9", 385);
       } else words("XOXMAS  /  TRADER", 540, 421, 38, accent);
       c.restore();
       const stats = [];
@@ -277,20 +280,15 @@ function shareCard(invite = false, prize = null, identity = false) {
         .filter(Boolean);
       if (boxes.at(-2).checked && collection.length) {
         collection.slice(0, 2).forEach((id, j) => {
-          const i = id - 1,
-            x = 60 + 339 * j;
-          c.drawImage(
-            pics[8],
-            (i % 4) * 443.5,
-            i < 4 ? 0 : 417,
-            443.5,
-            440,
-            x,
-            796,
-            75,
-            75,
-          );
-          words(honors[id][0], x + 82, 847, 34, "white", 235);
+          const x = 60 + 339 * j;
+          c.fillStyle = "#183155";
+          c.beginPath();
+          c.roundRect(x, 795, 312, 74, 12);
+          c.fill();
+          c.save();
+          c.textAlign = "center";
+          words(honors[id][0], x + 156, 846, 34, "white", 280);
+          c.restore();
         });
       } else words("XOXMAS   /   TRADER PROFILE", 60, 855, 38, accent, 650);
       words("公會 —　·　私人預覽示意戰績", 60, 914, 31, accent);
@@ -370,7 +368,7 @@ function shareCard(invite = false, prize = null, identity = false) {
       themes.map((_, i) => (index === i ? "●" : "○")).join(" ");
   }
   const change = (d) => {
-    index = (index + d + 4) % 4;
+    index = (index + d + themes.length) % themes.length;
     draw();
   };
   $(".deck button").onclick = () => change(-1);

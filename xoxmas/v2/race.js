@@ -41,6 +41,8 @@ let page,
   timer;
 const demo = {
   joined: true,
+  // Fixture for the preview account. Production must read eligibility from XOX.
+  campaignSignup: "2026-12-22T12:00:00Z",
   claimed: false,
   spent: 0,
   auth: false,
@@ -162,10 +164,81 @@ const honors = [
   ["星際領航員", "VIP 5", level >= 5],
   ["極光先鋒", "VIP 16", level >= 16],
   ["巔峰交易員", "衝榜活動前十", false],
-  ["XOXMAS 聖誕星", "活動開戶限定", true],
+  ["XOXMAS 聖誕星", "活動開戶限定", seasonalCover()],
   ["交易王者", "衝榜活動冠軍", false],
   ["百強交易員", "衝榜活動前百", false],
+  ["銀穹交易師", "衝榜活動亞軍", false],
+  ["赤曜交易師", "衝榜活動季軍", false],
+  ["千強先鋒", "衝榜活動前千", false],
+  ["邀請王者", "邀請活動冠軍", false],
+  ["銀翼召集者", "邀請活動亞軍", false],
+  ["星火召集者", "邀請活動季軍", false],
+  ["人脈領航員", "邀請活動前十", false],
+  ["連結先鋒", "邀請活動前二十", false],
 ];
+function awardsFor(inv, r) {
+  const top = inv ? [0, 11, 12, 13] : [0, 6, 8, 9];
+  return [
+    top[r],
+    r <= 10 ? (inv ? 14 : 4) : 0,
+    inv ? (r <= 20 ? 15 : 0) : r <= 100 ? 7 : 0,
+    !inv && r <= 1000 ? 10 : 0,
+  ].filter(Boolean);
+}
+function titleLegend(inv) {
+  const levels = inv ? [1, 2, 3, 10, 20] : [1, 2, 3, 10, 100, 1000];
+  return `<h3>限定稱號</h3><div class="rankLegend">${levels.map((n) => `<div><b>${n < 4 ? "第 " + n + " 名" : "前 " + fmt(n) + " 名"}</b>${chip(awardsFor(inv, n)[0])}</div>`).join("")}</div><p>按最終排名累積發放，前三名各有專屬稱號。</p>`;
+}
+function seasonalCover() {
+  const at = Date.parse(demo.campaignSignup);
+  return (
+    demo.auth &&
+    demo.joined &&
+    at >= Date.parse("2026-12-21T00:00:00Z") &&
+    at < Date.parse("2027-02-01T00:00:00Z")
+  );
+}
+function currentCover() {
+  return demo.cover === 4
+    ? seasonalCover()
+      ? 4
+      : 0
+    : Math.min(demo.cover || 0, 3);
+}
+function chooseCover() {
+  let choice = currentCover();
+  const names = ["XOX 藍", "午夜黑", "極光青", "星雲紫", "XOXMAS 聖誕夜"];
+  modal(
+    "選擇檔案封面",
+    `<div class="coverLive"><div class="arena"></div><div class="frameArt">${avatar()}<img class="wing" src="crest.svg" alt=""><b>VIP ${level}</b></div><strong>${nameHTML()}</strong></div><div class="coverGrid">${names.map((n, i) => `<button data-cover="${i}"><span class="scenery shade${i}"></span>${n}</button>`).join("")}</div><p id="coverHelp"></p><button id="applyCover" class="wide">套用封面</button>`,
+  );
+  function select(i) {
+    choice = i;
+    $(".coverLive .arena").className = "arena shade" + i;
+    dlg
+      .querySelectorAll("[data-cover]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", Number(b.dataset.cover) === i),
+      );
+    $("#coverHelp").textContent =
+      i === 4
+        ? seasonalCover()
+          ? "XOXMAS 活動限定 · 已解鎖"
+          : "活動期間透過本站開戶解鎖"
+        : "基本封面 · " + names[i];
+    $("#applyCover").disabled = i === 4 && !seasonalCover();
+  }
+  dlg
+    .querySelectorAll("[data-cover]")
+    .forEach((b) => (b.onclick = () => select(Number(b.dataset.cover))));
+  select(choice);
+  $("#applyCover").onclick = () => {
+    demo.cover = choice;
+    save();
+    dlg.close();
+    render();
+  };
+}
 function worn() {
   if (demo.hideTitle) return 0;
   return honors[demo.honor]?.[2] ? demo.honor : level ? 1 : 0;
@@ -198,8 +271,8 @@ function player() {
             Math.round((1000 * (xp - startXP)) / (goal - startXP)) / 10,
           );
 
-  return `<section class="passport">
- <div class="identity"><button class="portrait" data-do="edit" aria-label="編輯頭像">${avatar()}</button><div><h2><a class="ownLink" href="#trader/me">${nameHTML()} ›</a></h2><span class="vipChip">VIP ${level}</span> <button class="wear" data-do="titles">${worn() ? chip(worn()) : '<span class="titleChip fx0">選擇稱號 ›</span>'}</button></div>${btn("edit", "編輯", "soft")}</div>
+  return `<section class="passport"><div class="sideCover scenery shade${currentCover()}"></div>
+ <div class="identity"><button class="portrait" data-do="openSelf" aria-label="完整交易員檔案">${avatar()}</button><div><h2><a class="ownLink" href="#trader/me">${nameHTML()} ›</a></h2><span class="vipChip">VIP ${level}</span> <button class="wear" data-do="titles">${worn() ? chip(worn()) : '<span class="titleChip fx0">選擇稱號 ›</span>'}</button></div></div>
  <div class="row goal"><b>${ready ? "升級已就緒" : level === 75 ? "VIP 75 已達最高級" : "距離 VIP " + (level + 1)}</b>${ready ? btn("upgrade", "升級 VIP " + (level + 1) + " ↑", "raise") : level === 75 ? "" : "尚差 " + fmt((target - xp) / 2) + " USD 交易量"}</div>
  ${bar(pct, 100)}
  <div class="row xp"><span>${fmt(xp)} / ${fmt(goal)} XP · ${pct}%</span><span class="boostWrap"><button class="xpBoost" data-do="fees" aria-describedby="xpDetails">XP ×2</button><span id="xpDetails" role="tooltip">${xpText}</span></span></div>
@@ -278,7 +351,7 @@ function playerRoute() {
   const mine = self || (inv ? r === 15 && points() > 0 : members[r - 1].me);
   const person = members[r - 1];
   const name = mine ? nameHTML() : inv ? people[r - 1] : person.name;
-  const open = self || (mine ? demo.openStats === true : r % 4 !== 2);
+  const open = self || (mine ? demo.openStats === true : r <= 3 || r % 4 !== 2);
   const collected = mine
     ? honors
         .map((h, i) => (h[2] ? i : 0))
@@ -286,17 +359,10 @@ function playerRoute() {
         .reverse()
     : !open
       ? []
-      : [
-          ...(!inv
-            ? [...(r === 1 ? [6] : []), ...(r <= 10 ? [4] : []), 7]
-            : []),
-          5,
-          ...(person.vip >= 5 ? [2] : []),
-          1,
-        ];
+      : [...awardsFor(inv, r), 5, ...(person.vip >= 5 ? [2] : []), 1];
   return {
     mine: self,
-    cover: open ? (mine ? demo.cover || 0 : r % 4) : 0,
+    cover: open ? (mine ? currentCover() : r <= 3 ? 4 : r % 4) : 0,
     open,
     name,
     inv,
@@ -322,6 +388,7 @@ function traderPage(d) {
     history.state?.from || (mine ? "#profile" : d.inv ? "#invite" : "#trade");
   $(".backHome").href = back;
   document.body.dataset.page = "trader";
+  document.body.classList.add("signed");
   document.title = "交易員檔案 · XOXMAS";
   $("#player").innerHTML = "";
   $("nav").hidden = true;
@@ -335,16 +402,26 @@ function traderPage(d) {
  <div class="folioTop"><span>TRADER　/　26–27</span>${mine ? btn("cover", "封面", "glass") : ""}${tool}</div>
  <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="crest.svg" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
  <h1>${name}</h1>
- ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${insignia(active)}<span>${honors[active][0]}</span></button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}<small>公會　—</small></div>` : `<p>未公開個人檔案</p><p>${d.inv ? "邀請活動" : "衝榜活動"}　#${d.r}</p>`}
+ ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${chip(active)}</button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}<small>公會　—</small></div>` : `<p>未公開個人檔案</p><p>${d.inv ? "邀請活動" : "衝榜活動"}　#${d.r}</p>`}
  </div>
  ${
    open
      ? `<div class="folioStats"><h2>本期戰績</h2>
  <div class="duo">${stat("合資格交易量 · USDT", d.volume)}${stat("總回報率", d.roi)}</div>
  <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("衝榜活動", d.trade)}${stat("邀請活動", d.invite)}</div></div>
- <div class="caseHead"><h2>稱號收藏 <small>${set.length}</small></h2>${mine ? btn("titles", "更換稱號 ›", "link") : set.length > 3 ? "<small>左右滑動</small>" : ""}</div>
- <div class="trophies">${set.map((i) => `<button class="insigniaSlot" data-emblem="${i}" aria-pressed="${active === i}">${insignia(i)}<span>${honors[i][0]}</span></button>`).join("")}</div>
- ${set.length > 3 ? '<div class="shelfNav"><button aria-label="向左">‹</button><small>1 / ' + Math.ceil(set.length / 3) + '</small><button aria-label="向右">›</button></div>' : ""}
+ <div class="caseHead"><h2>稱號收藏 <small>${set.length}</small></h2>${mine ? btn("titles", "更換稱號 ›", "link") : set.length > 6 ? "<small>左右滑動</small>" : ""}</div>
+ <div class="trophies">${Array.from(
+   { length: Math.ceil(set.length / 6) },
+   (_, j) =>
+     `<div class="shelfPage">${set
+       .slice(j * 6, j * 6 + 6)
+       .map(
+         (i) =>
+           `<button class="nameSlot" data-emblem="${i}" aria-pressed="${active === i}">${chip(i)}</button>`,
+       )
+       .join("")}</div>`,
+ ).join("")}</div>
+ ${set.length > 6 ? '<div class="shelfNav"><button aria-label="向左">‹</button><small>1 / ' + Math.ceil(set.length / 6) + '</small><button aria-label="向右">›</button></div>' : ""}
  ${mine ? `<div class="folioActions"><small>${demo.openStats ? "已公開" : "僅自己可見"}</small>${btn("shareID", "分享完整檔案 ↗", "shareID")}</div>` : "<small>私人預覽 · 戰績及稱號為示例</small>"}`
      : ""
  }
@@ -352,28 +429,23 @@ function traderPage(d) {
   const shelf = $(".trophies"),
     nav = $(".shelfNav");
   if (nav) {
-    nav
-      .querySelectorAll("button")
-      .forEach(
-        (b, i) =>
-          (b.onclick = () =>
-            shelf.scrollBy({
-              left: shelf.clientWidth * (i ? 1 : -1),
-              behavior: "smooth",
-            })),
-      );
+    nav.querySelectorAll("button").forEach(
+      (b, i) =>
+        (b.onclick = () =>
+          shelf.scrollBy({
+            left: shelf.clientWidth * (i ? 1 : -1),
+            behavior: "smooth",
+          })),
+    );
     shelf.onscroll = () => {
       hideCondition();
       nav.querySelector("small").textContent =
         1 +
         Math.round(shelf.scrollLeft / shelf.clientWidth) +
         " / " +
-        Math.ceil(set.length / 3);
+        Math.ceil(set.length / 6);
     };
   }
-}
-function insignia(i) {
-  return `<i class="emblem medal${i}" aria-hidden="true"></i>`;
 }
 function hideCondition() {
   document.getElementById("conditionTip")?.remove();
@@ -394,7 +466,7 @@ function showCondition(el) {
   const tip = document.createElement("div");
   tip.id = "conditionTip";
   tip.role = "tooltip";
-  tip.innerHTML = `<b>${honors[i][0]}</b><br>${tips[i]}`;
+  tip.innerHTML = `<b>${honors[i][0]}</b><br>${tips[i] || honors[i][1] + " 解鎖"}`;
   document.body.append(tip);
   const rect = el.getBoundingClientRect(),
     wrap = $("main").getBoundingClientRect();
@@ -463,7 +535,7 @@ function hall() {
     .map((r) => {
       const t = members[r - 1],
         gift = invitePrize(r);
-      return `<div class="seat place${r}"><div class="halo"><img src="pfp-${(inv ? [0, 2, 4, 0] : [0, 3, 1, 5])[r]}.webp" alt=""><b>${r}</b></div><b>${rankLink(r, t.name)}</b>${inv ? "" : `<span class="tierNumber">VIP ${t.vip}</span>`}<small>${inv ? scores[r - 1] + " 分" : fmt(t.volume) + " USDT"}</small><div class="plinth">${inv ? `<button class="peek" data-preview="${gift.index}">${gift.label}</button><small>佣金 ${gift.rate}</small>` : `<b>${t.amount}</b> USDT${chip(r === 1 ? 6 : 4)}`}</div></div>`;
+      return `<div class="seat place${r}"><div class="halo"><img src="pfp-${(inv ? [0, 2, 4, 0] : [0, 3, 1, 5])[r]}.webp" alt=""><b>${r}</b></div><b>${rankLink(r, t.name)}</b>${inv ? "" : `<span class="tierNumber">VIP ${t.vip}</span>`}<small>${inv ? scores[r - 1] + " 分" : fmt(t.volume) + '<span class="seatUnit"> USDT</span>'}</small><div class="plinth">${inv ? `<button class="peek" data-preview="${gift.index}">${gift.label}</button><small>佣金 ${gift.rate}</small>${chip(awardsFor(true, r)[0])}` : `<b>${t.amount}</b> USDT${chip(awardsFor(false, r)[0])}`}</div></div>`;
     })
     .join("");
   const rows = members
@@ -474,7 +546,8 @@ function hall() {
           mine = r === 15 && points() > 0;
         return [
           r,
-          rankLink(r, mine ? `<em>我 · ${nameHTML()}</em>` : people[r - 1]),
+          rankLink(r, mine ? `<em>我 · ${nameHTML()}</em>` : people[r - 1]) +
+            chip(awardsFor(true, r)[0]),
           (r === 15 ? 11 : scores[r - 1]) + " 分",
           `<button class="peek" data-preview="${gift.index}">${gift.label}</button><small>佣金 ${gift.rate}</small>`,
         ];
@@ -495,6 +568,10 @@ function hall() {
 function turnRank(n) {
   rankPage = Math.max(1, Math.min(page === "invite" ? 2 : 10, n));
   $("#hall").outerHTML = hall();
+  if (matchMedia("(min-width:960px)").matches) {
+    scrollTo(0, 0);
+    return;
+  }
   const y =
     $("#hall").getBoundingClientRect().top +
     scrollY -
@@ -524,7 +601,6 @@ function trade() {
 <div class="qualify">${checks.map(([num, min, label]) => `<div><span><i class="${num >= min ? "pass" : "fail"}" aria-label="${num >= min ? "已達標" : "未達標"}">${num >= min ? "✓" : "✕"}</i>${label}</span><b>${fmt(num)} / ${fmt(min)}</b></div>`).join("")}</div>
  ${inRank ? `<div class="chase"><span>距第 17 名差 ${fmt(members[16].volume - members[17].volume)} USDT</span></div>` : ""}</section>
  <button class="festive" data-do="awards">${particles("snow", 28)}<span>衝榜獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img class="present" alt="" src="../assets/xoxmas-v10/gift-4.png"></button>
- <div class="seasonTitles">${[6, 4, 7].map((id, j) => `<button data-emblem="${id}">${insignia(id)}<span>${["冠軍", "前 10", "前 100"][j]}<b>${honors[id][0]}</b></span></button>`).join("")}</div>
  ${portal()}`;
 }
 const referralCode = "XOXMAS-0826";
@@ -685,7 +761,7 @@ function giftSummary() {
   ]);
 }
 function guest() {
-  return `<section class="gate">
+  return `<section class="gate"><div class="deskWelcome"><img src="../assets/xoxmas-v10/logo.png" alt="XOXMAS"><strong>開啟你的跨年交易之旅</strong><span>衝榜贏獎金　·　邀請好友　·　升級開盲盒</span></div>
  <h1>你的五份聖誕禮遇</h1>
  <p>跨年活動期間 VIP XP ×2，升級再開盲盒</p>
  <div class="giftRecap">${giftSummary()
@@ -701,6 +777,7 @@ function guest() {
  <small>私人試玩 · 不會建立真實帳戶</small></section>`;
 }
 function render() {
+  honors[5][2] = seasonalCover();
   const route = playerRoute();
   if (route) return traderPage(route);
   $(".backHome").href = "index.html#home";
@@ -711,6 +788,7 @@ function render() {
   if (!demo.auth) page = "profile";
   else rewardState.examples(owner(), invitePools);
   document.body.dataset.page = page;
+  document.body.classList.toggle("signed", !!demo.auth);
   document.title = pages[page] + " · XOXMAS";
   $("#player").innerHTML = demo.auth ? player() : "";
   $("nav").hidden = !demo.auth;
@@ -741,30 +819,26 @@ function awards(k) {
           c.replace("佣金率 ", ""),
         ]),
       ) +
+      titleLegend(true) +
       `<p>前 10 名另享官方 X 表揚、公會創建支援及公會戰段位優先資格。第 1–3 名為 Platinum，第 4–10 名為 Diamond。</p>${btn("redeem0", "查看 XOX 盲盒", "soft")}`
     );
-  return (
-    `<p>結算後前百獲「百強交易員」，前十再獲「巔峰交易員」，冠軍另獲「交易王者」。</p>` +
-    table(
-      ["名次", "個人佔比", "預估 USDT"],
-      prizes.trade.map(([r, a, b], i) => [
-        i === 8 ? "第 51 名起" : r,
-        i === 8 ? "共分 " + b : a,
-        i === 8
-          ? "待結算"
-          : fmt(Math.round((seasonPool * parseFloat(a)) / 100)),
-      ]),
-    )
+  return table(
+    ["名次", "個人佔比", "預估 USDT"],
+    prizes.trade.map(([r, a, b], i) => [
+      i === 8 ? "第 51 名起" : r,
+      i === 8 ? "共分 " + b : a,
+      i === 8 ? "待結算" : fmt(Math.round((seasonPool * parseFloat(a)) / 100)),
+    ]),
   );
 }
 function rules(
-  active = page === "invite" ? "invite" : page === "vip" ? "vip" : "entry",
+  active = page === "trade" ? "pool" : page === "invite" ? "invite" : page === "vip" ? "vip" : "entry",
 ) {
   const groups = [
     [
       "entry",
       "參賽資格",
-      `<h3>新戶自動參賽</h3><p>活動期間經本網站開立全新 XOX 帳戶可解鎖「XOXMAS 聖誕星」稱號，開戶後的有效交易量計入衝榜活動。按累積有效量由高到低排名。</p>
+      `<h3>新戶自動參賽</h3><p>活動期間經本網站開立全新 XOX 帳戶可解鎖「XOXMAS 聖誕星」稱號及「XOXMAS 聖誕夜」封面，開戶後的有效交易量計入衝榜活動。按累積有效量由高到低排名。</p>
  <div class="minimums"><span>活躍交易日<b>3 天</b></span><span>有效成交<b>20 筆</b></span><span>交易量 USDT<b>100,000</b></span></div>
  <p>三項均須達標並通過審核。交易日按 UTC 計，可不連續。同一筆交易符合各自條件時，可同時計入衝榜與邀請積分。</p>${btn("rulepool", "查看獎池計算 ›", "wide")}`,
     ],
@@ -775,7 +849,7 @@ function rules(
  <div class="formula">示例 · 合資格交易量 260,000,000 USDT<b>26 檔 × 1,000 = 26,000 USDT</b>第 18 名可獲 1.5%<b>26,000 × 1.5% = 390 USDT</b></div>
  <h3>按名次分配</h3>${awards("trade")}
  <p>第 51 名至最後一位合資格者共分 11%，個人比例待確認。榮譽榜只顯示前 100 名。獎池及名次以最終審核為準。</p>
- <h3>限定稱號</h3><div class="legend">冠軍 ${chip(6)}<br>前十 ${chip(4)}<br>前百 ${chip(7)}</div><p>稱號按最終排名累積發放。</p><p>前三名佣金率依序為 40%、35%、30%，另享賽後 12 個月按月度有效量計算的額外 USDT。</p>`,
+ ${titleLegend(false)}<p>前三名佣金率依序為 40%、35%、30%，另享賽後 12 個月按月度有效量計算的額外 USDT。</p>`,
     ],
     [
       "invite",
@@ -861,21 +935,11 @@ document.addEventListener("click", async (e) => {
       case "vault":
         return vault();
 
-      case "cover":
-        modal(
-          "選擇檔案封面",
-          `<div class="coverGrid">${["聖誕夜", "星際航行", "極光", "黑曜金"].map((label, i) => `<button aria-pressed="${(demo.cover || 0) === i}" data-cover="${i}"><span class="scenery shade${i}"></span>${label}</button>`).join("")}</div>`,
-        );
-        dlg.querySelectorAll("[data-cover]").forEach(
-          (b) =>
-            (b.onclick = () => {
-              demo.cover = Number(b.dataset.cover);
-              save();
-              dlg.close();
-              render();
-            }),
-        );
+      case "openSelf":
+        location.hash = "trader/me";
         return;
+      case "cover":
+        return chooseCover();
       case "shareID":
         return shareCard(false, null, true);
       case "card":
@@ -1044,12 +1108,7 @@ window.onhashchange = () => {
     scrollTo(0, history.state?.top || 0);
     return;
   }
-  scrollTo(
-    0,
-    demo.auth && scrollY >= $("nav").offsetTop
-      ? $("#player").getBoundingClientRect().bottom + scrollY + 10
-      : 0,
-  );
+  scrollTo(0, 0);
 };
 render();
 // Review links open the same confirmation dialogs as the public entry buttons.
@@ -1068,7 +1127,7 @@ function editPlayer(showTitles = false) {
  <div class="pickers">${["雪峰", "夜航", "星貓", "琥珀", "聖誕", "極光"].map((n, i) => `<button aria-label="${n}" aria-pressed="${i === selected}" data-pfp="${i}">${avatar(i)}</button>`).join("")}<button data-pfp="-1" aria-label="自訂頭像" aria-pressed="${selected === -1}" ${photo ? "" : "hidden"}><img class="face" alt=""></button></div>
  <label class="upload">上載個人頭像<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
  <small id="hint">512 × 512 px · JPG、PNG 或 WebP · 2 MB 以內</small></div>
- <div id="honorPane"><button id="effects" aria-expanded="false">預覽冠軍特效 ›</button><div id="effectStage" hidden><span class="tokenRain" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => `<img alt="" src="token.svg" style="animation-delay:-${i * 0.51}s">`).join("")}</span>${chip(6)}<small>衝榜冠軍限定 · 僅供預覽</small></div><div class="honorList">${honors.map(([title, rule, open], i) => `<button data-title-id="${i}" aria-pressed="${honor === i}" aria-disabled="${!open}">${i ? insignia(i) : ""}${open ? chip(i) : `<span class="sealed">${icon("lock")} ${title}</span>`}</button>`).join("")}</div><small id="honorNote">排名稱號於活動結算後發放</small></div>
+ <div id="honorPane"><button id="effects" aria-expanded="false">預覽冠軍特效 ›</button><div id="effectStage" hidden><span class="tokenRain" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => `<img alt="" src="token.svg" style="animation-delay:-${i * 0.51}s">`).join("")}</span>${chip(6)}<small>衝榜冠軍限定 · 僅供預覽</small></div><div class="honorList">${honors.map(([title, rule, open], i) => `<button data-title-id="${i}" aria-pressed="${honor === i}" aria-disabled="${!open}">${open ? chip(i) : `<span class="sealed">${icon("lock")} ${title}</span>`}</button>`).join("")}</div><small id="honorNote">排名稱號於活動結算後發放</small></div>
  <label class="pubOpt"><input id="openStats" type="checkbox" ${demo.openStats ? "checked" : ""}>公開戰績、稱號與公會</label><small>關閉後，榜上仍顯示名稱、排名及榜單數據。</small>
  <label>用戶名稱<input type="text" maxlength="14" value="${nameHTML()}"></label>
  <button id="saveProfile" class="wide">儲存變更</button>${btn("logout", "登出", "link wide")}</div>`,

@@ -2298,10 +2298,10 @@ body .urlLine #inviteURL {
   font-size: 21px;
   margin-top: 6px;
 }
-body[data-page="invite"] #hall .place1 .halo:before {
+body:is([data-page="invite"],[data-page="trade"]) #hall .place1 .halo:before {
   display: none;
 }
-body[data-page="invite"] #hall .halo:after {
+body:is([data-page="invite"],[data-page="trade"]) #hall .halo:after {
   content: "";
   position: absolute;
   top: -43%;
@@ -2312,14 +2312,14 @@ body[data-page="invite"] #hall .halo:after {
   transform: rotate(13deg);
   pointer-events: none;
 }
-body[data-page="invite"] #hall .place2 .halo:after {
+body:is([data-page="invite"],[data-page="trade"]) #hall .place2 .halo:after {
   transform: scaleX(-1) rotate(14deg);
   left: -26%;
 }
-body[data-page="invite"] #hall .seats {
+body:is([data-page="invite"],[data-page="trade"]) #hall .seats {
   margin-top: clamp(16px, 3dvh, 28px);
 }
-body[data-page="invite"] #hall .plinth {
+body:is([data-page="invite"],[data-page="trade"]) #hall .plinth {
   background:
     linear-gradient(
       90deg,

@@ -1,0 +1,1403 @@
+.deskWelcome {
+  display: none;
+}
+.passport .identity {
+  justify-content: flex-start;
+}
+.folio .arena,
+.scenery,
+.coverLive .arena {
+  filter: none;
+  background: var(--cover);
+  overflow: hidden;
+}
+.shade0 {
+  --cover: #076bf5;
+}
+.shade1 {
+  --cover: #121724;
+}
+.shade2 {
+  --cover: #087e85;
+}
+.shade3 {
+  --cover: #5939a6;
+}
+.shade4 {
+  --cover: url(alpine.webp) center/cover;
+}
+.folio .arena.shade4:after,
+.scenery.shade4:after,
+.coverLive .arena.shade4:after {
+  content: "";
+  position: absolute;
+  inset: 12% 0 -15% 62%;
+  background: url(../assets/xoxmas-v10/tree.png) center bottom/contain no-repeat;
+}
+.scenery {
+  position: relative;
+}
+.folio .arena {
+  mask-image: linear-gradient(black 40%, transparent);
+}
+.folio:has(.arena:not(.shade4)) > .snow {
+  display: none;
+}
+.folio .titlePlate {
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 33px;
+}
+.titlePlate .titleChip {
+  font-size: 15px;
+  padding: 5px 14px;
+}
+.coverLive {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  color: white;
+  background: #06152e;
+  padding: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.coverLive .arena {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(black 50%, transparent);
+}
+.coverLive .frameArt {
+  height: 96px;
+}
+.coverGrid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: 10px 0;
+}
+.coverGrid button {
+  font-size: 13px;
+  padding-bottom: 5px;
+  border: 2px solid #526687;
+  color: white;
+}
+.coverGrid button:last-child {
+  grid-column: 1/-1;
+}
+.coverGrid .scenery {
+  height: 38px;
+  margin-bottom: 4px;
+}
+.coverGrid .shade4 {
+  height: 58px;
+}
+#coverHelp {
+  font-size: 14px;
+  text-align: center;
+  margin: 9px 0;
+}
+.folio .trophies {
+  display: flex;
+  gap: 0;
+  scroll-snap-type: x mandatory;
+  padding: 5px 0;
+}
+.shelfPage {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  scroll-snap-align: start;
+  align-content: start;
+  overflow: hidden;
+  background: #030e22;
+  border-radius: 14px;
+  border: 1px solid #5079ad85;
+}
+.nameSlot {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: clamp(43px, 6.5dvh, 62px);
+  border-radius: 0;
+  padding: 0 2px 4px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #18468195, transparent 75%),
+    linear-gradient(
+      0deg,
+      #010816 0 3px,
+      #4e7099 4px,
+      #b8d7fb 5px,
+      #132541 6px,
+      transparent 7px
+    );
+}
+.nameSlot:nth-child(odd) {
+  border-right: 1px solid #354965;
+}
+.nameSlot[aria-pressed="true"] {
+  background-color: #0e2446;
+}
+.folio .nameSlot .titleChip {
+  font-size: 14px;
+}
+.shelfNav button {
+  min-width: 44px;
+}
+.rankLegend > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.titleChip:is(.fx8, .fx12) {
+  background: linear-gradient(115deg, #162d52, #738dac, #1a345a);
+  color: white;
+  border-color: #d3eaff;
+}
+.titleChip:is(.fx9, .fx13) {
+  background: linear-gradient(115deg, #402014, #9f552d, #401e12);
+  color: #ffdeba;
+  border-color: #f6ad7e;
+}
+.titleChip:is(.fx11, .fx14) {
+  background: linear-gradient(115deg, #311355, #9c4dc5, #26144f);
+  color: #ffe5ff;
+  border-color: #eda4ff;
+}
+.titleChip.fx11 {
+  border-color: #ffd27e;
+  color: #ffe7a1;
+  box-shadow: 0 0 7px #fbc45466;
+}
+.titleChip:is(.fx10, .fx15) {
+  background: #073e50;
+  color: #b3ffef;
+  border-color: #18bba7;
+}
+#hall .plinth {
+  isolation: isolate;
+}
+body #hall .seat .plinth {
+  border-top: 5px solid var(--metal);
+  position: relative;
+  overflow: visible;
+  border-radius: 5px 5px 9px 9px;
+  box-shadow:
+    inset 0 5px #0003,
+    0 2px 5px #020b2355;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 5%,
+      #fff3 5% 10%,
+      transparent 10% 90%,
+      #fff3 90% 95%,
+      transparent 95%
+    ),
+    linear-gradient(var(--shade), #051630);
+}
+body #hall .seat .plinth:after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: calc(50% - 16px);
+  width: 32px;
+  height: 9px;
+  background: url(bow.svg) center/contain no-repeat;
+  pointer-events: none;
+}
+body #hall .seat .plinth {
+  margin-top: 8px;
+  align-content: center;
+}
+body[data-page="invite"] #hall .plinth {
+  height: 78px;
+}
+body[data-page="invite"] #hall .place1 .plinth {
+  height: 92px;
+}
+body[data-page="invite"] #hall .place2 .plinth {
+  height: 84px;
+}
+body[data-page="invite"] #hall td:nth-child(2) .titleChip {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  font-size: 11px;
+  padding: 1px 4px;
+  line-height: 14px;
+}
+body[data-page="invite"] #hall .seat .titleChip {
+  font-size: 11px;
+  line-height: 13px;
+  margin: 0;
+  padding: 2px 5px;
+}
+body #hall .seat > .rankLink,
+body #hall .seat b .rankLink {
+  min-height: 18px;
+}
+@media (max-width: 959px) {
+  body:is([data-page="trade"], [data-page="invite"]) .identity {
+    margin-bottom: 4px;
+  }
+  body:is([data-page="trade"], [data-page="invite"]) .passport {
+    padding: 9px 12px;
+  }
+  body:is([data-page="trade"], [data-page="invite"]) main .grid {
+    gap: 6px;
+  }
+  body:is([data-page="trade"], [data-page="invite"]) button.toHall {
+    height: 29px;
+    align-items: end;
+  }
+  body:is([data-page="trade"], [data-page="invite"]) button.toHall img {
+    height: 32px;
+  }
+  body:is([data-page="trade"], [data-page="invite"]) .festive {
+    padding-block: 10px;
+  }
+  @media (max-height: 790px) {
+    body:is([data-page="trade"], [data-page="invite"]) .passport .rates {
+      display: none;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) .passport .portrait {
+      width: 44px;
+      height: 44px;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) .contest {
+      padding: 10px;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) nav a {
+      height: 37px;
+    }
+  }
+  @media (max-height: 710px) {
+    body:is([data-page="trade"], [data-page="invite"])
+      .passport
+      :is(.xp, .goal, progress) {
+      display: none;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) .passport .identity {
+      margin: 0;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) .festive {
+      padding: 6px 12px;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) .festive strong {
+      font-size: 24px;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) .contest .numbers {
+      margin: 4px 0;
+    }
+    body:is([data-page="trade"], [data-page="invite"])
+      .contest
+      .numbers
+      strong {
+      font-size: 21px;
+    }
+    .folio .nameSlot {
+      height: 40px;
+    }
+  }
+}
+.sideCover {
+  display: none;
+}
+@media (max-width: 959px) {
+  body[data-page="invite"] .referrals {
+    margin-bottom: 0;
+    padding: 10px 13px;
+  }
+  body[data-page="invite"] .referrals .numbers {
+    margin: 5px 0;
+    padding: 0;
+  }
+  body[data-page="invite"] .exchange .link {
+    padding: 3px 2px;
+  }
+  body[data-page="invite"] .referrals .refStats {
+    margin: 0;
+    padding: 5px 0 0;
+  }
+  body[data-page="invite"] .referrals .urlLine {
+    margin: 5px 0 0;
+    padding: 3px;
+  }
+  body[data-page="invite"] .urlLine button {
+    padding: 7px 10px;
+  }
+  body[data-page="invite"] .referrals .numbers strong {
+    font-size: 22px;
+  }
+  body[data-page="invite"] .referrals .nextHint {
+    margin-top: 1px;
+    font-size: 12px;
+  }
+  body[data-page="invite"] .passport .rates {
+    display: none;
+  }
+  @media (max-height: 820px) {
+    body[data-page="invite"] .passport .xp {
+      display: none;
+    }
+  }
+  @media (max-height: 760px) {
+    body[data-page="invite"] .passport :is(progress, .goal) {
+      display: none;
+    }
+  }
+  @media (max-height: 650px) {
+    body[data-page="invite"] .referrals .numbers {
+      display: none;
+    }
+    body[data-page="invite"] .referrals {
+      padding: 6px 10px;
+    }
+    body[data-page="invite"] .referrals .refStats {
+      border: 0;
+    }
+    body[data-page="invite"] .urlLine button {
+      padding: 6px 8px;
+    }
+    body:is([data-page="trade"], [data-page="invite"]) #hall.podium {
+      height: auto;
+      min-height: var(--height);
+    }
+    body:is([data-page="trade"], [data-page="invite"]) #hall.podium tbody tr {
+      min-height: 43px;
+    }
+  }
+}
+@media (min-width: 960px) {
+  :root {
+    --bottom: 0px;
+    --rail: 0px;
+    --deskW: min(1180px, 92vw);
+  }
+  body .appRail {
+    display: none;
+  }
+  html:has(#player) {
+    background: #eff4fc;
+  }
+  html[data-mode="dark"]:has(#player) {
+    background: #0b0c0f;
+  }
+  html body:has(#player) {
+    width: var(--deskW);
+    max-width: none;
+    padding: 0 0 30px;
+    margin: auto;
+    background: none;
+  }
+  body:has(#player) header {
+    position: relative;
+    margin: 0 calc((var(--deskW) - 100vw) / 2);
+    width: 100vw;
+    max-width: none;
+    border-bottom: 1px solid #7695c526;
+  }
+  body:has(#player) header .wrap {
+    width: var(--deskW);
+    max-width: none;
+    height: 74px;
+    gap: 14px;
+  }
+  body:has(#player) header .eventLogo img {
+    width: 158px;
+  }
+  body:has(#player) header button {
+    padding: 0 18px;
+    font-size: 15px;
+  }
+  body:has(#player) main.wrap {
+    width: 100%;
+    max-width: none;
+  }
+  body.signed:has(#player):not([data-page="trader"]) {
+    display: grid;
+    grid-template-columns: minmax(360px, 36%) minmax(0, 1fr);
+    grid-template-rows: 74px 54px max-content max-content max-content 1fr;
+    gap: 16px 22px;
+    align-items: start;
+  }
+  body.signed header {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  body.signed nav {
+    width: 100%;
+    max-width: none;
+    grid-column: 1/-1;
+    grid-row: 2;
+    position: static;
+    transform: none;
+    margin: 0;
+    display: flex;
+    justify-content: start;
+    gap: 32px;
+    background: none;
+  }
+  body.signed nav a {
+    padding: 0 16px;
+    height: 53px;
+    font-size: 18px;
+  }
+  body.signed nav a[aria-current] {
+    color: var(--blue);
+  }
+  body.signed nav a[aria-current]:after {
+    background: var(--blue);
+  }
+  body.signed:not([data-page="trader"]):has(#player) main.wrap,
+  body.signed:not([data-page="trader"]):has(#player) main .grid {
+    display: contents;
+  }
+  body.signed #player:not(:empty) {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body:has(#player) .passport {
+    padding: 18px 20px;
+    border-radius: 20px;
+    position: relative;
+  }
+  .passport .portrait {
+    height: 65px;
+    width: 65px;
+  }
+  body.signed .passport .identity {
+    margin: 0 0 15px;
+    gap: 16px;
+  }
+  body.signed .identity h2 {
+    font-size: 22px;
+  }
+  body.signed .passport .goal {
+    margin: 10px 0;
+  }
+  body.signed .passport progress {
+    height: 11px;
+    margin: 9px 0;
+  }
+  body.signed .passport .rates {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  body.signed .passport .rates,
+  body.signed .passport .xp {
+    font-size: 14px;
+  }
+  body.signed :is(.contest, .festive, aside, .locker) {
+    grid-column: 1;
+    margin: 0;
+    width: 100%;
+  }
+  body.signed .contest,
+  body.signed aside,
+  body.signed .locker {
+    grid-row: 4;
+  }
+  body.signed .festive {
+    grid-row: 5;
+    min-height: 146px;
+    padding: 18px 22px;
+  }
+  body.signed .festive strong {
+    font-size: 36px;
+  }
+  body.signed .contest {
+    padding: 18px 20px;
+  }
+  body.signed .contest .numbers {
+    margin: 0 0 12px;
+  }
+  body.signed .referrals .numbers {
+    margin: 15px 0;
+  }
+  body.signed .qualify {
+    gap: 5px;
+  }
+  body.signed .toHall {
+    display: none;
+  }
+  body.signed #hall,
+  body.signed .ladder {
+    grid-column: 2;
+    grid-row: 3/7;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  body.signed #hall {
+    height: auto;
+    min-height: 0;
+    padding: 0 18px 16px !important;
+  }
+  body.signed #hall .honorHead {
+    flex-basis: 76px;
+    margin: 0 -18px;
+    background-size: 100% 100%;
+  }
+  body.signed #hall .honorHead small {
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+  body.signed #hall .honorHead h2 {
+    font-size: 26px;
+  }
+  body.signed #hall .seats {
+    gap: 12px;
+    margin: 34px auto 10px;
+    width: 96%;
+  }
+  body.signed #hall .halo {
+    width: 60px;
+  }
+  body.signed #hall .place1 .halo {
+    width: 75px;
+  }
+  body.signed #hall .seat .rankLink {
+    font-size: 17px;
+    line-height: 23px;
+  }
+  body.signed #hall .seat > small {
+    font-size: 14px;
+  }
+  body.signed #hall .seat .plinth {
+    height: 78px;
+    gap: 6px;
+    padding: 8px;
+  }
+  body.signed #hall .place1 .plinth {
+    height: 96px;
+  }
+  body.signed #hall .place2 .plinth {
+    height: 87px;
+  }
+  body.signed #hall .seat .titleChip {
+    font-size: 13px;
+    padding: 3px 9px;
+  }
+  body.signed #hall .plinth b {
+    font-size: 21px;
+  }
+  body.signed #hall table {
+    flex: none;
+    height: auto;
+    width: 100%;
+    font-size: 15px;
+    display: table;
+    table-layout: fixed;
+  }
+  body.signed #hall table thead {
+    display: table-header-group;
+  }
+  body.signed #hall table tbody {
+    display: table-row-group;
+  }
+  body.signed #hall table tr {
+    display: table-row;
+    height: auto;
+  }
+  body.signed #hall table :is(th, td) {
+    display: table-cell;
+    vertical-align: middle;
+    font-size: 15px;
+    padding: 7px 8px;
+    line-height: 1.28;
+  }
+  body.signed #hall th:first-child {
+    width: 10%;
+  }
+  body.signed #hall th:nth-child(2) {
+    width: 31%;
+  }
+  body.signed #hall th:nth-child(3) {
+    width: 27%;
+  }
+  body.signed #hall th:last-child {
+    width: 32%;
+  }
+  body.signed #hall td:nth-child(2) > b {
+    margin-right: 10px;
+  }
+  body.signed #hall td:nth-child(2) > small,
+  body.signed #hall td .titleChip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+  }
+  body.signed #hall td .titleChip {
+    margin-left: 7px;
+  }
+  body.signed #hall td:last-child small {
+    font-size: 13px;
+  }
+  body.signed #hall .pager {
+    margin-top: 12px;
+  }
+  body.signed #hall .pager button {
+    padding: 10px 18px;
+  }
+  body.signed[data-page="profile"] #player .sideCover {
+    display: block;
+    margin: -18px -20px 0;
+    height: 135px;
+    border-radius: 20px 20px 0 0;
+    background-image: linear-gradient(transparent 20%, #0003), url(alpine.webp);
+  }
+  body.signed[data-page="profile"] .sideCover:not(.shade4) {
+    background: linear-gradient(145deg, var(--cover), #0005), var(--cover);
+  }
+  body.signed[data-page="profile"] .passport .identity {
+    margin-top: -32px;
+    align-items: end;
+  }
+  body.signed[data-page="profile"] .portrait {
+    height: 98px;
+    width: 98px;
+    border: 4px solid #eaf5ff;
+  }
+  body.signed[data-page="profile"] main .score,
+  body.signed .myRanks {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 28px 32px;
+    margin: 0;
+  }
+  body.signed[data-page="profile"] main .score .numbers {
+    margin: 36px 0;
+  }
+  body.signed[data-page="profile"] main .score .numbers strong {
+    font-size: 46px;
+  }
+  body.signed[data-page="profile"] .winLine {
+    font-size: 17px;
+  }
+  body.signed .myRanks {
+    grid-row: 4/6;
+    margin-top: -60px;
+  }
+  body.signed .myRanks a {
+    font-size: 17px;
+    padding: 14px 0;
+  }
+  body.signed .locker button {
+    height: 64px;
+    font-size: 18px;
+  }
+  body.signed[data-page="vip"] aside {
+    grid-row: 4;
+  }
+  body.signed[data-page="vip"] .next.passDock {
+    min-height: 142px;
+  }
+  body.signed[data-page="vip"] .ladder .holidayHead {
+    height: 63px;
+    padding: 0 24px;
+  }
+  body.signed[data-page="vip"]:has(#player) .ladder .steps {
+    height: clamp(434px, calc(100dvh - 286px), 780px);
+    padding: 0 12px;
+  }
+  body.signed[data-page="vip"] .ladder .step {
+    grid-template-columns: 66px 30px auto 95px;
+    height: 84px;
+  }
+  body.signed[data-page="vip"] .ladder .prize {
+    font-size: 18px;
+    gap: 18px;
+  }
+  body.signed[data-page="vip"] .ladder .step .prize .art {
+    width: 70px;
+  }
+  body:has(#player) dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-height: 90dvh;
+    width: min(580px, 88vw);
+    border-radius: 24px;
+  }
+  body:has(#player) dialog:has(.sharePanel) {
+    width: min(550px, 90vw);
+  }
+  body:has(#player) dialog .sharePanel canvas {
+    width: min(400px, 48dvh);
+    max-height: none;
+  }
+  body:has(#player) .gate {
+    max-width: 1070px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    padding: 28px 40px 28px 0;
+    column-gap: 40px;
+    margin: 30px auto;
+  }
+  body .gate .deskWelcome {
+    grid-row: 1/10;
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    padding: 24px;
+    background:
+      linear-gradient(#07153311, #05204aba),
+      url(alpine.webp) center/cover;
+    margin: -28px 0;
+    color: #fff;
+    gap: 12px;
+  }
+  .deskWelcome img {
+    width: 80%;
+  }
+  .deskWelcome strong {
+    font-size: 26px;
+  }
+  body .gate > :not(.deskWelcome) {
+    grid-column: 2;
+  }
+  body.signed[data-page="trader"] .folio {
+    max-width: 1060px;
+    margin: 36px auto;
+    padding: 34px;
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    grid-template-rows: 48px auto auto auto auto auto;
+    gap: 14px 32px;
+    min-height: 530px;
+    border-radius: 28px;
+    align-items: center;
+  }
+  body.signed[data-page="trader"] .folio .arena {
+    inset: 0 auto 0 0;
+    mask-image: linear-gradient(90deg, #000 52%, transparent 100%);
+    width: 50%;
+    height: 100%;
+  }
+  body.signed[data-page="trader"] .folio .arena.shade4:after {
+    inset: 32% 0 -10% 57%;
+  }
+  .folioTop {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .folio .pilot {
+    grid-column: 1;
+    grid-row: 2/7;
+  }
+  .folio .frameArt {
+    height: 176px;
+  }
+  .folio .pilot h1 {
+    font-size: 32px;
+  }
+  .folio .folioStats,
+  .folio .caseHead,
+  .folio .trophies,
+  .folio .shelfNav,
+  .folio .folioActions,
+  .folio > small {
+    grid-column: 2;
+  }
+  .folio .folioStats {
+    grid-row: 2;
+  }
+  .folio .caseHead {
+    grid-row: 3;
+  }
+  .folio .trophies {
+    grid-row: 4;
+  }
+  .folio .shelfNav {
+    grid-row: 5;
+  }
+  .folio .folioActions,
+  .folio > small {
+    grid-row: 6;
+  }
+  .folio .nameSlot {
+    height: 66px;
+  }
+  .folio .duo b {
+    font-size: 34px;
+  }
+  .folio .folioRanks b {
+    font-size: 23px;
+  }
+  .folio .shareID {
+    min-height: 50px;
+  }
+  body:has(#app) {
+    background: radial-gradient(ellipse at center, #0f3262, #020918 70%);
+  }
+  body #app {
+    width: min(940px, 96vw);
+    max-width: none;
+    height: 100dvh;
+  }
+}
+dialog .coverGrid button {
+  display: block;
+  padding: 0 0 7px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+dialog .coverGrid button .scenery {
+  display: block;
+  width: 100%;
+}
+dialog .coverLive strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 8px 0 0;
+  color: white;
+}
+dialog .coverLive .arena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.folio .trophies {
+  align-items: start;
+}
+.folio .shelfPage {
+  height: auto;
+}
+body[data-page="invite"] #hall td:nth-child(2) .rankLink {
+  display: block;
+  min-height: 0;
+  line-height: 1.15;
+}
+body[data-page="invite"] #hall td:nth-child(2) .titleChip {
+  line-height: 13px;
+}
+body #hall .seat .plinth:after {
+  width: 42px;
+  height: 13px;
+  top: -15px;
+  left: calc(50% - 21px);
+}
+@media (min-width: 960px) {
+  body.signed[data-page="trader"] .folio {
+    width: 100%;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  }
+  body.signed[data-page="trader"] .folio .arena.shade4:after {
+    inset: 50% 0 -12% 63%;
+  }
+  body.signed[data-page="trader"] .pilot {
+    min-width: 0;
+  }
+  body.signed[data-page="trader"] .frameArt {
+    height: clamp(125px, 16vw, 176px);
+  }
+  body.signed[data-page="trader"] .folioTop span {
+    font-size: 15px;
+  }
+  body.signed[data-page="profile"] main .score {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  body.signed[data-page="profile"] .myRanks {
+    margin-top: 0;
+  }
+  body.signed[data-page="profile"] .sideCover:before {
+    content: "";
+    position: absolute;
+    inset: 25% 23%;
+    background: url(../assets/xoxmas-v10/logo.png) center/contain no-repeat;
+    z-index: 1;
+  }
+  body.signed[data-page="profile"] .passport .identity {
+    position: relative;
+  }
+  body.signed[data-page="profile"] .passport .sideCover.shade4 {
+    background: url(alpine.webp) center 72% / cover;
+  }
+  body.signed .passport .sideCover.shade4:after {
+    inset: 8% 0 -5% 76%;
+  }
+  body.signed #hall .seat .halo:after {
+    display: block;
+  }
+  body.signed #hall .plinth .titleChip,
+  body.signed #hall .plinth .regalia {
+    margin: 0 13%;
+  }
+  body.signed[data-page="invite"] #hall td:nth-child(2) .rankLink {
+    display: inline-block;
+  }
+  body.signed[data-page="invite"] #hall td:nth-child(2) .titleChip {
+    display: inline-flex;
+    margin-left: 5px;
+  }
+  body.signed #hall td .rankLink {
+    font-size: 15px;
+  }
+  body.signed #hall table td {
+    padding-block: 9px;
+  }
+  body.signed #hall .pager {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.signed #hall .pager select {
+    flex: 1;
+  }
+  body.signed #hall .pager button {
+    height: 42px;
+  }
+  body.signed .passport .goal {
+    font-size: 15px;
+  }
+  body.signed .locker button {
+    font-size: 17px;
+  }
+  body.signed .ladder .step:after {
+    width: 90%;
+  }
+  body:has(#app) #app {
+    padding-inline: clamp(70px, 15vw, 220px);
+    width: min(100vw, 1100px);
+    height: 100dvh;
+  }
+  body:has(.scene) {
+    --top: 0px;
+    --bottom: 0px;
+    --app-width: 100vw;
+    --room: 100dvh;
+    display: block;
+    width: 100%;
+    min-height: 630px;
+    overflow: auto;
+    background: #03122b;
+  }
+  body:has(.scene) .appTop {
+    display: none;
+  }
+  body:has(.scene) .scene {
+    width: 100%;
+    height: max(630px, 100dvh);
+    background:
+      linear-gradient(90deg, #010a21f7, #031938d6 34%, #03163929 77%),
+      linear-gradient(transparent 65%, #061337d9),
+      url(alpine.webp) center/cover;
+  }
+  body .scene:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at 74% 76%, #71c6ff6b, transparent 37%);
+  }
+  body .scene .wordmark {
+    width: 34%;
+    left: 9%;
+    height: auto;
+    top: 21%;
+    max-height: 12%;
+  }
+  body .scene h1.heading {
+    left: 8%;
+    width: 36%;
+    top: 37%;
+    font-size: clamp(27px, 2.6vw, 48px);
+    letter-spacing: 3px;
+  }
+  body .scene .heading small {
+    margin-top: 13px;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: #c4ddff;
+  }
+  body .scene #event-clock {
+    left: 7%;
+    width: 38%;
+    top: 56%;
+    bottom: auto;
+    height: 64px;
+    gap: 0.6vw;
+    font-size: 16px;
+  }
+  body .scene #event-clock b {
+    height: 38px;
+    min-width: 32px;
+    font-size: 21px;
+  }
+  body .scene nav .start {
+    left: 10%;
+    width: 32%;
+    height: 62px;
+    top: calc(56% + 90px);
+    font-size: 22px;
+  }
+  body .scene .tree-art,
+  body .scene .tree-star-glow {
+    left: 52%;
+    top: 11%;
+    width: 39%;
+    height: 73%;
+    object-fit: contain;
+  }
+  body .scene .tree-light {
+    display: none;
+  }
+  body .scene .window {
+    width: 10%;
+    height: 17%;
+    left: 86%;
+    top: 9%;
+  }
+  body .scene .prompt {
+    left: 72%;
+    transform: translateX(-50%);
+    width: max-content;
+    top: 89%;
+    font-size: 17px;
+    padding: 6px 12px 6px 21px;
+    gap: 10px;
+  }
+  body .scene .prompt output {
+    font-size: 15px;
+    padding: 2px 10px;
+  }
+  body .scene .gifts .gift {
+    width: 12%;
+    height: 18%;
+    top: 67%;
+  }
+  body .scene .gifts .gift-0 {
+    left: 54%;
+    top: 52%;
+  }
+  body .scene .gifts .gift-1 {
+    left: 49%;
+    top: 69%;
+  }
+  body .scene .gifts .gift-2 {
+    left: 82%;
+    top: 65%;
+  }
+  body .scene .gifts .gift-3 {
+    left: 75%;
+    top: 57%;
+  }
+  body .scene .gifts .gift-4 {
+    left: 63%;
+    top: 69%;
+  }
+  body .scene .gift img {
+    filter: drop-shadow(0 15px 13px #00163299);
+  }
+  body:has(.scene) .gift-transition-stage {
+    width: min(70dvh, 620px);
+  }
+}
+@media (max-width: 959px) {
+  body #hall .seat > small {
+    font-size: clamp(10px, 2.7vw, 12px);
+    letter-spacing: -0.2px;
+  }
+  body[data-page="trade"] #hall .seat .plinth {
+    padding: 3px 0;
+  }
+  body #hall .seat .rankLink {
+    min-height: 17px;
+  }
+  body[data-page="trade"] #hall .seat .plinth .titleChip {
+    font-size: 11px;
+    line-height: 14px;
+  }
+  body #hall.podium tr td .rankLink {
+    line-height: 1.2;
+    min-height: 0;
+  }
+  body[data-page="invite"] .referrals .nextHint {
+    margin: 0;
+  }
+  @media (max-width: 380px) {
+    #hall .seatUnit {
+      display: none;
+    }
+  }
+  @media (max-height: 685px) {
+    body[data-page="invite"] #hall.podium {
+      height: auto;
+      min-height: var(--height);
+    }
+    body[data-page="invite"] #hall.podium tbody {
+      grid-template-rows: repeat(7, minmax(41px, 1fr));
+    }
+    body[data-page="invite"] #hall.podium table {
+      flex: auto;
+    }
+  }
+  @media (max-height: 620px) {
+    body:has(#player) .folio .nameSlot {
+      height: 34px;
+    }
+    .folio .nameSlot .titleChip {
+      font-size: 12px;
+      line-height: 14px;
+    }
+  }
+}
+@media (min-width: 960px) {
+  body.signed #hall table tr > th:first-child {
+    width: 10% !important;
+  }
+  body.signed #hall table tr > th:nth-child(2) {
+    width: 28% !important;
+  }
+  body.signed #hall table tr > th:nth-child(3) {
+    width: 29% !important;
+  }
+  body.signed #hall table tr > th:last-child {
+    width: 33% !important;
+  }
+  body.signed #hall table tr > td {
+    padding: 7px 4px !important;
+  }
+  body.signed #hall td:last-child b {
+    white-space: nowrap;
+  }
+  body.signed #hall tbody tr:hover {
+    background-color: #287afa12;
+  }
+  body.signed #hall td:last-child button.peek {
+    width: auto;
+  }
+  body.signed #hall .plinth .titleChip {
+    width: auto;
+    white-space: nowrap;
+  }
+  body.signed .caseHead h2 {
+    font-size: 19px;
+  }
+  body.signed .folio .shelfPage {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.signed .folio .nameSlot {
+    border-right: 1px solid #425c79;
+  }
+  body.signed .folio .nameSlot:nth-child(3n) {
+    border-right: 0;
+  }
+  body.signed .folio .arena {
+    background-position: center;
+  }
+  body.signed .folio .pilot small {
+    text-shadow: 0 1px 4px #041533;
+    color: white;
+  }
+  body.signed .folio .folioActions small {
+    color: #e0edff;
+    text-shadow: 0 1px 4px #041329;
+  }
+  body.signed .folio .pilot h1 {
+    margin-top: 15px;
+  }
+  body.signed .folio .frameArt b {
+    font-size: 18px;
+    min-width: 98px;
+  }
+  body.signed .mainHonor {
+    margin-top: 14px;
+  }
+  body.signed .mainHonor .titleChip {
+    font-size: 17px;
+    padding: 7px 16px;
+  }
+  body:has(#content) {
+    width: min(1100px, 94vw);
+    max-width: none;
+    background: transparent;
+  }
+  body:has(#content) header {
+    border-radius: 0 0 15px 15px;
+  }
+  body:has(#content) .wrap {
+    width: 96%;
+    margin: auto;
+  }
+  body:has(#content) #content:has(.showcase) {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  body:has(#content) .showcase {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    text-align: center;
+    padding: 26px;
+  }
+  body:has(#content) .showcase img {
+    width: 65%;
+  }
+  body:has(#content) #content:has(.showcase) #list {
+    grid-column: 2;
+    grid-row: 1/3;
+    margin: 0;
+    padding: 24px;
+  }
+  body:has(#content) #content select {
+    margin-bottom: 0;
+  }
+  body:has(#content) #list td {
+    font-size: 16px;
+  }
+  body:has(#content) #list th {
+    font-size: 15px;
+  }
+  body:has(#content) #list article {
+    padding: 18px 0;
+  }
+  @media (max-width: 1110px) {
+    body.signed[data-page="trader"] .folio {
+      grid-template-columns: 37% 1fr;
+      padding: 22px;
+      gap: 14px;
+    }
+    body.signed #hall table tr > td {
+      font-size: 14px;
+    }
+    body.signed #hall .seat > small {
+      font-size: 12px;
+    }
+    body.signed #hall .seats {
+      width: 100%;
+      gap: 6px;
+    }
+    body.signed #hall .seat .plinth {
+      gap: 2px;
+      padding: 5px;
+    }
+    body.signed #hall .seat .titleChip {
+      white-space: nowrap;
+    }
+    body.signed #hall table tr > td .titleChip {
+      margin-left: 3px;
+      padding: 1px 4px;
+      font-size: 12px;
+    }
+  }
+}
+body .shelfPage .nameSlot {
+  border-bottom: 1px solid #182e54;
+}
+body .shelfPage .nameSlot[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #5c9ddc;
+}
+@media (max-width: 959px) {
+  body .shelfPage .nameSlot:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  body .shelfPage .nameSlot:last-child:nth-child(odd) {
+    border-right: 0;
+  }
+  body .folio .trophies {
+    padding-block: 4px;
+  }
+  body .folio .nameSlot .titleChip {
+    font-size: 13px;
+  }
+  body[data-page="invite"] #hall .seat .plinth {
+    padding-inline: 1px;
+  }
+  body[data-page="invite"] .referrals .refStats .exchange {
+    gap: 1px;
+  }
+}
+@media (min-width: 960px) {
+  body.signed #hall table tr > td:last-child {
+    white-space: nowrap;
+  }
+  body.signed[data-page="invite"] #hall table tr > td:last-child small {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 5px;
+  }
+  body.signed #hall .plinth {
+    position: relative;
+  }
+  body.signed #hall .seat .plinth:after {
+    width: 56px;
+    height: 16px;
+    top: -17px;
+    left: calc(50% - 28px);
+  }
+  body.signed #hall .seat .plinth {
+    margin-top: 12px;
+  }
+  body.signed #hall table tr > td {
+    padding-block: 6px !important;
+  }
+  body.signed[data-page="trader"] .folio .arena.shade4 {
+    background-image:
+      linear-gradient(0deg, #051226bd, transparent 56%), url(alpine.webp);
+  }
+  body.signed .folio .folioTop {
+    z-index: 1;
+  }
+  body.signed .hero .portrait {
+    cursor: pointer;
+  }
+  body.signed .passport .sideCover {
+    background-position: center;
+  }
+  body.signed .passport .sideCover:not(.shade4) {
+    background-image: none !important;
+  }
+  body.signed #hall td .rankLink {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+  body.signed #hall .seat .plinth {
+    border-radius: 7px 7px 11px 11px;
+  }
+  body.signed #hall .seat .plinth:before {
+    position: absolute;
+    content: "";
+    inset: -5px 0 auto 0;
+    height: 7px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--metal), #fff, var(--metal));
+    pointer-events: none;
+  }
+  body.signed .folio .nameSlot:only-child {
+    grid-column: 1/-1;
+  }
+  @media (max-width: 1130px) {
+    body.signed[data-page="invite"] #hall table tr > td:last-child small {
+      display: block;
+    }
+    body.signed[data-page="invite"] #hall td:nth-child(2) .titleChip {
+      display: flex;
+    }
+  }
+}
