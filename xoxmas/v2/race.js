@@ -262,15 +262,15 @@ function particles(kind, count) {
   );
 }
 function chip(i) {
-  if (i === 1) return rookie();
-  if (i === 6) return `<span class="regalia"><span>交易王者</span></span>`;
-  return `<span class="titleChip fx${i}">${i === 5 ? particles("snow", 11) : ""}<span>${honors[i][0]}</span></span>`;
+  if (!i) return honors[0][0];
+  const animated = [5,6,8,9,11,12,13,16,17,18].includes(i);
+  return `<span class="engraved plate${i}" style="--face:url(plate-${i}.svg)">${animated ? '<i aria-hidden="true"></i>' : ''}<span>${honors[i][0]}</span></span>`;
 }
 function launchButton() {
   return btn("upgrade", "升級 VIP " + (level + 1), "levelAction");
 }
 function rookie() {
-  return '<span class="rookieTag">菜鳥交易員</span>';
+  return chip(1);
 }
 function firstGift() {
   return `<section class="giftTrack">
@@ -581,14 +581,14 @@ function traderPage(d) {
  <div class="duo">${stat("合資格交易量 · USDT", d.volume)}${stat("總回報率", d.roi)}</div>
  <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("VIP衝刺", d.trade)}${stat("邀請衝刺", d.invite)}</div></div>
  <div class="caseHead"><h2>稱號收藏 <small>${set.length}</small></h2>${mine ? btn("titles", "精選展示 ›", "link") : set.length > 6 ? "<small>左右滑動</small>" : ""}</div>
- <div class="trophies">${Array.from(
+ <div class="trophies gallery44">${Array.from(
    { length: Math.ceil(set.length / 6) },
    (_, j) =>
-     `<div class="shelfPage">${set
+     `<div class="shelfPage rack44">${set
        .slice(j * 6, j * 6 + 6)
        .map(
          (i) =>
-           `<button class="nameSlot" data-pinned="${mine && !!demo.featured?.includes(i)}" data-emblem="${i}" aria-pressed="${active === i}">${chip(i)}</button>`,
+           `<button class="displayPiece" data-pinned="${mine && !!demo.featured?.includes(i)}" data-emblem="${i}" aria-pressed="${active === i}">${chip(i)}</button>`,
        )
        .join("")}</div>`,
  ).join("")}</div>
@@ -650,22 +650,26 @@ function showCondition(el) {
           : d?.mine
             ? "待同步"
             : "2026-12-28");
-  tip.innerHTML = `<b>${honors[i][0]}</b><br>${tips[i] || honors[i][1] + " 解鎖"}<br>XOXMAS 26–27 · 取得日期 ${date}（示例）`;
+  tip.innerHTML = `${chip(i)}<div>${tips[i] || honors[i][1]}</div><small>取得日期 ${date}（示例）</small>`;
+
   document.body.append(tip);
-  const rect = el.getBoundingClientRect(),
-    wrap = $("main").getBoundingClientRect();
-  tip.style.left =
-    Math.max(
-      wrap.left + 4,
-      Math.min(
-        wrap.right - tip.offsetWidth - 4,
-        rect.x + rect.width / 2 - tip.offsetWidth / 2,
-      ),
-    ) + "px";
-  tip.style.top =
-    (rect.y < tip.offsetHeight + 10
-      ? rect.bottom + 4
-      : rect.top - tip.offsetHeight - 6) + "px";
+  requestAnimationFrame(() => {
+    if (!tip.isConnected) return;
+    const rect = el.getBoundingClientRect(),
+      wrap = $("main").getBoundingClientRect();
+    tip.style.left =
+      Math.max(
+        wrap.left + 4,
+        Math.min(
+          wrap.right - tip.offsetWidth - 4,
+          rect.x + rect.width / 2 - tip.offsetWidth / 2,
+        ),
+      ) + "px";
+    tip.style.top =
+      (rect.y < tip.offsetHeight + 10
+        ? rect.bottom + 4
+        : rect.top - tip.offsetHeight - 6) + "px";
+  });
 }
 document.addEventListener("pointerover", (e) => {
   const el = e.target.closest("[data-emblem]");
@@ -740,7 +744,7 @@ function hall() {
         gift = invitePrize(r),
         title = awardsFor(inv, r)[0];
       return `<div role="row" class="contestRow ${mine ? "isSelf" : ""}">
- <div role="cell">${r}${drift(r)}</div><div role="cell" class="who"><span><b>VIP ${mine ? level : t.vip}</b> ${rankLink(r, (mine ? "我 · " : "") + name)}</span><small class="rankReward fx${title}">${honors[title][0]}</small></div>
+ <div role="cell">${r}${drift(r)}</div><div role="cell" class="who"><span><b>VIP ${mine ? level : t.vip}</b> ${rankLink(r, (mine ? "我 · " : "") + name)}</span><small class="rankRibbon">${chip(title)}</small></div>
  <div role="cell">${inv ? (mine ? points() : scores[r - 1]) + " 分" : volume}</div>
  <div role="cell" class="est">${inv ? `<button class="peek" data-preview="${gift.index}">${gift.label}</button><small>佣金 ${gift.rate}</small>` : t.amount}</div></div>`;
     })

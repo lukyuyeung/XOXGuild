@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="150" viewBox="0 0 640 150" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#030815"/><stop offset=".75" stop-color="#132237"/><stop offset="1" stop-color="#030714"/></linearGradient>
+<radialGradient id="light" cy="0" r=".9"><stop stop-color="#d0ebff" stop-opacity=".56"/><stop offset=".55" stop-color="#719fcf" stop-opacity=".18"/><stop offset="1" stop-color="#163458" stop-opacity="0"/></radialGradient>
+<linearGradient id="lip" x2="0" y2="1"><stop stop-color="#788fa8"/><stop offset=".17" stop-color="#b1c4d8"/><stop offset=".21" stop-color="#26374b"/><stop offset=".9" stop-color="#07101c"/><stop offset="1" stop-color="#344565"/></linearGradient>
+<linearGradient id="bar"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<g id="spot"><ellipse rx="142" ry="148" cy="7" fill="url(#light)"/><rect x="-72" y="6" width="144" height="2" fill="url(#bar)"/><ellipse cy="111" rx="81" ry="10" fill="#020715" opacity=".78"/><path d="M-79 108H79L91 117H-91Z" fill="#425775"/><rect x="-91" y="117" width="182" height="7" fill="url(#lip)"/><path d="M-70 114H70" stroke="url(#bar)" stroke-width="2"/></g>
+</defs>
+<rect width="640" height="150" fill="url(#wall)"/>
+<path fill="#16273d" d="M0 96H640V138H0Z"/>
+<g transform="translate(320 0) scale(1.85 1)"><use href="#spot"/></g>
+<path d="M0 3H640M0 138H640" stroke="url(#lip)" stroke-width="6"/>
+<path d="M0 140H640" stroke="url(#bar)" opacity=".6"/>
+</svg>

@@ -174,7 +174,7 @@ body.signed .folio .arena.shade4 {
 #hall .labels > div:nth-child(2) {
   text-align: left;
 }
-#hall .who span {
+#hall .who > span {
   display: flex;
   align-items: center;
   gap: 5px;

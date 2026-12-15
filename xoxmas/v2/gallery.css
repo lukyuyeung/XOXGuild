@@ -1,0 +1,107 @@
+body .engraved{
+ display:inline-grid;position:relative;isolation:isolate;place-items:center;
+ background:var(--face) center/100% 100% no-repeat;vertical-align:middle;
+ padding:0 1.15em;height:2.48em;min-width:7.7em;white-space:nowrap;
+ color:#f4f9ff;filter:drop-shadow(0 2px 2px #01091b55);
+ font-size:12px;line-height:1;letter-spacing:0;font-weight:700;text-shadow:0 1px 2px #020813
+}
+body .engraved>span{font:inherit;color:inherit;letter-spacing:inherit}
+body .engraved:is(.plate6,.plate11,.plate4,.plate16){color:#ffeaa8}
+body .engraved:is(.plate9,.plate13){color:#ffdbbe}
+body .engraved:is(.plate5,.plate15){color:#ddfff1}
+.engraved i,.engraved i:after{position:absolute;inset:0;pointer-events:none}
+.engraved i{mask:var(--face) center/100% 100%;background:linear-gradient(115deg,transparent 37%,#fff9 49%,transparent 57%) 135% 0/360% 100%;animation:gleam44 6s ease-in-out infinite;z-index:-1}
+.engraved i:after{content:"";background:radial-gradient(ellipse closest-side,#fff,transparent);width:28%;height:18%;left:10%;top:10%}
+.engraved:has(i):after,.engraved:has(i):before{
+ content:"";position:absolute;right:10%;top:0;width:1em;height:1.05em;background:#fff;
+ clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:spark44 4.7s infinite both
+}
+.engraved:has(i):before{left:9%;top:58%;animation-delay:-2.3s}
+.plate9 i,.plate13 i{animation-delay:-2s}
+.plate8 i,.plate12 i{animation-delay:-1s}
+.plate5 i{animation-duration:8s}
+@keyframes gleam44{0%,54%{background-position:135% 0}85%,100%{background-position:-35% 0}}
+@keyframes spark44{0%,50%,80%,100%{transform:scale(0)}64%{transform:scale(1)}}
+body.signed .folio .trophies.gallery44{
+ background:#08101e;border:1px solid #536982;box-shadow:inset 0 0 0 2px #080e1b,0 4px 14px #0003;
+ border-radius:13px;scroll-snap-type:x mandatory;align-items:stretch;max-height:none;height:auto;
+}
+body.signed .folio .gallery44 .rack44{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--shelf);
+ min-width:100%;padding:0;gap:0;scroll-snap-align:start;--shelf:clamp(68px,8.8dvh,89px);
+ background:url(showcase.svg) 0 0/100% var(--shelf) repeat-y
+}
+body.signed .rack44 button.displayPiece{
+ display:flex;position:relative;align-items:center;justify-content:center;border:0;box-shadow:none;
+ min-width:0;min-height:0;background:transparent;overflow:visible;padding:0 0 4%;border-radius:8px
+}
+body.signed .rack44 .displayPiece .engraved{
+ font-size:clamp(11px,2.93vw,14px);width:100%;min-width:0;height:3.05em;padding:0;
+ transition:transform .2s ease;filter:drop-shadow(0 5px 5px #0009)
+}
+.gallery44 .displayPiece:is(:hover,:focus-visible) .engraved{transform:translateY(-3px)}
+.gallery44 .displayPiece[aria-pressed=true]:after{
+ position:absolute;content:"";bottom:20%;left:14%;width:72%;height:2px;background:linear-gradient(90deg,transparent,#73ccff,white,#73ccff,transparent);box-shadow:0 0 8px #269dff
+}
+body.signed .folio .caseHead{align-items:center;padding:0 2px;margin-bottom:6px}
+body.signed .folio .caseHead h2{font-size:17px}
+body.signed .folio .caseHead small{font-size:13px}
+body.signed .folio .titlePlate{background:none;border:none;padding:0}
+body.signed .folio .titlePlate .engraved{font-size:15px}
+body #conditionTip{padding:13px 16px;text-align:center;border:1px solid #506783;background:#0a172afc;color:#e6f0ff;border-radius:14px;font-size:14px;line-height:1.6;box-shadow:0 10px 30px #03091466}
+body #conditionTip small{color:#bacada}
+body #conditionTip .engraved{font-size:15px;margin-bottom:6px}
+body #hall .rankRibbon{display:inline-flex;padding:0;border:0;margin:0;background:none;align-items:center}
+body #hall .rankRibbon .engraved{font-size:11px;height:2.25em;min-width:7.5em}
+body #hall .podTitle .engraved{font-size:13px}
+body #honorPane .honorList button{padding:5px;background:none;border:1px solid transparent}
+body #honorPane .honorList button[aria-pressed=true]{border-color:#548fea;background:#438eff18}
+body #honorPane .honorList .engraved{font-size:13px}
+body .wear .engraved{font-size:12px}
+body .mainHonor{min-height:38px}
+@media(max-width:959px){
+ body #hall .podTitle .engraved{font-size:clamp(10px,2.9vw,13px);height:2.72em}
+ body #hall .rankRibbon .engraved{min-width:0;font-size:clamp(10px,2.78vw,12px);padding-inline:.95em}
+ body #hall .who:has(.rankRibbon){flex-wrap:wrap;row-gap:0}
+ body .wear .engraved,body .bonusLine .engraved{font-size:11px}
+ body.signed .folio .titlePlate .engraved{font-size:13px}
+}
+@media(max-width:370px){
+ body.signed .rack44 .displayPiece .engraved{font-size:10px}
+ body #hall .podTitle .engraved{padding-inline:.86em}
+}
+@media(prefers-reduced-motion:reduce){
+ .engraved i,.engraved:has(i):before,.engraved:has(i):after{animation:none!important}
+}
+body #hall .who .rankRibbon .engraved{display:inline-grid;place-items:center}
+body #hall .who .rankRibbon .engraved span{display:inline;line-height:1}
+body.signed .rack44 button.displayPiece .engraved{width:96%}
+body.signed .rack44 button.displayPiece:only-child{grid-column:2}
+html:lang(en) body.signed .numbers small,html:lang(en) body.signed .refStats small{font-size:13px;line-height:1.4}
+html:lang(en) body.signed .numbers strong{letter-spacing:-.035em}
+html:lang(en) body.signed nav a{font-weight:600!important}
+html:lang(en) body.signed nav a[aria-current]{font-weight:750!important}
+html:lang(en) body.signed .score .qualify>div{padding-inline:3px}
+html:lang(en) body.signed .score .qualify span{line-height:1.2}
+html:lang(en) body.signed .festive strong small{font-size:14px;letter-spacing:normal}
+html:lang(en) body.signed .grid .festive strong{gap:6px}
+html:lang(en) body.signed .grid .festive.invites strong small{display:inline-block;max-width:8em;white-space:normal;text-align:left;line-height:1.08}
+@media(max-width:959px){
+ body[data-page=trade] #hall .contestRow .who{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px;padding-right:5px}
+ body[data-page=trade] #hall .contestRow .who>span{max-width:100%}
+ body[data-page=trade] #hall .contestRow .who small.rankRibbon{display:flex}
+ body[data-page=trade] #hall .contestRow .who .rankRibbon .engraved{padding-inline:1em;min-width:7.25em}
+ body.signed #hall .contestRow .who button.rankLink{white-space:nowrap;text-overflow:ellipsis}
+ html:lang(en) body.signed .grid .festive.invites strong small{max-width:6.8em;font-size:13px}
+ html:lang(en) body.signed .grid .festive.invites strong{display:flex;align-items:center}
+ html:lang(en) body.signed .score .qualify span{font-size:clamp(11px,3vw,13px)}
+}
+@media(max-width:374px){
+ body[data-page=trade] #hall .contestRow .who{display:block}
+ body[data-page=trade] #hall .contestRow .who>span{flex-direction:row;gap:4px}
+ html:lang(en) body.signed .score .qualify span{white-space:normal}
+}
+body.signed .folio .gallery44 .rack44:has(>button:only-child){background-image:url(showcase-one.svg);grid-template-columns:1fr}
+body.signed .gallery44 .rack44 button.displayPiece:only-child{grid-column:1;padding:0 0 4px}
+body.signed .gallery44 .rack44 button.displayPiece:only-child .engraved{width:51%;font-size:15px}
+html:lang(en) body.signed .rack44 button.displayPiece:is([data-emblem="3"],[data-emblem="17"]) .engraved{font-size:clamp(9px,2.57vw,13px)}

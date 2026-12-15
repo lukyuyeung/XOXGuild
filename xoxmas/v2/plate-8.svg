@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 72" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="rim" x2=".06" y2="1"><stop stop-color="#fff"/><stop offset=".19" stop-color="#d4edff"/><stop offset=".43" stop-color="#fff"/><stop offset=".55" stop-color="#4b678a"/><stop offset=".86" stop-color="#d4edff"/><stop offset="1" stop-color="#4b678a"/></linearGradient>
+ <linearGradient id="facet" x2=".04" y2="1"><stop stop-color="#d4edff"/><stop offset=".18" stop-color="#4b678a"/><stop offset=".64" stop-color="#0a1425"/><stop offset="1" stop-color="#4b678a"/></linearGradient>
+ <linearGradient id="glaze"><stop stop-color="#4b678a"/><stop offset=".36" stop-color="#020917" stop-opacity=".44"/><stop offset=".75" stop-color="#030a14" stop-opacity=".28"/><stop offset="1" stop-color="#4b678a"/></linearGradient>
+ <path id="body" d="M8 36 24 10H82L90 6H190L198 10H256L272 36 256 62H198L190 66H90L82 62H24Z"/>
+</defs>
+<use href="#body" fill="url(#rim)" stroke="#070f1c" stroke-width="2"/>
+<g transform="translate(5.6 3.96) scale(.96 .89)"><use href="#body" fill="url(#facet)" stroke="#030c17" stroke-width="1.5"/><use href="#body" fill="url(#glaze)" opacity=".64"/></g>
+<path d="M48 15H232M48 57H232" stroke="#d4edff" opacity=".45"/>
+<g id="end"><path d="M3 12 31 25 38 36 28 33 36 45 20 42 26 52 13 46Z" fill="url(#rim)" stroke="#150f20" stroke-width="1.5"/><path d="M9 21 27 29 17 29 25 37 13 32Z" fill="#4b678a"/></g><use href="#end" transform="translate(280 0) scale(-1 1)"/><path d="M100 9 123 5 140 2 157 5 180 9 153 9 140 15 127 9Z" fill="url(#rim)"/><path d="M140 4 147 8 140 12 133 8Z" fill="url(#facet)"/>
+</svg>

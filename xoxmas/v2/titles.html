@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XOXMAS · Title collection</title>
+<script src="locale.js?v=44"></script>
+<link rel="stylesheet" href="locale.css?v=44">
+<link rel="stylesheet" href="gallery.css?v=44">
+<style>
+*{box-sizing:border-box}body{min-height:100vh;margin:auto;max-width:1024px;padding:24px clamp(12px,3vw,34px) 38px;background:radial-gradient(ellipse at top,#102542,transparent 64%),#070e1a;color:#f1f5ff;font-family:Manrope,sans-serif}
+header,section{display:flex;align-items:center;justify-content:space-between}header img{width:132px}h1{font-size:clamp(24px,4vw,34px);margin:28px 0 0}h2{font-size:17px;margin:24px 0 10px}small{color:#a6bada;font-size:14px}
+article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--h);--h:clamp(76px,14.6vw,124px);background:url(showcase.svg) center top/100% var(--h) repeat-y;border-radius:12px;overflow:hidden;border:1px solid #49627e}
+article>div{display:grid;place-items:center;padding-bottom:5%;min-width:0}
+body article .engraved{width:95%;font-size:clamp(10px,2.84vw,20px);height:3em;padding:0;min-width:0}
+body:lang(en) article .engraved{font-size:clamp(9px,2.6vw,18px)}
+body main{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+main>div:first-child{grid-column:1/-1}
+main>div:first-child .engraved{max-width:242px}
+@media(max-width:800px){body main{display:block}}
+@media(min-width:801px){body main>div:not(:first-child) article{--h:90px}body main>div:not(:first-child) .engraved{font-size:clamp(12px,1.53vw,15px)}}
+</style>
+</head>
+<body>
+<header><img src="fast-logo.webp" alt="XOXMAS"><button class="languageButton" type="button">EN</button></header>
+<section><h1>稱號收藏</h1><small>2026 / 27</small></section>
+<main></main>
+<script>
+const names=['','菜鳥交易員','星際領航員','極光先鋒','巔峰交易員','XOXMAS 聖誕星','交易王者','百強交易員','銀穹交易師','赤曜交易師','千強先鋒','邀請王者','銀翼召集者','星火召集者','人脈領航員','連結先鋒','日冕統領','星海主宰','永恆星尊'];
+const groups=[['VIP',[1,2,3,16,17,18]],['VIP 升級衝刺',[6,8,9,4,7,10]],['好友邀請衝刺 · XOXMAS',[11,12,13,14,15,5]]];
+document.querySelector('main').innerHTML=groups.map(([group,items])=>`<div><h2>${group}</h2><article>${items.map(i=>`<div><span class="engraved plate${i}" style="--face:url(plate-${i}.svg)">${[5,6,8,9,11,12,13,16,17,18].includes(i)?'<i aria-hidden="true"></i>':''}<span>${names[i]}</span></span></div>`).join('')}</article></div>`).join('');
+</script>
+</body>
+</html>

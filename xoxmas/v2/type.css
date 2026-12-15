@@ -86,7 +86,7 @@ html[data-mode="light"] body[data-page="trade"] #hall .contestRow .who small {
     align-items: center;
     gap: 4px;
   }
-  body[data-page="trade"] #hall .contestRow .who span {
+  body[data-page="trade"] #hall .contestRow .who > span {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
@@ -226,7 +226,7 @@ body.signed #hall .contestRow .who small {
   line-height: 1.2;
 }
 @media (max-width: 959px) {
-  body[data-page="trade"] #hall .contestRow .who span {
+  body[data-page="trade"] #hall .contestRow .who > span {
     flex: 0 1 54%;
   }
   body[data-page="trade"] #hall .contestRow .who small {
