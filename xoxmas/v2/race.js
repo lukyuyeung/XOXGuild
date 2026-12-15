@@ -259,10 +259,8 @@ function chip(i) {
   if (i === 6) return `<span class="regalia"><span>交易王者</span></span>`;
   return `<span class="titleChip fx${i}">${i === 5 ? particles("snow", 11) : ""}<span>${honors[i][0]}</span></span>`;
 }
-const riseIcon =
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M4 19l8-7 8 7"/></svg>';
 function launchButton() {
-  return btn("upgrade", riseIcon + "升級 VIP " + (level + 1), "levelAction");
+  return btn("upgrade", "升級 VIP " + (level + 1), "levelAction");
 }
 function rookie() {
   return '<span class="rookieTag">菜鳥交易員</span>';
@@ -273,7 +271,7 @@ function firstGift() {
  <button class="giftDetail" data-do="box0" aria-label="查看先鋒盲盒獎品"><img src="poster.webp" alt=""><small>VIP ${level + 1}　·　升級禮遇</small>
  <strong>先鋒盲盒 × 1　<span>›</span></strong></button>
  <div class="bonusLine">${level === 0 ? "新稱號 " + rookie() : "合約手續費永久減免"}</div>
- ${ready ? '<b class="xpDone">✓ 已達標</b>' : btn("practice", "模擬成交", "fillAction")}</section>`;
+ ${ready ? '<b class="xpDone">已達標</b>' : btn("practice", "模擬成交", "fillAction")}</section>`;
 }
 function showLevelPoster(prize) {
   const next = prize.level,
@@ -284,35 +282,125 @@ function showLevelPoster(prize) {
   const panel = document.createElement("dialog");
   panel.id = "levelPoster";
   panel.setAttribute("aria-labelledby", "levelHeading");
-  panel.innerHTML = `<div class="promotionHero">${particles("snow", 22)}
- <small>XOXMAS　 /　 LEVEL UP</small>
- <h2 id="levelHeading">VIP ${next}</h2>
- <p>升級成功　·　永久保級</p>
- <img class="levelShield" src="gift-art-0.webp" alt=""></div>
- <div class="promotionBody"><h3>已獲得的獎勵</h3>
- <div class="prizeList">
- <div><img src="${box ? "vip-" + box + ".webp" : "poster.webp"}" alt=""><span><small>升級禮物</small><strong>${gift}</strong></span><b>× 1</b></div>
- ${titleForVIP[next] ? `<div><img src="${crestFile(unlockedTier(next))}" alt=""><span><small>新稱號</small>${next === 1 ? rookie() : `<strong>${titleForVIP[next]}</strong>`}</span><b>${next === 1 ? "已佩戴" : "已解鎖"}</b></div>` : ""}
- ${metal > 0 ? `<div><img src="border${metal}.svg" alt=""><span><small>${metals[metal]}系列</small><strong>封面、頭像框、分享框</strong></span></div>` : ""}
- </div>
- <div class="feeDelta"><b>合約費率</b><span>VIP ${old}</span><b>VIP ${next}</b>
- ${["Maker", "Taker"].map((name, i) => `<span>${name}</span><span>${feeTable[old][i + 1]}</span><strong>${feeTable[next][i + 1]}</strong>`).join("")}</div>
- <button id="open-now">立即開啟${gift}　›</button>
+  panel.innerHTML = `<div class="unbox">
+ <div class="unboxArt">${particles("snow", 18)}<img src="gift-art-0.webp" alt="">
+ <div><small>XOXMAS　/　LEVEL UP</small>
+ <h2 id="levelHeading"><span>VIP ${old}</span><svg viewBox="0 0 48 18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M1 9h44M37 2l8 7-8 7" fill="none"/></svg>VIP ${next}</h2>
+ <span>升級成功，永久保留優惠費率</span></div></div>
+ <div class="awardRows">
+ <div class="newGift"><img src="${box ? "vip-" + box + ".webp" : "poster.webp"}" alt=""><div><small>升級禮物</small><b>${gift}</b></div><b>× 1</b></div>
+ ${titleForVIP[next] ? `<div><span>新稱號</span>${next === 1 ? rookie() : `<b>${titleForVIP[next]}</b>`}<small>${next === 1 ? "已佩戴" : "已解鎖"}</small></div>` : ""}
+ ${metal > 0 ? `<div><span>${metals[metal]}系列</span><b>封面、頭像框及分享框</b></div>` : ""}
+ <div class="feeGrid"><b>合約費率</b><span>VIP ${old}</span><b>VIP ${next}</b>
+ ${["Maker", "Taker"].map((label, i) => `<span>${label}</span><span>${feeTable[old][i + 1]}</span><b>${feeTable[next][i + 1]}</b>`).join("")}</div></div>
+ <button id="open-now">立即開啟${gift}</button>
  <small class="stashNote">開獎後，請到獎品倉庫確認領取</small></div>`;
   document.body.append(panel);
   panel.oncancel = (e) => e.preventDefault();
-  panel.querySelector("button").onclick = (e) => {
+  const atlas = new Image();
+  atlas.src = "idle-atlas.webp";
+  panel.querySelector("button").onclick = () => {
     const current = rewardState.read().pending;
     if (!current || current.id !== prize.id) {
       location.reload();
       return;
     }
-    e.currentTarget.disabled = true;
-    e.currentTarget.textContent = "正在準備盲盒…";
     rewardState.set(current, "opened");
-    location.replace("reveal.html?v=34");
+    openReward(panel, current, atlas, gift);
   };
   panel.showModal();
+  if (prize.stage !== "upgrade") panel.querySelector("button").click();
+}
+function openReward(panel, prize, atlas, gift) {
+  panel.className = "drawing";
+  panel.innerHTML = `<div class="waitingBox"><div><small>XOXMAS</small><h2>${gift}</h2><canvas width="192" height="192" aria-hidden="true"></canvas><p aria-live="polite">正在準備開獎…</p><button hidden>直接揭曉</button></div></div>`;
+  const canvas = panel.querySelector("canvas"),
+    ctx = canvas.getContext("2d"),
+    skip = panel.querySelector("button"),
+    status = panel.querySelector("p");
+  let raf,
+    settled = false,
+    last = -1;
+  const start = performance.now(),
+    still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function flow(now) {
+    if (settled) return;
+    const i = Math.floor((now - start) * 0.024) % 48;
+    if (!still && ctx && atlas.naturalWidth && i !== last) {
+      last = i;
+      ctx.clearRect(0, 0, 192, 192);
+      ctx.drawImage(
+        atlas,
+        (i % 8) * 192,
+        Math.floor(i / 8) * 192,
+        192,
+        192,
+        0,
+        0,
+        192,
+        192,
+      );
+      canvas.style.backgroundImage = "none";
+    }
+    raf = requestAnimationFrame(flow);
+  }
+  flow(start);
+  const frame = document.createElement("iframe");
+  frame.title = "盲盒開獎";
+  frame.setAttribute("inert", "");
+  frame.src = "reveal.html?v=35&embedded=1";
+  const slow = setTimeout(() => {
+    skip.hidden = false;
+    status.textContent = "載入時間較長，可直接查看同一份獎品";
+  }, 3200);
+  function stop() {
+    settled = true;
+    clearTimeout(slow);
+    cancelAnimationFrame(raf);
+  }
+  skip.onclick = () => {
+    const current = rewardState.read().pending;
+    if (current?.id !== prize.id) return location.reload();
+    stop();
+    window.removeEventListener("message", receive);
+    frame.remove();
+    const win = vipPrize(prize.level, prize.amount);
+    rewardState.set(current, "revealed");
+    rewardState.stash(current);
+    panel.querySelector(".waitingBox").innerHTML =
+      `<div><small>${gift}　·　${win.rank}</small><img src="${win.pic}" alt=""><h2>${win.description}</h2><p>參考價值 ${win.amount} USD</p><button>前往獎品倉庫</button></div>`;
+    panel.querySelector("button").onclick = () => {
+      rewardState.collect(current);
+      location.replace("race.html?vault=1#profile");
+    };
+  };
+  function receive(e) {
+    if (
+      e.origin !== location.origin ||
+      e.source !== frame.contentWindow ||
+      e.data?.id !== prize.id
+    )
+      return;
+    if (e.data.type === "ready" && !settled) {
+      stop();
+      panel.querySelector(".waitingBox").remove();
+      frame.removeAttribute("inert");
+      frame.className = "awake";
+      frame.focus();
+    }
+    if (e.data.type === "vault" || e.data.type === "share") {
+      window.removeEventListener("message", receive);
+      location.replace(
+        "race.html?" +
+          (e.data.type === "vault"
+            ? "vault=1"
+            : "prize=" + encodeURIComponent(prize.id)) +
+          "#profile",
+      );
+    }
+  }
+  window.addEventListener("message", receive);
+  panel.append(frame);
 }
 function player() {
   const goal = target;
@@ -1324,7 +1412,7 @@ render();
 const waiting = rewardState.read().pending;
 if (
   demo.auth &&
-  waiting?.stage === "upgrade" &&
+  waiting &&
   waiting.level &&
   waiting.origin !== "preview" &&
   waiting.owner === owner()

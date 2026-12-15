@@ -56,6 +56,9 @@ const PI = Math.PI,
   mix = (a, b, p) => a + (b - a) * p;
 let reward = rewardState.read().pending;
 const opts = new URLSearchParams(location.search);
+const embedded = opts.get("embedded") === "1" && window.parent !== window;
+const notifyParent = (type) =>
+  window.parent.postMessage({ type, id: reward.id }, location.origin);
 const requested = opts.get("box");
 const requestedIndex =
   requested === "bronze"
@@ -102,6 +105,10 @@ const floor = pool?.minimum ?? (physical ? 1 : 3);
 const grade = pool?.grade ?? 1;
 const aura = Aura.attach($(".stage"), grade);
 const idleAura = Aura.attach($(".orbit"), grade);
+atlas.onerror = () => {
+  atlas.onerror = null;
+  atlas.src = "idle-atlas.webp";
+};
 atlas.src = pool ? "charge-" + grade + ".webp" : "core.webp";
 app.classList.toggle("physical", physical);
 if (physical) {
@@ -517,6 +524,7 @@ press.onclick = (e) => {
 };
 $("#return").onclick = (e) => {
   e.preventDefault();
+  if (embedded) return notifyParent("vault");
   location.replace(e.currentTarget.href);
 };
 function collect() {
@@ -537,9 +545,11 @@ function collect() {
     share.textContent = "分享獎品 ↗";
     share.id = "prizeShare";
     share.onclick = () =>
-      location.replace(
-        "race.html?prize=" + encodeURIComponent(reward.id) + "#profile",
-      );
+      embedded
+        ? notifyParent("share")
+        : location.replace(
+            "race.html?prize=" + encodeURIComponent(reward.id) + "#profile",
+          );
     $("#return").after(share);
     $("#return").href = "race.html?vault=1#profile";
     $("#return").textContent = "前往獎品倉庫";
@@ -903,3 +913,7 @@ boot();
 anim = requestAnimationFrame(tick);
 
 document.getElementById("boxLoading")?.remove();
+if (embedded)
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => notifyParent("ready")),
+  );

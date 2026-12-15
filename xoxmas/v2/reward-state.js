@@ -69,12 +69,7 @@ const rewardState = (() => {
     )
       return;
     const r = read().pending;
-    if (
-      location.pathname.endsWith("race.html") &&
-      r?.stage === "upgrade" &&
-      r.level
-    )
-      return;
+    if (location.pathname.endsWith("race.html") && r && r.level) return;
     if (
       r &&
       r.origin !== "preview" &&
