@@ -108,7 +108,7 @@ function shareCard(
     c.font =
       "bold " +
       s +
-      "px XOXInter, Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
+      "px Manrope, Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
     c.fillText(t===demo.name || t===draft?.name || String(t).startsWith(demo.name+"   ·") ? t : xoxText(t), x, y, max);
   }
   function draw() {
@@ -299,7 +299,7 @@ function shareCard(
         c.font =
           "bold " +
           size +
-          "px XOXInter, Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
+          "px Manrope, Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
         words(
           v,
           56,

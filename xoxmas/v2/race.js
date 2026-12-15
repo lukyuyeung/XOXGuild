@@ -787,7 +787,7 @@ function trade() {
   <div class="numbers"><div><small>我的排名</small><strong>${rank}</strong></div><div><small>預估獎金</small><strong>${earned}</strong></div></div>
 <div class="qualify">${checks.map(([num, min, label]) => `<div><span><i class="${num >= min ? "pass" : "fail"}" aria-label="${num >= min ? "已達標" : "未達標"}">${icon(num >= min ? "check" : "close")}</i>${label}</span><b>${fmt(num)} / ${fmt(min)}</b></div>`).join("")}</div>
  ${inRank ? `<div class="chase"><span>距第 17 名差 ${fmt(members[16].volume - members[17].volume)} USDT</span>${btn("rankShare", actionArt("share")+"分享排名", "rankShare")}</div>` : ""}</section>
- <button class="festive" data-do="awards">${particles("snow", 28)}<span>VIP 升級衝刺獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="fast-tree.webp"><img class="present" alt="" src="fast-gift-4.webp"></button>
+ <button class="festive" data-do="awards">${particles("snow", 28)}<span>VIP 升級衝刺獎池　·　計算方式 ›</span><strong><b class="poolAmount">${fmt(seasonPool)}</b> <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="fast-tree.webp"><img class="present" alt="" src="fast-gift-4.webp"></button>
  ${portal()}`;
 }
 let referralCode = demo.uid
@@ -1008,6 +1008,21 @@ function switchAccount(data) {
   scrollTo(0, 0);
   restoreDraw();
 }
+// Animate the last five units of the confirmed pool, never extrapolate its value.
+function revealPool(el) {
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const start = performance.now();
+  const steps = Math.min(5,seasonPool);
+  function tick(now) {
+    if (!el.isConnected) return;
+    const delta = Math.min(steps,Math.floor((now-start)/300));
+    const amount=fmt(seasonPool-steps+delta);
+    if(el.textContent!==amount) el.textContent=amount;
+    if(delta<steps) requestAnimationFrame(tick);
+  }
+  tick(start);
+}
+
 function render() {
   calculate();
   members = roster();
@@ -1046,6 +1061,7 @@ function render() {
   $("main").innerHTML = demo.auth
     ? `<div class="grid">${{ profile, vip, trade, invite }[page]()}</div>`
     : guest();
+  revealPool($(".poolAmount"));
   if (!demo.auth) {
     const entry = $("#entryPoster");
     entry.showModal();
