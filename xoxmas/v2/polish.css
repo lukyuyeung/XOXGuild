@@ -123,7 +123,7 @@ body.signed main .locker button.accelerate {
   z-index: -1;
 }
 .accelerate:before {
-  background: url(summit.svg) right center/36% auto no-repeat;
+  background: url(ascent.svg) right center/36% auto no-repeat;
   animation: rise 5s ease-in-out infinite;
 }
 .accelerate:after {
@@ -316,7 +316,7 @@ body.signed main .locker button.accelerate {
   box-shadow: inset 0 1px #fff3;
 }
 body .accelerate:before {
-  background-size: auto 94%;
+  background-size: auto 100%;
   background-position: right bottom;
   animation: none;
 }
@@ -399,7 +399,7 @@ dialog .partner {
   pointer-events: none;
 }
 .partnerHero:before {
-  background: url(summit.svg) right bottom/50% auto no-repeat;
+  background: url(ascent.svg) right bottom/50% auto no-repeat;
 }
 .partnerHero:after {
   background: linear-gradient(
@@ -461,16 +461,20 @@ body dialog .partnerBody > p {
   background: none;
   border-radius: 0;
 }
-.partnerBody svg {
+.partnerBody .partnerArt {
+  width: clamp(44px, 13vw, 58px);
+  height: auto;
+  aspect-ratio: 1;
   flex: none;
-  width: 26px;
-  height: 26px;
-  margin-top: 2px;
-  stroke: #ffdc9e;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  fill: none;
+  align-self: center;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px #02071890);
+}
+@media (prefers-reduced-motion: reduce) {
+  body .accelerate:before,
+  body .partnerHero:before {
+    background-image: url(summit.svg);
+  }
 }
 .partnerBody h4 {
   font-size: 17px;
