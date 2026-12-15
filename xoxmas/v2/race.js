@@ -94,19 +94,22 @@ const available = () => points() - demo.spent;
 function vip() {
   const nextIndex = Math.min(tier(level) + 1, prizes.tiers.length - 1),
     next = prizes.tiers[nextIndex];
-  return `<aside><section class="next">${particles("snow", 14)}<div class="row"><h2>${tier(level) === nextIndex ? "最高檔獎池" : "下一檔獎池"}</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
-<div class="row">${vanguard(nextIndex)}<div><h3>${next.name[0]}</h3><em>VIP ${next.min} 解鎖</em></div>${btn("box" + nextIndex, "預覽", "soft")}</div>
-</section></aside>
-<section class="ladder"><div class="row holidayHead">${particles("snow", 16)}<h2>聖誕升級禮</h2><em>${ready ? "升級解鎖先鋒盲盒" : demo.claimed ? "已開啟" : "1 個待開啟"}</em></div>
+  return `<aside><section class="next passDock">${particles("snow", 14)}
+  ${btn("box" + nextIndex, `${vanguard(nextIndex)}<span><small>VIP ${next.min} 解鎖</small>${next.name[0]} ›</span>`, "dockPrize")}
+  </section></aside>
+<section class="ladder"><div class="row holidayHead">${particles("snow", 16)}<h2>聖誕升級禮</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
 <div class="steps" tabindex="0" aria-label="VIP 1 至 75 級獎勵">${Array.from(
     { length: 75 },
     (_, i) => {
       const l = i + 1,
         t = tier(l),
         n = prizes.tiers[t].name;
-      return `<div class="step ${l === level ? "current" : l < level ? "past" : ""}"><div>VIP <b>${l}</b>${l === level ? "<small>目前</small>" : ""}</div><u></u>
-${btn("box" + t, `${vanguard(t)}<span>${n[0]}<small>${n[1]} ×1</small></span>`, "prize")}
-${ready && l === level + 1 ? btn("upgrade", "升級") : l === level && !demo.claimed ? btn("claim", "開箱") : `<small>${l <= level ? icon("check") + "已開啟" : icon("lock") + "未解鎖"}</small>`}</div>`;
+      const opened = l <= level,
+        state = opened ? "已開啟" : "未解鎖";
+      return `<div class="step ${l === level ? "current" : l < level ? "past" : ""}" ${l === level ? 'aria-current="step"' : ""}>
+<div>VIP <b>${l}</b></div><u></u>
+${btn("box" + t, `${vanguard(t)}<span>${n[0]}</span>`, "prize")}
+${ready && l === level + 1 ? btn("upgrade", "升級") : l === level && !demo.claimed ? btn("claim", "開箱") : `<small class="passStatus" aria-label="${state}" title="${state}">${icon(opened ? "check" : "lock")}</small>`}</div>`;
     },
   ).join("")}</div></section>`;
 }
@@ -364,6 +367,36 @@ function invite() {
  <button class="festive invites" data-do="awards">${particles("snow", 24)}<span>邀請獎勵　·　名次詳情 ›</span><strong>最高 50% <small>永久佣金</small></strong><span>前 20 名再獲排名盲盒</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img alt="" class="present" src="../assets/xoxmas-v10/gift-1.png"></button>
  ${portal()}`;
 }
+function prizeSheet(title, art, subtitle, list, actions = "") {
+  modal(
+    title,
+    `<div class="unbox"><div class="unboxArt">${particles("snow", 18)}${art}<div><small>${subtitle}</small><b>${title}</b><span>每盒隨機獲得一份</span></div></div><ul>${list}</ul>${actions}</div>`,
+  );
+}
+function vipSheet(i) {
+  const tier = prizes.tiers[i],
+    max = (prizes.tiers[i + 1]?.min ?? 71) - 1;
+  const list = [...tier.items]
+    .reverse()
+    .map(([rank, , name, value]) => {
+      const art = name.includes("Logitech Pebble")
+        ? '<img src="product-9.webp" alt=""><img src="product-10.webp" alt="">'
+        : name.includes("Nintendo Switch 2")
+          ? '<img src="product-6.webp" alt="">'
+          : '<img src="../assets/xoxmas-v10/gift-' +
+            ({ 超級頭獎: 4, 驚喜獎: 1, 進階獎: 2, 幸運獎: 0 }[rank] ?? 3) +
+            '.png" alt="">';
+      return `<li><div>${art}</div><span><small>${rank}</small>${nameHTML(name)}</span><b>${nameHTML(value)}</b></li>`;
+    })
+    .join("");
+  prizeSheet(
+    tier.name[0],
+    vanguard(i),
+    `VIP ${tier.min}–${max} · ${tier.xp} XP 起`,
+    list,
+    `<small>金額為參考價值${i === 11 ? " · VIP 71–75 獎品待確認" : ""}</small>`,
+  );
+}
 function previewBox(index, exchange = false) {
   const pool = invitePools[index];
   const images = [
@@ -395,9 +428,12 @@ function previewBox(index, exchange = false) {
           : `<small>需要 ${pool.cost} 分，目前積分不足</small>`) +
         btn("shop", "返回選擇盲盒", "link wide")
       : "";
-  modal(
+  prizeSheet(
     pool.name + "盲盒",
-    `<div class="boxPreview"><div class="prizeStage">${particles("snow", 16)}<img alt="${pool.name}盲盒外觀" src="flow-${pool.grade}.webp"><div><small>XOXMAS ／ ${index ? "邀請獎勵" : "前三名限定"}</small><b>${pool.name}盲盒</b><span>每盒隨機獲得一份獎品</span></div></div><h3>獎品預告</h3><ul>${list}</ul>${actions}</div>`,
+    `<img alt="${pool.name}盲盒外觀" src="flow-${pool.grade}.webp">`,
+    index ? "邀請獎勵" : "邀請榜前三名",
+    list,
+    actions,
   );
 }
 let hold;
@@ -546,15 +582,7 @@ document.addEventListener("click", async (e) => {
   const i = Number(key.match(/\d+/)?.[0] || 0);
   const k = page === "invite" ? page : "trade";
   const box = prizes.boxes[i];
-  if (key.startsWith("box")) {
-    const t = prizes.tiers[i];
-    return modal(
-      t.name[0],
-      `${vanguard(i)}<center>${t.name[1]} · VIP ${t.min}–${(prizes.tiers[i + 1]?.min || 76) - 1}</center>${i === 11 ? "<small>VIP 71–75 適用範圍待確認</small>" : ""}<p>解鎖門檻 ${t.xp} VIP XP</p>` +
-        table(["可獲獎品", "參考價值"], t.items.map(([, , n, v]) => [n, v])) +
-        btn("tiers", "全部檔位", "soft wide"),
-    );
-  }
+  if (key.startsWith("box")) return vipSheet(i);
   if (key === "copyInvite") return copyInvite();
   if (key.startsWith("redeem")) return previewBox(i, true);
   if (key.startsWith("buy") && demo.auth && i && available() >= +box[1]) {
@@ -647,7 +675,7 @@ document.addEventListener("click", async (e) => {
       case "auth":
         demo.auth = true;
         demo.joined = true;
-        if (!["#trade", "#invite"].includes(location.hash))
+        if (!["#trade", "#invite", "#vip"].includes(location.hash))
           location.hash = "profile";
         break;
       case "logout":
