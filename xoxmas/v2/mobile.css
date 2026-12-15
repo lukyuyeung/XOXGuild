@@ -670,12 +670,12 @@ body:has(#player) main .myRanks {
     padding-top: 4px;
   }
   body:has(#player) .steps {
-    height: clamp(75px, calc(100dvh - 680px), 240px);
+    height: clamp(105px, calc(100dvh - 646px), 274px);
   }
 }
 @media (min-height: 831px) {
   body:has(#player) .steps {
-    height: clamp(150px, calc(100dvh - 678px), 320px);
+    height: clamp(190px, calc(100dvh - 634px), 364px);
   }
 }
 @media (max-height: 740px) {
@@ -804,7 +804,7 @@ body:has(#player) main .myRanks {
   }
 }
 body[data-page="vip"]:has(.passport .raise) .steps {
-  height: clamp(71px, calc(100dvh - 690px), 320px);
+  height: clamp(101px, calc(100dvh - 656px), 354px);
 }
 #xpDetails {
   pointer-events: none;

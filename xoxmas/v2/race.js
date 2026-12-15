@@ -451,8 +451,7 @@ function render() {
     .join("");
   $("header button").innerHTML = "規則";
   $("main").innerHTML = demo.auth
-    ? `<div class="grid">${{ profile, vip, trade, invite }[page]()}</div>
-${page !== "vip" ? "" : `<a class="pool-access" href="pools.html?from=${page}#vip-0">預覽獎池　› <small>逐級禮物・盲盒機率</small></a>`}`
+    ? `<div class="grid">${{ profile, vip, trade, invite }[page]()}</div>`
     : guest();
   if (page === "vip" && demo.auth)
     $(".steps").scrollTop =
@@ -552,11 +551,7 @@ document.addEventListener("click", async (e) => {
     return modal(
       t.name[0],
       `${vanguard(i)}<center>${t.name[1]} · VIP ${t.min}–${(prizes.tiers[i + 1]?.min || 76) - 1}</center>${i === 11 ? "<small>VIP 71–75 適用範圍待確認</small>" : ""}<p>解鎖門檻 ${t.xp} VIP XP</p>` +
-        table(
-          ["獎品", "機率"],
-          t.items.map(([, p, n, v]) => [n + " " + v, p]),
-        ) +
-        `<a class="gallery-link" href="pools.html?from=${page}#vip-${i}">完整獎池預覽 ›</a>` +
+        table(["可獲獎品", "參考價值"], t.items.map(([, , n, v]) => [n, v])) +
         btn("tiers", "全部檔位", "soft wide"),
     );
   }
