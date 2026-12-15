@@ -2931,3 +2931,287 @@ dialog:has(.unbox) .row button {
     height: clamp(61px, 7.55dvh, 80px);
   }
 }
+.giftRecap {
+  display: grid;
+}
+.giftRecap button,
+.hall .rankLink {
+  color: inherit;
+  background: none;
+  padding: 0;
+  font: inherit;
+  text-align: inherit;
+  position: relative;
+}
+.giftRecap button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  min-height: clamp(48px, 7.6dvh, 70px);
+  font-size: 18px;
+}
+.giftRecap button + button {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.giftRecap img {
+  width: clamp(40px, 6.2dvh, 57px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.giftRecap span {
+  flex: 1;
+  font-size: 16px;
+}
+.giftRecap small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.giftRead {
+  text-align: center;
+}
+.giftRead img {
+  width: 45%;
+  margin-top: 12px;
+}
+.giftRead p {
+  text-align: left;
+  line-height: 1.7;
+}
+body:has(#player) .gate .limit {
+  padding: 9px;
+  margin: 10px 0;
+}
+.gate .limit b {
+  font-size: 15px;
+}
+body:has(#player) .gate .limit strong {
+  display: block;
+  margin: 4px auto;
+}
+body:has(#player) .gate p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.gate [data-do="signin"] {
+  margin: 0;
+}
+@media (max-height: 750px) {
+  body:has(#player) .gate {
+    padding: 8px;
+    margin: 4px auto;
+  }
+  .gate .limit small,
+  .giftRecap small {
+    font-size: 13px;
+  }
+  body:has(#player) .gate .limit {
+    padding: 4px;
+    margin: 4px 0;
+  }
+  .gate [data-do="signup"] {
+    min-height: 40px;
+    padding: 8px;
+  }
+}
+.hall .rankLink {
+  min-height: 24px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hall .rankLink:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.traderView {
+  text-align: center;
+}
+.traderHero {
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 20px;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #137de5,
+    #042455 68%,
+    #001330
+  );
+  color: white;
+}
+.traderHero .face,
+.traderHero > svg {
+  height: 82px;
+  width: 82px;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #61cfff8f;
+}
+.traderHero h2,
+.traderHero small {
+  color: white;
+}
+.traderHero .regalia {
+  transform: scale(1.2);
+  margin: 7px;
+}
+.playerData {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.playerData b,
+.playerData small {
+  display: block;
+}
+.playerData b {
+  font-size: 20px;
+}
+.collected {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 12px 0;
+}
+.editor .pubOpt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.editor .pubOpt input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: #167aff;
+}
+.vaultHead {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 16px;
+}
+.vaultHead b {
+  color: var(--blue);
+  font-size: 21px;
+}
+.receiptItem {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #217bfb14, transparent);
+  border: 1px solid var(--line);
+  padding: 14px;
+  margin: 10px 0;
+}
+.receiptItem img {
+  mask-image: none;
+  height: 54px;
+  object-fit: contain;
+}
+.receiptItem b {
+  font-size: 17px;
+  margin-top: 3px;
+}
+.receiptItem .journey,
+.receiptItem details,
+.receiptItem .prizeButtons {
+  grid-column: 1/-1;
+}
+.journey {
+  display: flex;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.journey span {
+  flex: 1;
+  text-align: center;
+  border-top: 4px solid var(--line);
+  padding-top: 6px;
+}
+.journey .reached {
+  border-color: #247cff;
+}
+.journey [aria-current] {
+  font-weight: bold;
+  color: var(--blue);
+}
+.receiptItem details {
+  font-size: 14px;
+}
+.receiptItem summary {
+  cursor: pointer;
+}
+.receiptItem .prizeButtons {
+  display: flex;
+  gap: 8px;
+}
+.receiptItem .prizeButtons button {
+  flex: 1;
+  min-height: 40px;
+}
+.sharePanel label[hidden] {
+  display: none !important;
+}
+
+#rankTip {
+  position: fixed;
+  z-index: 500;
+  pointer-events: none;
+  padding: 8px;
+  background: #061631;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #0004;
+}
+#hall .seat .rankLink {
+  width: 100%;
+  text-align: center;
+}
+.traderHero .tokenRain img {
+  animation-duration: 3.5s;
+}
+.traderHero .tokenRain img:nth-child(4n + 1) {
+  left: 14%;
+}
+.traderHero .tokenRain img:nth-child(4n) {
+  right: 14%;
+}
+.traderHero .face,
+.traderHero h2,
+.traderHero small {
+  position: relative;
+}
+.traderHero .shower {
+  z-index: -1;
+}
+.nextHint {
+  display: block;
+  margin-top: 6px;
+  color: var(--blue);
+}
+.receiptItem .prizeButtons {
+  margin: 0;
+  padding: 0;
+}
+.receiptItem .prizeButtons button {
+  padding: 7px;
+}
+@media(max-height:620px){
+.giftRecap button{min-height:41px}
+.giftRecap img{width:36px}
+.giftRecap small,.gate [data-do=signup]+p{display:none}
+body:has(#player) section.gate h1{font-size:19px}
+body:has(#player) section.gate>p:first-of-type{font-size:13px}
+body:has(#player) section.gate .limit strong{font-size:17px}
+}

@@ -87,8 +87,46 @@ const rewardState = (() => {
     )
       return false;
     r.claim = choice;
+    r.applied = stamp(Date.now());
+    r.ref = "XM-" + r.id.toUpperCase().slice(-9);
     save(state);
     return read().receipts?.some((x) => x.id === id && x.claim === choice);
   }
-  return { read, issue, set, collect, stash, claim };
+  function stamp(ms) {
+    return new Date(ms).toISOString().slice(0, 16).replace("T", " ");
+  }
+  function examples(owner, pools) {
+    const state = read();
+    state.receipts ??= [];
+    if (state.receipts.some((r) => r.example && r.owner === owner)) return;
+    [
+      [0, 2],
+      [3, 2],
+      [4, 0],
+      [6, 3],
+    ].forEach(([index, slot], j) => {
+      const item = pools[index].items[slot],
+        ms = Date.now() - (j + 1) * 86400000;
+      const r = {
+        owner,
+        example: true,
+        id: "sample-" + owner + "-" + j,
+        origin: "invite-" + index,
+        amount: item.amount,
+        date: stamp(ms),
+      };
+      if (j)
+        Object.assign(r, {
+          status: j,
+          claim: item.description,
+          ref: "XM-TEST-00" + j,
+          applied: stamp(ms + 60000),
+        });
+      if (j >= 2) r.sent = stamp(ms + 3600000);
+      if (j === 3) r.done = stamp(ms + 7200000);
+      state.receipts.push(r);
+    });
+    save(state);
+  }
+  return { examples, read, issue, set, collect, stash, claim };
 })();

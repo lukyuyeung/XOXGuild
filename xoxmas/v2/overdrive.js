@@ -498,6 +498,14 @@ function collect() {
     $("#historyLevel").textContent =
       reward.level || (reward.origin === "vip8" ? "8" : "1");
   if (reward.origin !== "preview") {
+    const share = document.createElement("button");
+    share.textContent = "分享獎品 ↗";
+    share.id = "prizeShare";
+    share.onclick = () =>
+      location.replace(
+        "race.html?prize=" + encodeURIComponent(reward.id) + "#profile",
+      );
+    $("#return").after(share);
     $("#return").href = "race.html?vault=1#profile";
     $("#return").textContent = "前往獎品倉庫";
   } else {
