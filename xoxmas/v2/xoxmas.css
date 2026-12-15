@@ -187,3 +187,4 @@ body :is(.launch,.gift-transition){inset:var(--top) 0 var(--bottom);width:var(--
  .scene .gift-2{top:69%;height:11%}
  .scene .tree-art,.scene .tree-star-glow{top:25%;height:59%}
 }
+.launch .loading-bar{opacity:1;width:min(62vw,250px);height:4px}.launch #loadStatus{text-align:center;font:14px Arial,sans-serif;color:#b7d1fa;margin-top:14px}

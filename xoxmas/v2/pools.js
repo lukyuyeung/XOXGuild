@@ -19,7 +19,6 @@ function render() {
   const choices = rank
     ? [
         ["trade-rank", "衝榜活動"],
-        ["vip-rank", "VIP 升級榜"],
         ["invite-rank", "邀請人榜"],
       ]
     : inv
@@ -50,7 +49,6 @@ function render() {
   let result = "";
   if (rank) {
     const description = {
-      vip: "自動參加，按期末核實的 VIP 等級排名，同級比較實際有效交易量。保底 10,000 USDT，99 億 USDT 達上限。",
       trade:
         "活動網站開戶即自動參加，按開戶後有效交易量排名。獎池從零起算，無保底。第 51 名起的每人分配方式及封頂交易量待確認。",
       invite:

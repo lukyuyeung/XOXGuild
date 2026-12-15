@@ -124,7 +124,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 const giftTransition = document.querySelector('.gift-transition');
-const giftAnimation = fetch('../assets/gift.json').then(response => {
+const loadGift = () => fetch('../assets/gift.json').then(response => {
   if (!response.ok) throw new Error('Gift animation unavailable');
   return response.json();
 }).then(async data => {
@@ -223,7 +223,7 @@ async function playGiftAnimation({data, assets}, cancelled) {
 
 async function runLaunch() {
   const launch = document.querySelector('.launch');
-  if (giftShortcut || location.hash === "#home" || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (giftShortcut) {
     launch.hidden = true;
     return;
   }
@@ -246,8 +246,18 @@ async function runLaunch() {
     giftTransition.hidden = true;
     scene.inert = false;
   };
-  launch.addEventListener("click",finish,{once:true});
-  timeout = setTimeout(finish, 18000);
+  const skip=launch.querySelector('button');
+  const status=document.querySelector('#loadStatus');
+  skip.hidden=true;
+  let playing=false;
+  skip.onclick=()=>playing?finish():location.reload();
+  const fail=()=>{
+    if(finished)return;
+    finished=true;clearTimeout(timeout);
+    status.textContent="素材載入未完成";
+    skip.textContent="重新載入";skip.hidden=false;
+  };
+  timeout=setTimeout(fail,60000);
   try {
     const old = await image(art + 'old-logo.png');
     ctx.drawImage(old, 0, 0, 756, 238);
@@ -255,7 +265,27 @@ async function runLaunch() {
       if (!r.ok) throw new Error('Logo timing unavailable');
       return r.json();
     });
-    const frames = await Promise.all(timings.map((_, index) => image(art + 'logo-frames/' + String(index).padStart(3, '0') + '.webp')));
+    const files=[...new Set([...Array.from(document.images,i=>i.src).filter(Boolean),cleanArt+'room.png',cleanArt+'popup.png',...giftArt.map((g,i)=>cleanArt+g+'?v='+giftArtVersions[i]),...giftArt.map((_,i)=>badgeSrc(i))])];
+    const totalAssets=files.length+timings.length+1;
+    let loaded=0;
+    function tick(){
+      if(finished)return;
+      const pct=Math.floor(++loaded*100/totalAssets);
+      progress.firstElementChild.style.width=pct+'%';
+      progress.setAttribute('aria-valuenow',pct);
+      status.textContent='載入活動素材　'+pct+'%';
+    }
+    const ready=async url=>{const img=await image(url);await img.decode();tick();return img};
+    const [frames,gift]=await Promise.all([
+       Promise.all(timings.map((_,i)=>ready(art+'logo-frames/'+String(i).padStart(3,'0')+'.webp'))),
+       loadGift().then(g=>{tick();return g}),Promise.all(files.map(ready))
+    ]);
+    if(finished)return;
+    clearTimeout(timeout);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+    status.hidden=progress.hidden=true;
+    playing=true;skip.hidden=false;
+    timeout=setTimeout(finish,22000);
     if (finished) return;
     await new Promise(resolve => setTimeout(resolve, 250));
     const ends = []; let total = 0;
@@ -278,7 +308,7 @@ async function runLaunch() {
       requestAnimationFrame(draw);
     });
     if (finished) return;
-    const gift = await giftAnimation;
+
     if (finished) return;
     await new Promise(resolve => setTimeout(resolve, 300));
     if (finished) return;
@@ -297,7 +327,7 @@ async function runLaunch() {
     await new Promise(resolve => setTimeout(resolve, 600));
     finish();
   } catch {
-    finish();
+    if(playing)finish();else fail();
   }
 }
 const giftShortcut = location.hash.match(/^#gift-([0-4])$/);

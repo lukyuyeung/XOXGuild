@@ -1151,3 +1151,561 @@ body[data-page="trade"] .ranking tbody tr:nth-child(3) td:first-child {
     padding-inline: 5px;
   }
 }
+/* Seasonal honors */
+button.wear {
+  padding: 0;
+  background: none;
+  vertical-align: middle;
+}
+.honorList button:disabled {
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+  background: color-mix(in srgb, var(--muted) 11%, transparent);
+  border: 1px dashed var(--muted);
+  box-shadow: none;
+}
+.sealed {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.sealed svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+.titleChip.fx5 {
+  --deep: #006747;
+  --flare: #ff464e;
+  border-color: #ffe887;
+  color: white;
+  box-shadow: 0 0 10px #28df9777;
+}
+.titleChip.fx6 {
+  --deep: #742805;
+  --flare: #ffe757;
+  border-color: #ffcf56;
+  box-shadow: 0 0 12px #ffa03399;
+}
+.shower {
+  position: absolute;
+  inset: -10px -4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shower i {
+  position: absolute;
+  top: -18px;
+  animation: flurry 3s linear infinite;
+  font: 13px Arial;
+  color: white;
+  text-shadow: 0 0 6px white;
+}
+.shower.gold i {
+  color: #884300;
+  background: linear-gradient(115deg, #ffab15, #fff09a, #ffbc25);
+  border: 1px solid #fff3a6;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  text-shadow: none;
+  box-shadow: 0 0 4px #ffb344;
+  font: bold 9px/11px Arial;
+  text-align: center;
+  animation-name: coinFall;
+}
+.shower + span {
+  position: relative;
+  text-shadow:
+    0 1px 4px #00223e,
+    0 0 4px #061226;
+}
+@keyframes coinFall {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(36px) rotateY(180deg) rotate(35deg);
+  }
+  100% {
+    transform: translateY(95px) rotateY(460deg) rotate(-35deg);
+  }
+}
+@keyframes flurry {
+  to {
+    transform: translate(9px, 188px) rotate(160deg);
+  }
+}
+.legend {
+  background: #081632;
+  border-radius: 16px;
+  padding: 12px 16px;
+  color: #fff;
+  line-height: 3;
+}
+.legend .titleChip {
+  margin-left: 18px;
+  padding: 8px 21px;
+  font-size: 17px;
+}
+.legend .gold {
+  inset: -11px -16px;
+}
+.legend .gold i {
+  width: 17px;
+  height: 17px;
+  font-size: 13px;
+  line-height: 16px;
+}
+.festive {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  padding: 15px 18px;
+  color: white;
+  border-radius: 20px 20px 10px 10px;
+  border: 1px solid #93c3ff99;
+  background: radial-gradient(
+    ellipse at 84% 70%,
+    #2e97e8,
+    #0d438c 38%,
+    #091b46 80%
+  );
+  font-size: 14px;
+}
+.festive:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 24% at 93% 111%,
+    #fff 60%,
+    #95d5ff 82%,
+    transparent 83%
+  );
+  z-index: -1;
+}
+.festive .pine,
+.festive .present {
+  position: absolute;
+  z-index: -1;
+  right: -3%;
+  height: 121%;
+  top: -9%;
+  filter: drop-shadow(0 0 9px #fff5);
+}
+.festive .present {
+  right: 22%;
+  height: 38%;
+  top: 58%;
+  transform: rotate(-10deg);
+}
+.festive strong {
+  font-size: 34px;
+  color: #fff3be;
+  letter-spacing: 0;
+  margin: 5px 0 9px;
+}
+.festive strong small {
+  display: inline;
+  color: #fff;
+}
+.festive .titleChip {
+  font-size: 12px;
+}
+.festive > .snow {
+  inset: 0;
+  z-index: -1;
+}
+body[data-page="trade"] main .grid {
+  gap: 0;
+}
+body[data-page="trade"] main .contest {
+  margin-bottom: 10px;
+}
+.toHall {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  padding: 0;
+  background: linear-gradient(90deg, transparent, #237dfb38, transparent);
+  color: var(--blue);
+  position: relative;
+}
+.toHall span {
+  font: bold 29px/18px Arial;
+  animation: guideDown 1.6s ease-in-out infinite;
+}
+@keyframes guideDown {
+  50% {
+    translate: 0 4px;
+  }
+}
+#hall {
+  scroll-margin-top: 52px;
+  background-image: linear-gradient(180deg, #155eff1a, transparent 390px);
+  margin: 0;
+}
+.honorHead {
+  text-align: center;
+}
+.honorHead small {
+  font: bold 11px Arial;
+  letter-spacing: 3px;
+  color: var(--blue);
+}
+.honorHead h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 24px;
+  letter-spacing: 3px;
+  margin: 2px auto;
+}
+.honorHead h2:before,
+.honorHead h2:after {
+  content: "";
+  width: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d89f40);
+}
+.honorHead h2:after {
+  transform: rotate(180deg);
+}
+.hallNote {
+  text-align: center;
+  font-size: 12px;
+}
+.seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  margin: 23px 0 13px;
+  gap: 4px;
+}
+.seat {
+  --metal: #cedeff;
+  --shade: #395275;
+  display: grid;
+  text-align: center;
+  font-size: 14px;
+  gap: 2px;
+}
+.seat small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.place1 {
+  --metal: #ffe298;
+  --shade: #925013;
+}
+.place3 {
+  --metal: #ffb892;
+  --shade: #833e23;
+}
+.halo {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 9px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(
+    135deg,
+    #fff,
+    var(--metal),
+    var(--shade),
+    var(--metal)
+  );
+  box-shadow: 0 0 16px color-mix(in srgb, var(--metal) 44%, transparent);
+}
+.halo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.place1 .halo {
+  width: 68px;
+  height: 68px;
+}
+.halo b {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(120deg, white, var(--metal));
+  color: #121a32;
+  border: 1px solid var(--metal);
+  border-radius: 9px;
+  padding: 1px 8px;
+  font: bold 14px Arial;
+}
+.plinth {
+  margin-top: 5px;
+  padding: 10px 0 12px;
+  border-top: 4px solid var(--metal);
+  border-radius: 10px 10px 4px 4px;
+  color: white;
+  font-size: 10px;
+  background:
+    linear-gradient(110deg, #ffffff19, transparent 50%, #ffffff19),
+    linear-gradient(var(--shade), #10192a);
+  box-shadow: inset 0 0 0 1px #ffffff29;
+}
+.place1 .plinth {
+  padding-bottom: 33px;
+}
+.place2 .plinth {
+  padding-bottom: 20px;
+}
+.plinth b {
+  font-size: 16px;
+  color: var(--metal);
+}
+.hall .titleChip {
+  font-size: 11px;
+  padding: 1px 6px;
+  display: flex;
+  width: max-content;
+  margin: 6px auto 0;
+}
+.hall td .titleChip {
+  margin-right: 0;
+}
+#hall td:first-child {
+  width: 12%;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+}
+.pager button,
+.pager select {
+  font-size: 14px;
+  padding: 9px;
+  border-radius: 10px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+.pager button:disabled {
+  opacity: 0.42;
+}
+.guide {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.guide > small {
+  font-size: 13px;
+}
+.guideTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.guideTabs button {
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--blue);
+  background: var(--soft);
+}
+.guideTabs .chosen {
+  color: white;
+  background: #126cff;
+}
+.guide h3 {
+  font-size: 18px;
+  margin: 15px 0 6px;
+}
+.minimums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font-size: 12px;
+  background: var(--soft);
+  padding: 12px 0;
+  border-radius: 12px;
+}
+.minimums b {
+  display: block;
+  color: var(--blue);
+  font-size: 16px;
+}
+.formula {
+  color: #c6dcff;
+  padding: 13px 15px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #12264a, #063d8a);
+  font-size: 14px;
+}
+.formula b {
+  display: block;
+  color: white;
+  margin: 3px 0 9px;
+  font-size: 16px;
+}
+.guide th {
+  position: static;
+}
+@media (max-width: 365px) {
+  .seat small {
+    font-size: 11px;
+  }
+  .plinth b {
+    font-size: 14px;
+  }
+  .seat .titleChip {
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+  .festive {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .festive .present {
+    height: 31%;
+    top: 65%;
+    right: 18%;
+  }
+  .festive strong {
+    font-size: 28px;
+  }
+  .wear .titleChip {
+    font-size: 11px;
+  }
+  .pager select,
+  .pager button {
+    font-size: 12px;
+    padding: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shower i,
+  .toHall span {
+    animation: none;
+  }
+}
+button.festive {
+  display: grid;
+  justify-content: stretch;
+  justify-items: start;
+  text-align: left;
+  gap: 0;
+}
+.festive > .snow {
+  z-index: 0;
+  pointer-events: none;
+}
+.festive > span:not(.snow),
+.festive > strong {
+  position: relative;
+  z-index: 1;
+}
+button.wear {
+  display: inline-flex;
+}
+.passport .wear .fx5 {
+  font-size: 11px;
+  padding-inline: 6px;
+}
+#hall .seat .fx6 {
+  overflow: visible;
+}
+#hall .plinth .gold {
+  inset: -6px -10px -19px;
+}
+#hall tbody tr:nth-child(-n + 3):not(:has(em)) {
+  background: transparent;
+}
+#hall tbody tr:nth-child(-n + 3) td:first-child {
+  font-size: 14px;
+  color: var(--ink);
+}
+#hall:has(em) tbody tr:has(em) td:first-child {
+  color: var(--blue);
+}
+#hall .pager select {
+  color: var(--ink);
+  background: var(--soft);
+}
+#hall .pager button {
+  color: white;
+}
+#hall .place1 .halo:before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 18px;
+  background: linear-gradient(120deg, #ffc249, #fffbc8, #f5a42c);
+  clip-path: polygon(
+    0 20%,
+    27% 54%,
+    50% 0,
+    73% 54%,
+    100% 20%,
+    86% 95%,
+    14% 95%
+  );
+  filter: drop-shadow(0 0 4px #ffad34);
+}
+.hall .seats {
+  margin-top: 30px;
+}
+#effects {
+  font-size: 13px;
+  padding: 4px 0;
+  color: var(--blue);
+  background: none;
+  display: block;
+  margin: auto;
+}
+#effectStage {
+  margin: 8px 0;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0, #234070, #050d20);
+  border-radius: 15px;
+  padding: 35px 8px 15px;
+  color: #fff;
+}
+#effectStage .fx6 {
+  padding: 9px 26px;
+  font-size: 20px;
+}
+#effectStage .gold {
+  inset: -33px -50px;
+}
+#effectStage .gold i {
+  width: 18px;
+  height: 18px;
+  font-size: 14px;
+  line-height: 17px;
+}
+#effectStage small {
+  margin-top: 33px;
+  color: #ccddee;
+}
+@media (max-width: 365px) {
+  .passport .wear .fx5 {
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+  .festive .present {
+    right: 16%;
+  }
+}
