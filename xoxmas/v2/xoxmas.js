@@ -1,8 +1,7 @@
 const art = '../assets/xoxmas-v8/';
 const cleanArt = '../assets/xoxmas-v10/';
-const badgeSrc = i => i === 1 ? cleanArt + 'reward-1.png' : 'gift-art-' + i + '.webp';
-const giftArt = ['gift-0.png', 'gift-1.png', 'gift-2.png', 'gift-3.png', 'gift-4.png'];
-const giftArtVersions = [2, 2, 2, 3, 3];
+const badgeSrc = i => i === 1 ? 'fast-reward-1.webp' : 'gift-art-' + i + '.webp';
+const giftArt = Array.from({length:5},(_,i)=>'fast-gift-'+i+'.webp');
 const rewards = [
  ['VIP 永久保級','升級後，手續費永久減免','即使暫停交易，也能保留\n已達到的 VIP 等級及優惠費率。'],
  ['20% Bonus Credit','最高加送 5,000 USDT 保證金','入金滿 1,000 USDT 即享 20% 加成，僅作保證金，不可提取。\n提款時按比例扣減。'],
@@ -75,7 +74,7 @@ const gifts = rewards.map(([title], index) => {
   button.className = 'gift gift-' + index;
   button.setAttribute('aria-label', '拆開禮物：' + title);
   button.innerHTML = '<img alt=""><span class="tooltip"></span>';
-  button.firstElementChild.src = cleanArt + giftArt[index] + '?v=' + giftArtVersions[index];
+  button.firstElementChild.src = giftArt[index];
   button.lastElementChild.textContent = '拆開禮物';
   button.addEventListener('click', async () => {
     if(openingGift||benefit.open)return;
@@ -286,7 +285,7 @@ async function runLaunch() {
       if (!r.ok) throw new Error('Logo timing unavailable');
       return r.json();
     });
-    const files=[...new Set([...Array.from(document.images,i=>i.src).filter(Boolean),cleanArt+'room.png',cleanArt+'popup.png',...giftArt.map((g,i)=>cleanArt+g+'?v='+giftArtVersions[i]),...badges.map(b=>b.src)])];
+    const files=[...new Set([...Array.from(document.images,i=>i.src).filter(Boolean),cleanArt+'room.png',cleanArt+'popup.png',...giftArt.map((g,i)=>g),...badges.map(b=>b.src)])];
     const totalAssets=files.length+timings.length+1;
     let loaded=0;
     function tick(){

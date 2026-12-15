@@ -39,7 +39,7 @@ function shareCard(
       `<div class="sharePanel">
  <div class="deck"><button aria-label="上一張">‹</button><canvas id="card" width="1080" height="1080" aria-label="分享卡"></canvas><button aria-label="下一張">›</button></div>
  <div class="dots"></div><div class="checks">${labels.map((x, i) => `<label ${prize && i >= 3 && i < 6 ? "hidden" : ""}><input type="checkbox" ${checked(i) ? "checked" : ""}>${x}</label>`).join("")}</div>
- <div class="actions">${["複製圖片", "保存圖片", "複製連結", "其他分享"].map((s, i) => `<button disabled><svg viewBox="0 0 24 24"><path d="${["M8 8h12v13H8zM4 16V3h12", "M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4", "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2", "M5 12h1m5 0h1m5 0h1"][i]}"/></svg>${s}</button>`).join("")}</div>
+ <div class="actions">${["複製圖片", "保存圖片", "複製連結", "其他分享"].map((s, i) => `<button disabled>${i===2 || i===3 ? actionArt(i===2?"link":"share") : `<svg viewBox="0 0 24 24"><path d="${["M8 8h12v13H8zM4 16V3h12", "M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4", "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2", "M5 12h1m5 0h1m5 0h1"][i]}"/></svg>`}${s}</button>`).join("")}</div>
  <small id="notice" role="note">左右滑動換款 · ${unlock ? unlock + " 解鎖" : "已解鎖鉑金框"}</small>${prize ? btn("vault", "返回獎品倉庫", "link wide") : ""}</div>`,
     );
   const canvas = draft?.canvas || $("#card"),

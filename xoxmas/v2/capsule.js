@@ -1,5 +1,6 @@
 // Built from overdrive.js. Warm the animation while the trader signs up.
 const warmedCore = new Image();
+warmedCore.fetchPriority="low";
 warmedCore.src = "idle-atlas.webp";
 warmedCore.decode?.().catch(() => {
   warmedCore.src = "core.webp";
@@ -638,7 +639,7 @@ function runCapsule(root, onExit) {
       const actions = document.createElement("div");
       actions.className = "winActions";
       actions.innerHTML =
-        '<button id="prizeShare">分享獎品</button><button id="toVault">前往倉庫</button><button id="toRace">返回活動</button>';
+        '<button id="prizeShare"><img width="21" height="21" style="vertical-align:middle;margin-right:5px" src="ui-share.webp" alt="">分享獎品</button><button id="toVault"><img width="21" height="21" style="vertical-align:middle;margin-right:5px" src="ui-vault.webp" alt="">前往倉庫</button><button id="toRace">返回活動</button>';
       $(".bottom").append(actions);
       const go = (action, url) =>
         embedded ? notifyParent(action) : location.replace(url);

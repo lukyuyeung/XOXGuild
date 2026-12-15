@@ -90,8 +90,8 @@ body.signed main .score .giftTrack {
   position: absolute;
   inset: 0;
   background:
-    url(../assets/xoxmas-v10/gift-4.png) 74% 95%/14% auto no-repeat,
-    url(../assets/xoxmas-v10/tree.png) 105% center/auto 112% no-repeat;
+    url(fast-gift-4.webp) 74% 95%/14% auto no-repeat,
+    url(fast-tree.webp) 105% center/auto 112% no-repeat;
   z-index: -1;
 }
 body .giftTrack .giftDetail {

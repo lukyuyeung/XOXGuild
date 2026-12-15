@@ -15,7 +15,8 @@ const paths = {
   date: "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18",
   copy: "M8 8h13v13H8zM4 16H3V3h13v1",
 };
-const icon = (k) =>
+const actionArt = k => `<img class="actionArt" alt="" src="ui-${k}.webp">`;
+const icon = (k) => k==="lock" ? actionArt("lock") : k==="copy" ? actionArt("link") :
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
 const art = (n = 1, t = 0) =>
   `<i aria-hidden="true" class="art a${n}" style="--h:${[0, 28, -40, 80, 160, 203, 240, 290, 100, 125, 313, 180][t]}deg"></i>`;
@@ -402,14 +403,14 @@ ${url ? '<a class="partnerApply" target="_blank" rel="noopener noreferrer">提�
 function profile() {
   const n = inventory().filter((r) => !r.claim).length;
   return `<section class="score">${first && level === 0 ? firstGift() : practice ? btn("practice", "模擬成交", "repeatFill") : ""}
- <div class="row"><h2>本期戰績</h2>${btn("card", "分享戰績 ↗", "soft")}</div>
+ <div class="row"><h2>本期戰績</h2>${btn("card", actionArt("share")+"分享戰績", "soft")}</div>
  <div class="numbers"><div><small>合資格交易量 · USDT</small><strong>${activityVolume()}</strong></div><div><small>總回報率</small><strong>${first ? "—" : "+8.42%"}</strong></div></div>
  <div class="winLine"><span>勝率 <b>${first ? "—" : "62.5%"}</b></span><span>${first ? fills + " 筆交易" : "48 筆交易　30 勝 / 18 負"}</span></div>
  ${first ? "" : '<div class="winMeter"></div>'}</section>
  <section class="myRanks"><div><h2>我的排名</h2><small>預估獎勵</small></div>
  <a href="#trade">VIP衝刺 <b>${first ? "待達標" : "#18"}</b><strong>${first ? "—" : "390 USDT"}</strong></a>
  <a href="#invite">邀請衝刺 <b>${points() ? "#15" : "未上榜"}</b><strong>${points() ? "白金盲盒 ×2" : "—"}</strong></a></section>
- <div class="locker">${milestone()}${btn("vault", "獎品倉庫 <b>" + n + "</b>")}${accelerator()}</div>`;
+ <div class="locker">${milestone()}${btn("vault", actionArt("vault")+"獎品倉庫 <b>" + n + "</b>")}${accelerator()}</div>`;
 }
 const badge = (r) => String(r);
 const seasonPool = Math.min(1000000, Math.floor(260000000 / 10000000) * 1000);
@@ -591,7 +592,7 @@ function traderPage(d) {
        .join("")}</div>`,
  ).join("")}</div>
  ${set.length > 6 ? '<div class="shelfNav"><button aria-label="向左">‹</button><small>1 / ' + Math.ceil(set.length / 6) + '</small><button aria-label="向右">›</button></div>' : ""}
- ${mine ? `<div class="folioActions"><small>${demo.openStats ? "已公開" : "僅自己可見"}</small>${btn("shareID", "分享完整檔案 ↗", "shareID")}</div>` : "<small>私人預覽 · 戰績及稱號為示例</small>"}`
+ ${mine ? `<div class="folioActions"><small>${demo.openStats ? "已公開" : "僅自己可見"}</small>${btn("shareID", actionArt("share")+"分享完整檔案", "shareID")}</div>` : "<small>私人預覽 · 戰績及稱號為示例</small>"}`
      : ""
  }
  </div>`;
@@ -784,8 +785,8 @@ function trade() {
   return `<section class="score contest">
   <div class="numbers"><div><small>我的排名</small><strong>${rank}</strong></div><div><small>預估獎金</small><strong>${earned}</strong></div></div>
 <div class="qualify">${checks.map(([num, min, label]) => `<div><span><i class="${num >= min ? "pass" : "fail"}" aria-label="${num >= min ? "已達標" : "未達標"}">${icon(num >= min ? "check" : "close")}</i>${label}</span><b>${fmt(num)} / ${fmt(min)}</b></div>`).join("")}</div>
- ${inRank ? `<div class="chase"><span>距第 17 名差 ${fmt(members[16].volume - members[17].volume)} USDT</span>${btn("rankShare", "分享排名 ↗", "rankShare")}</div>` : ""}</section>
- <button class="festive" data-do="awards">${particles("snow", 28)}<span>VIP 升級衝刺獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img class="present" alt="" src="../assets/xoxmas-v10/gift-4.png"></button>
+ ${inRank ? `<div class="chase"><span>距第 17 名差 ${fmt(members[16].volume - members[17].volume)} USDT</span>${btn("rankShare", actionArt("share")+"分享排名", "rankShare")}</div>` : ""}</section>
+ <button class="festive" data-do="awards">${particles("snow", 28)}<span>VIP 升級衝刺獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="fast-tree.webp"><img class="present" alt="" src="fast-gift-4.webp"></button>
  ${portal()}`;
 }
 let referralCode = demo.uid
@@ -822,7 +823,7 @@ function invite() {
  <div class="urlLine"><input id="inviteURL" readonly aria-label="我的邀請連結" value="${nameHTML(referralLink)}">${btn("copyInvite", icon("copy") + "複製")}</div>
  <div class="numbers"><div><small>我的排名</small><strong>${ranked ? "#15" : "未上榜"}</strong></div><div><small>預估獎勵</small>${ranked ? '<button class="peek" data-preview="3">白金盲盒 ×2</button>' : "<strong>—</strong>"}</div></div>
  <div class="refStats">${stat("有效邀請", ranked ? "5 人" : "0 人")}${stat("累積積分", points() + " 分")}${stat("可用積分", available() + " 分")}<div class="exchange">${btn("shop", "兌換")}${btn("history", "兌換紀錄 ›", "link")}</div></div>${nextBox ? '<small class="nextHint">再得 ' + (nextBox.cost - available()) + " 分可兌換" + nextBox.name + "盲盒</small>" : ""}</section>
- <button class="festive invites" data-do="awards">${particles("snow", 24)}<span>邀請獎勵　·　名次詳情 ›</span><strong>最高 50% <small>永久佣金</small></strong><span>前 20 名再獲排名盲盒</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img alt="" class="present" src="../assets/xoxmas-v10/gift-1.png"></button>
+ <button class="festive invites" data-do="awards">${particles("snow", 24)}<span>邀請獎勵　·　名次詳情 ›</span><strong>最高 50% <small>永久佣金</small></strong><span>前 20 名再獲排名盲盒</span><img class="pine" alt="" src="fast-tree.webp"><img alt="" class="present" src="fast-gift-1.webp"></button>
  ${portal()}`;
 }
 function prizeSheet(title, art, subtitle, list, actions = "") {
@@ -844,9 +845,9 @@ function vipSheet(i) {
             ? '<img src="product-9.webp" alt=""><img src="product-10.webp" alt="">'
             : name.includes("Nintendo Switch 2")
               ? '<img src="product-6.webp" alt="">'
-              : '<img src="../assets/xoxmas-v10/gift-' +
+              : '<img src="fast-gift-' +
                 ({ 超級頭獎: 4, 驚喜獎: 1, 進階獎: 2, 幸運獎: 0 }[rank] ?? 3) +
-                '.png" alt="">';
+                '.webp" alt="">';
       return `<li><div>${art}</div><span><small>${rank}</small>${nameHTML(name)}</span><b>${nameHTML(value)}</b></li>`;
     })
     .join("");
@@ -947,7 +948,7 @@ function giftSummary() {
     ],
   ].map((a, i) => [
     ...a,
-    i === 1 ? "../assets/xoxmas-v10/reward-1.png" : "gift-art-" + i + ".webp",
+    i === 1 ? "fast-reward-1.webp" : "gift-art-" + i + ".webp",
   ]);
 }
 function guest() {
@@ -963,9 +964,9 @@ function guest() {
  <div class="winterStage">
  <a class="toHome" href="index.html#home" aria-label="返回首頁"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 5l-7 7 7 7M4 12h16"/></svg>返回</a>
  ${particles("snow", 23)}
- <img class="masBrand" src="../assets/xoxmas-v10/logo.png" alt="XOXMAS">
+ <img class="masBrand" src="fast-logo.webp" alt="XOXMAS">
  <h1>跨年雙衝刺</h1><div class="english36">HOLIDAY DOUBLE SPRINT</div>
- <div class="art36"><img class="tree36" src="../assets/xoxmas-v10/tree.png" alt="">${[2, 3, 1, 4].map((i) => `<img class="wrap${i}" alt="" src="../assets/xoxmas-v10/gift-${i}.png">`).join("")}</div>
+ <div class="art36"><img class="tree36" src="fast-tree.webp" alt="">${[2, 3, 1, 4].map((i) => `<img class="wrap${i}" alt="" src="fast-gift-${i}.webp">`).join("")}</div>
  <div class="jackpot36"><span>衝刺獎池最高可達</span><strong>1,000,000</strong><b>USDT</b></div>
  </div>
  <div class="inside36">
@@ -974,7 +975,7 @@ function guest() {
  <div class="loot36">${giftSummary()
    .map(
      ([name, brief, , img], i) =>
-       `<button aria-label="${name}，${brief}" data-gift="${i}"><img src="${img}" alt=""><span><b>${short[i]}</b><small>${caption[i]}</small></span></button>`,
+       `<button aria-label="${name}，${brief}" data-gift="${i}"><img src="fast-perk-${i}.webp" alt=""><span><b>${short[i]}</b><small>${caption[i]}</small></span></button>`,
    )
    .join("")}</div>
  <div class="double36">活動期間 <b>VIP XP ×2</b>　·　開戶即自動參賽</div>
@@ -1714,7 +1715,7 @@ function vault() {
        return `<article data-state="${state === 0 ? 0 : state < 3 ? 1 : 2}" class="stored receiptItem"><img src="${data.pic}" alt=""><div><small>${data.box}盲盒 · ${data.date.slice(0, 10)}${r.example ? " · 示例" : ""}</small><b>${nameHTML(data.name)}</b></div>
  <div class="journey">${["待領取", "審核中", "已派發", "已完成"].map((x, j) => `<span class="${j <= state ? "reached" : ""}" ${j === state ? 'aria-current="step"' : ""}>${x}</span>`).join("")}</div>
  <details><summary>獎品紀錄</summary><p>來源　${data.source}<br>獲獎　${data.date} UTC<br>${r.claim ? "申請編號　" + nameHTML(r.ref || r.id) + "<br>申請項目　" + nameHTML(r.claim) + "<br>申請　" + (r.applied || "未記錄") + (r.sent ? "<br>派發　" + r.sent : "") + (r.done ? "<br>完成　" + r.done : "") : "尚未提交領取申請"}</p></details>
- <div class="prizeButtons"><button class="soft" data-prize="${i}">分享 ↗</button>${r.claim ? "" : '<button data-take="' + i + '">領取</button>'}</div></article>`;
+ <div class="prizeButtons"><button class="soft" data-prize="${i}">${actionArt("share")}分享</button>${r.claim ? "" : '<button data-take="' + i + '">領取</button>'}</div></article>`;
      })
      .join("") || "<p>暫無獎品</p>"
  }`,

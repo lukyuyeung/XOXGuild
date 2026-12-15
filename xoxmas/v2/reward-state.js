@@ -66,7 +66,7 @@ const rewardState = (() => {
     }
   }
   function resume() {
-    if (location.pathname.endsWith("race.html")) return;
+    if (document.getElementById("drawMarkup") || location.pathname.endsWith("race.html")) return;
     if (
       /(index\.html|\/)$/.test(location.pathname) ||
       new URLSearchParams(location.search).has("entry") ||

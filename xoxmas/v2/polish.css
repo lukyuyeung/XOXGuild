@@ -572,3 +572,9 @@ body dialog .partnerBody .benefitLine {
   background: url(flake.svg) center/contain no-repeat;
   filter: drop-shadow(0 0 2px #c3eaff);
 }
+body img.actionArt{display:inline-block;vertical-align:middle;width:22px;height:22px;object-fit:contain;margin:-2px 5px 0 0}
+body .locker button img.actionArt{width:27px;height:27px;margin-right:8px}
+body .passStatus img.actionArt{width:23px;height:23px;margin:0}
+body .actions button img.actionArt{width:44px;height:44px;object-fit:contain;border-radius:50%;padding:7px;background:var(--soft);margin:0}
+body .urlLine img.actionArt{margin:0;width:22px;height:22px}
+@media(max-width:360px){body img.actionArt{width:18px;height:18px;margin-right:3px}}
