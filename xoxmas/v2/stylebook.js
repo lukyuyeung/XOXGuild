@@ -13,6 +13,7 @@ const tiers = [0, 5, 16, 30, 50, 75],
     "星際旗艦",
   ];
 const unlockedTier = (v) => tiers.filter((n) => n <= v).length - 1;
+const frameNames = [...metals, "聖誕星"];
 const crestFile = (i) => "ring" + i + ".svg";
 const titleForVIP = {
   1: "菜鳥交易員",

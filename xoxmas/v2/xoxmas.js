@@ -119,7 +119,7 @@ function showGift(selected) {
   count.value = '(' + opened.size + '/5)'; if(opened.size===5)document.querySelector('.prompt span').textContent='已收集全部禮物';
 }
 try {
-  for (const index of JSON.parse(sessionStorage.xoxGifts || '[]')) {
+  if(location.hash)for (const index of JSON.parse(sessionStorage.xoxGifts || '[]')) {
     if (Number.isInteger(index) && gifts[index]) showGift(index);
   }
 } catch {}

@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>XOX · 玩家造型系列</title>
-    <link rel="stylesheet" href="atelier.css?v=27" />
-    <script src="stylebook.js"></script>
+    <link rel="stylesheet" href="atelier.css?v=28" />
+    <script src="stylebook.js?v=28"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -83,7 +83,7 @@
       .cards,
       .covers {
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(7, 1fr);
         gap: 12px;
         text-align: center;
       }
@@ -179,7 +179,7 @@
           margin-bottom: 18px;
         }
         .line .ring {
-          max-width: 96px;
+          max-width: 100%;
         }
         main {
           padding: 18px 14px;
@@ -204,7 +204,9 @@
         >
       </header>
       <h1>玩家造型系列</h1>
-      <p>XOX 開口圓環與左上圓點。切換尺寸，看看頭像在不同位置的效果。</p>
+      <p>
+        跨年雙衝刺限定「聖誕星」採用紅綠琺瑯及金色星點。切換尺寸，看看頭像在不同位置的效果。
+      </p>
       <section>
         <h2>頭像框</h2>
         <div id="sizes">
@@ -261,10 +263,10 @@
               .forEach((im) => (im.src = "pfp-" + i + ".webp"));
           }),
       );
-      $(".line").innerHTML = metals
+      $(".line").innerHTML = frameNames
         .map(
           (n, i) =>
-            `<div><div class="ring"><img src="pfp-0.webp" alt=""><img src="${crestFile(i)}" alt=""></div><b>${n}</b><small>${i ? "VIP " + tiers[i] : "基本款"}</small></div>`,
+            `<div><div class="ring"><img src="pfp-0.webp" alt=""><img src="${crestFile(i)}" alt=""></div><b>${n}</b><small>${i === 6 ? "活動限定" : i ? "VIP " + tiers[i] : "基本款"}</small></div>`,
         )
         .join("");
       document.querySelectorAll("#sizes button").forEach(
@@ -280,7 +282,7 @@
         .slice(4)
         .map(
           (n, i) =>
-            `<article><div class="sceneFrame shade${i + 4}"></div>${n}　·　${i ? "VIP " + tiers[i] : "活動限定"}</article>`,
+            `<article><div class="sceneFrame shade${i + 4}"></div>${n}　·　${i === 6 ? "活動限定" : i ? "VIP " + tiers[i] : "活動限定"}</article>`,
         )
         .join("");
       $(".cards").innerHTML = ["Identity", "Stats", "Rank", "Prize"]

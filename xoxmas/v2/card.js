@@ -22,6 +22,11 @@ function shareCard(
       : "";
   if (frame) labels.push(metals[frame] + "框");
   if (identity) labels.push("稱號", "勝率");
+  const checked = (i) =>
+    i < 2 ||
+    (i === 6 && !!frame) ||
+    (identity && i === labels.length - 2) ||
+    (!prize && !invite && (podium ? i === 4 : i === 5));
   if (!draft)
     modal(
       identity
@@ -33,28 +38,24 @@ function shareCard(
             : "分享戰績",
       `<div class="sharePanel">
  <div class="deck"><button aria-label="上一張">‹</button><canvas id="card" width="1080" height="1080" aria-label="分享卡"></canvas><button aria-label="下一張">›</button></div>
- <div class="dots"></div><div class="checks">${labels.map((x, i) => `<label ${prize && i >= 3 && i < 6 ? "hidden" : ""}><input type="checkbox" ${!invite || i < 3 || i === 6 ? "checked" : ""}>${x}</label>`).join("")}</div>
+ <div class="dots"></div><div class="checks">${labels.map((x, i) => `<label ${prize && i >= 3 && i < 6 ? "hidden" : ""}><input type="checkbox" ${checked(i) ? "checked" : ""}>${x}</label>`).join("")}</div>
  <div class="actions">${["複製圖片", "保存圖片", "複製連結", "其他分享"].map((s, i) => `<button disabled><svg viewBox="0 0 24 24"><path d="${["M8 8h12v13H8zM4 16V3h12", "M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4", "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2", "M5 12h1m5 0h1m5 0h1"][i]}"/></svg>${s}</button>`).join("")}</div>
  <small id="notice" role="note">左右滑動換款 · ${unlock ? unlock + " 解鎖" : "已解鎖鉑金框"}</small>${prize ? btn("vault", "返回獎品倉庫", "link wide") : ""}</div>`,
     );
   const canvas = draft?.canvas || $("#card"),
     c = canvas.getContext("2d"),
     boxes = draft
-      ? labels.map(() => ({ checked: true }))
+      ? labels.map((_, i) => ({ checked: checked(i) }))
       : [...dlg.querySelectorAll(".checks input")],
     actions = [...dlg.querySelectorAll(".actions button")],
     notice = $("#notice");
-  let index = identity
-      ? available.indexOf(draft?.c ?? currentCover())
-      : podium
-        ? 3
-        : 0,
+  let index = identity ? Math.max(0, available.indexOf(4)) : podium ? 3 : 0,
     x,
     loaded = false;
   const url = () => root + (boxes[1].checked ? "?ref=" + code : "");
   const copy = () =>
     (prize ? "XOXMAS 示意獎品 · " + prize.name + "。" : "") +
-    `一齊參加 XOXMAS 跨年活動！活動期間合資格交易享雙倍 VIP XP，升級後永久保留手續費優惠，還可解鎖先鋒盲盒。${boxes[1].checked ? "我的邀請碼 " + code + "。" : ""}\n${url()}`;
+    `一齊參加 XOXMAS 跨年雙衝刺！活動期間合資格交易享雙倍 VIP XP，升級後永久保留手續費優惠，還可解鎖先鋒盲盒。${boxes[1].checked ? "我的邀請碼 " + code + "。" : ""}\n${url()}`;
   const pics = [
     "xox.png",
     draft?.source || faceURL(),
@@ -224,31 +225,23 @@ function shareCard(
       if (roi && !first) stats.push(["總回報率", "+8.42%"]);
       if (volume) stats.push(["合資格交易量 · USDT", activityVolume()]);
       if (win && !first) stats.push(["交易勝率", "62.5%"]);
-      if (rank && !first) stats.push(["衝榜活動", "#18"], ["邀請活動", "#15"]);
-      c.fillStyle = "#ffffff26";
-      c.fillRect(62, 471, 956, 2);
+      if (rank && !first)
+        stats.push(["VIP 升級衝刺", "#18"], ["好友邀請衝刺", "#15"]);
       if (stats.length) {
-        let [label, value] = stats.shift();
+        const [label, value] = stats.shift();
         words(
           value,
-          56,
-          653,
-          142,
-          label === "總回報率" ? "#64e8b8" : "white",
-          560,
+          60,
+          573,
+          116,
+          label === "總回報率" ? "#75f1bf" : "white",
+          490,
         );
-        words(label, 65, 724, 36, "#c6d7eb");
-      } else words("XOXMAS  2026", 65, 631, 76);
-      stats.forEach(([k, v], i) => {
-        words(k, 590, 535 + i * 64, 29, "#aabcce", 257);
-        c.save();
-        c.textAlign = "right";
-        words(v, 1013, 535 + i * 64, 36, "white", 175);
-        c.restore();
-      });
+        words(label, 600, 550, 35, "#b6cde8", 392);
+      }
     } else if (prize) {
       c.drawImage(pics[0], 60, 48, 222, 72);
-      words("XOXMAS 跨年活動", 60, 209, 48, accent);
+      words("XOXMAS 跨年雙衝刺", 60, 209, 48, accent);
       words("私人預覽 · 示意獎品", 720, 95, 29, "white", 315);
       const art = pics[6],
         z = Math.min(450 / art.width, 420 / art.height);
@@ -304,15 +297,6 @@ function shareCard(
       if (prize.pic.startsWith("vip-"))
         words("參考價值  " + fmt(prize.value) + " USD", 60, 572, 41, accent);
       if (prize.pic === "token.svg") words("活動獎金", 60, 572, 42, accent);
-      words(
-        prize.source.includes("VIP")
-          ? "VIP 升級開盲盒，活動期間享雙倍 VIP XP"
-          : "邀請好友累積積分，兌換 XOXMAS 盲盒",
-        60,
-        711,
-        40,
-        accent,
-      );
     } else {
       const im = pics[index + 2],
         w = Math.min(375, (394 * im.width) / im.height),
@@ -331,97 +315,95 @@ function shareCard(
         words("100", 827, 351, 87, "white", 195);
       }
       c.restore();
-      c.fillStyle = "#040c1799";
-      c.beginPath();
-      c.roundRect(577, 504, 458, 226, 26);
-      c.fill();
-      words("VIP 永久保級", 609, 567, 44, "white", 400);
-      words("Keep your VIP tier", 609, 612, 36, accent, 398);
-      words("活動限定 · 雙倍經驗", 609, 668, 39, "white", 400);
-      words("2× VIP XP during XOXMAS", 609, 709, 32, accent, 399);
-      c.drawImage(pics[0], 60, 48, 222, 72);
+      c.drawImage(pics[0], 60, 55, 187, 60);
+      const lead = podium && rank && !first;
+      const primary = lead
+        ? "#18"
+        : roi && !first
+          ? "+8.42%"
+          : invite
+            ? "邀請你加入"
+            : "VIP XP ×2";
+      const caption = lead
+        ? "VIP 升級衝刺 · 暫列"
+        : roi && !first
+          ? "本期總回報率"
+          : "跨年雙衝刺";
+      words(caption, 60, 232, 42, "#dbe8ff", 533);
       words(
-        podium ? "XOXMAS    /    榮譽榜" : "XOXMAS   /   2026 — 2027",
-        60,
-        214,
-        39,
-        accent,
-      );
-      words(
-        podium && rank && !first
-          ? "#18"
-          : roi && !first
-            ? "+8.42%"
-            : invite
-              ? "邀你參戰"
-              : "跨年活動",
-        53,
-        374,
-        podium ? 180 : 139,
-        podium ? accent : roi && !first ? "#65fbc1" : "white",
+        primary,
+        54,
+        407,
+        lead ? 168 : 135,
+        lead ? accent : roi && !first ? "#6fe5ba" : "white",
         535,
       );
-      words(
-        podium && rank && !first
-          ? "衝榜活動 · 暫列"
-          : roi && !first
-            ? "本期總回報率"
-            : "VIP XP ×2",
-        60,
-        446,
-        43,
-      );
-      const lines = [];
-      if (volume) lines.push("交易量   " + activityVolume() + " USDT");
-      if (podium && rank && !first) lines.push("預估獎金   390 USDT");
-      else if (rank) lines.push("衝榜活動   " + (first ? "待達標" : "#18"));
-      if (!lines.length) lines.push("升級享永久費率優惠", "交易達標解鎖盲盒");
-      lines.forEach((line, i) =>
-        words(line, 60, 597 + 75 * i, 41, accent, 513),
-      );
+      const extra = [];
+      if (volume) extra.push(activityVolume() + " USDT 交易額");
+      if (rank && !first) extra.push(lead ? "預估獎金 390 USDT" : "暫列 #18");
+      if (lead && roi) extra.push("+8.42% 回報率");
+      if (extra.length)
+        words(extra.join("    ·    "), 62, 511, 34, "#d1deee", 940);
     }
-    c.fillStyle = "#0b1423";
+    const fade = c.createLinearGradient(0, 535, 0, 800);
+    fade.addColorStop(0, "#06101d00");
+    fade.addColorStop(0.8, "#080f19");
+    c.fillStyle = fade;
+    c.fillRect(0, 535, 1080, 545);
+    c.fillStyle = "#080f19";
     c.fillRect(0, 770, 1080, 310);
+    words("VIP 永久保級", 60, 692, 64, "#ffe2a3", 465);
+    words("暫停交易，仍享升級後的優惠費率", 60, 753, 37, "#e4eaf3", 955);
+    words("KEEP YOUR VIP TIER", 542, 687, 31, "#ffe2a3", 445);
+    c.fillStyle = "#ffffff30";
+    c.fillRect(60, 805, 955, 2);
     if (identity) {
       const collection = [
         ...new Set([
           ...(draft?.pins ?? demo.featured ?? []),
-          ...honors
-            .map((h, i) => (h[2] && i !== (draft?.honor ?? worn()) ? i : 0))
-            .filter(Boolean),
+          ...honors.map((h, i) => (h[2] ? i : 0)),
         ]),
-      ];
-      if (boxes.at(-2).checked && collection.length) {
-        collection.slice(0, 2).forEach((id, j) => {
-          const x = 60 + 339 * j;
-          c.fillStyle = "#152339";
-          c.beginPath();
-          c.roundRect(x, 795, 312, 74, 12);
-          c.fill();
-          c.save();
-          c.textAlign = "center";
-          words(honors[id][0], x + 156, 846, 34, "white", 280);
-          c.restore();
-        });
-      } else words("XOXMAS   /   TRADER PROFILE", 60, 855, 38, accent, 650);
-      words("公會 —　·　私人預覽示意戰績", 60, 914, 31, accent);
-      if (date) words(time, 60, 955, 30, "#b0c8ee");
+      ].filter((i) => i && i !== (draft?.honor ?? worn()));
+      const details = [];
+      if (volume && roi && !first) details.push(activityVolume() + " USDT");
+      if (boxes.at(-1).checked && !first && (roi || volume))
+        details.push("勝率 62.5%");
+      if (rank && !first && (volume || roi || boxes.at(-1).checked))
+        details.push("VIP #18 · 邀請 #15");
+      if (!details.length && boxes.at(-2).checked && collection.length)
+        details.push(...collection.slice(0, 2).map((id) => honors[id][0]));
+      words(
+        details.join("   ·   ") || "HOLIDAY DOUBLE SPRINT",
+        60,
+        881,
+        34,
+        "#edf5ff",
+        641,
+      );
+      if (date) words(time, 60, 930, 28, "#afc2df", 650);
     } else {
       if (personal) {
         c.save();
         c.beginPath();
-        c.arc(111, 880, 57, 0, 7);
+        c.arc(116, 907, 53, 0, 7);
         c.clip();
-        c.drawImage(pics[1], 54, 823, 114, 114);
+        c.drawImage(pics[1], 63, 854, 106, 106);
         c.restore();
-        c.drawImage(pics.at(frame ? -2 : -1), 39, 808, 144, 144);
-        words(demo.name + "   ·   VIP " + level, 195, 873, 47, "white", 544);
-      } else words("XOXMAS", 60, 872, 54);
-      if (!prize) words("私人預覽 · 示意資料", 782, 752, 24, "#becfea", 245);
-      if (date) words(time, personal ? 195 : 60, 927, 33, "#afbcd2");
+        c.drawImage(pics.at(frame ? -2 : -1), 48, 839, 136, 136);
+        words(demo.name + "   ·   VIP " + level, 205, 892, 40, "white", 494);
+      } else words("HOLIDAY DOUBLE SPRINT", 60, 887, 35);
+      if (date) words(time, personal ? 205 : 60, 942, 28, "#afc2df", 510);
     }
+    if (!prize) words("示意資料", 860, 70, 23, "#bbcad9", 135);
     if (ref) {
-      words("邀請碼   " + code, 60, 1018, 44, accent);
+      words(
+        "邀請碼   " + code,
+        identity || !personal ? 60 : 205,
+        date ? 1000 : 960,
+        35,
+        "#c6dcf1",
+        510,
+      );
       const qr = qrcode(0, "M");
       qr.addData(url());
       qr.make();

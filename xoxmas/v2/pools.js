@@ -18,7 +18,7 @@ function render() {
     $("#back").href = "race.html#" + from;
   const choices = rank
     ? [
-        ["trade-rank", "衝榜活動"],
+        ["trade-rank", "VIP 升級衝刺"],
         ["invite-rank", "邀請人榜"],
       ]
     : inv

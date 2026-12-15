@@ -48,7 +48,7 @@
     f.src = ["profile", "trade", "invite", "vip", "trader"].includes(page)
       ? "race.html?review=signin#" + (page === "trader" ? "trader/me" : page)
       : page === "entry"
-        ? "race.html"
+        ? "race.html?entry=1"
         : "index.html";
   </script>
 </html>

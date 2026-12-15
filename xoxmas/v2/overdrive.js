@@ -163,7 +163,7 @@ if (pool) {
     ? "race.html#invite"
     : "pools.html#invite-" + pool.index;
   $("#return").textContent = redeemed
-    ? "返回邀請活動"
+    ? "返回好友邀請衝刺"
     : "返回" + pool.name + "獎池";
   $(".unit").textContent = "獎池價值";
   if (physical) {

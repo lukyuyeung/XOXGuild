@@ -1,0 +1,562 @@
+.scene h1.heading em,
+#entryPoster .posterHero em {
+  display: block;
+  font: 700 11px/1.55 Arial;
+  letter-spacing: 1.6px;
+  color: #ffe0a4;
+}
+body .scene h1.heading {
+  top: 11.8%;
+  font-size: clamp(18px, 2.8dvh, 25px);
+  line-height: 1.2;
+}
+body .scene h1.heading small {
+  margin-top: 2px;
+  font-size: 13px;
+}
+#entryPoster .posterHero h1 {
+  margin-bottom: 1px;
+}
+#entryPoster .posterHero em {
+  margin-bottom: 8px;
+}
+@media (min-width: 960px) {
+  body .scene h1.heading {
+    top: 36%;
+    font-size: clamp(26px, 3vw, 42px);
+  }
+  body .scene h1.heading em {
+    font-size: 15px;
+    letter-spacing: 3px;
+  }
+  body .scene h1.heading small {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  body .scene #event-clock {
+    top: 51%;
+  }
+  #entryPoster .posterHero em {
+    font-size: 15px;
+  }
+}
+body.signed .folio .shelfPage {
+  border: 0;
+  border-radius: 0;
+  gap: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  align-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.signed .folio .trophies {
+  background: linear-gradient(110deg, #121f32bb, #101b2bbb);
+  border: 1px solid #adbdd52b;
+  border-radius: 16px;
+  padding: 0;
+  scrollbar-width: none;
+}
+body.signed .folio .shelfPage .nameSlot:nth-child(n) {
+  grid-column: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+  position: relative;
+  height: clamp(44px, 6.1dvh, 62px);
+  background: transparent;
+}
+body.signed .folio .nameSlot:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a6bce042, transparent);
+}
+body.signed .folio .nameSlot[data-pinned="true"]:before {
+  top: 6px;
+  left: 8px;
+}
+body.signed .folio .nameSlot .titleChip {
+  border: none;
+  box-shadow: none;
+  font-size: 14px;
+  background: transparent;
+  padding: 3px 7px;
+  text-shadow: 0 1px 8px #0007;
+  border-radius: 0;
+}
+body.signed .folio .nameSlot .titleChip:is(.fx8, .fx12, .fx9, .fx13, .fx11) {
+  animation: none;
+}
+body.signed .folio .nameSlot .titleChip:is(.fx4, .fx16) {
+  color: #ffda87;
+}
+body.signed .folio .nameSlot .titleChip:is(.fx8, .fx12) {
+  color: #cfebff;
+}
+body.signed .folio .nameSlot .titleChip:is(.fx9, .fx13) {
+  color: #ffc9a1;
+}
+body.signed .folio .nameSlot .titleChip:is(.fx14, .fx7, .fx18) {
+  color: #e6bcff;
+}
+body.signed .folio .nameSlot .titleChip:is(.fx5, .fx2, .fx10, .fx15) {
+  color: #99f5dd;
+}
+body.signed .folio .nameSlot .titleChip.fx1 {
+  color: #b6d5ff;
+}
+body.signed .folio .nameSlot:is(:hover, :focus-visible) {
+  background: #bcd9ff10;
+}
+body.signed .folio .nameSlot .regalia {
+  max-width: 100%;
+}
+body.signed .folio .nameSlot[aria-pressed="true"]:after {
+  background: linear-gradient(90deg, transparent, #dfbc7c, transparent);
+}
+body.signed
+  .folio
+  .shelfPage:has(.nameSlot:nth-child(3):last-child)
+  .nameSlot:last-child {
+  grid-column: 1/-1;
+}
+body.signed .folio .nameSlot:only-child {
+  grid-column: 1/-1 !important;
+}
+body.signed .folio .caseHead h2 small {
+  font-size: 13px;
+  color: #93a9c4;
+  margin-left: 6px;
+}
+body.signed .folio .arena.shade4 {
+  background: url(station.png) center/100% 100% !important;
+}
+@media (min-width: 960px) {
+  body.signed .folio .shelfPage {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.signed
+    .folio
+    .shelfPage:has(.nameSlot:nth-child(3):last-child)
+    .nameSlot:last-child {
+    grid-column: auto;
+  }
+  body.signed .folio .shelfPage .nameSlot:nth-child(n) {
+    height: 62px;
+  }
+}
+#hall .contestRow {
+  display: grid;
+  grid-template-columns: 11% 36% 28% 25%;
+  align-items: center;
+  border-bottom: 1px solid #8399b12e;
+  line-height: 1.22;
+  font-size: clamp(12px, 3.3vw, 14px);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 0;
+  min-height: 42px;
+}
+#hall .contestRow > div {
+  min-width: 0;
+  white-space: nowrap;
+}
+#hall .contestRow > div:first-child {
+  text-align: center;
+  font-weight: bold;
+}
+#hall .contestRow .who,
+#hall .labels > div:nth-child(2) {
+  text-align: left;
+}
+#hall .who span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#hall .who b {
+  font-size: 0.91em;
+  color: #c0d8fa;
+  flex: none;
+}
+#hall .who .rankLink {
+  padding: 0;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  line-height: 1.28;
+  font-size: inherit;
+  min-width: 0;
+  white-space: nowrap;
+  color: inherit;
+}
+#hall .contestRow small {
+  display: block;
+  font-size: clamp(11px, 2.9vw, 13px);
+  margin-top: 2px;
+  color: var(--muted, #9dadc0);
+  font-weight: 400;
+}
+#hall .who small {
+  color: #c5acd9;
+}
+#hall .est {
+  color: #8dbdff;
+  font-weight: 700;
+  padding-right: 2px;
+}
+#hall .contestRow.isSelf {
+  background: #1674e329;
+  box-shadow: inset 2px 0 #379aff;
+}
+#hall .standings .peek {
+  font-size: inherit;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  min-height: 0;
+  line-height: 1.2;
+  padding: 0;
+  display: inline-block;
+  margin: 0;
+}
+#hall .contestRow.labels {
+  color: var(--muted, #a0afc3);
+  font-size: clamp(10px, 2.8vw, 13px);
+  min-height: 27px;
+  font-weight: 400;
+}
+#hall .leaders {
+  font-size: 13px;
+  min-height: 28px;
+  background: none;
+  color: #8cbbff;
+  padding: 3px 0;
+  text-align: center;
+  width: 100%;
+}
+#hall .asof {
+  padding: 1px 0 4px;
+  text-align: center;
+  font-size: 11px;
+}
+.leaderInfo article {
+  border-top: 1px solid #8999aa47;
+  padding: 13px 0;
+}
+.leaderInfo article p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+body.signed #hall .seat .halo {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+body.signed #hall .halo img {
+  position: absolute;
+  inset: 11%;
+  width: 78%;
+  height: 78%;
+  border: 0;
+}
+body.signed #hall .halo .medalRim {
+  inset: 0;
+}
+body.signed #hall .seat .halo b {
+  bottom: -5px;
+  font-size: 11px;
+  padding: 1px 6px;
+}
+body.signed #hall .seat .podName {
+  min-width: 0;
+  line-height: 1.1;
+}
+body.signed #hall .seat .rankLink {
+  line-height: 1.2;
+  min-height: 0;
+  font-size: 14px;
+  padding: 0;
+  font-weight: 700;
+}
+body.signed #hall .podLevel {
+  font-size: 11px;
+  line-height: 1.1;
+  color: var(--muted, #b5c2d5);
+}
+body.signed #hall .podReward {
+  font-size: 10px;
+  white-space: nowrap;
+}
+body.signed #hall .podReward strong {
+  font-size: 17px;
+  color: var(--metal);
+}
+body.signed #hall .podReward small {
+  display: inline-block;
+  color: #fff;
+  font-size: 10px;
+}
+body.signed #hall .seat .podReward .peek {
+  color: var(--metal);
+  font-weight: 700;
+  font-size: 12px;
+  margin: 0 auto;
+  padding: 0;
+  white-space: nowrap;
+  min-height: 0;
+}
+body.signed #hall .podTitle {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+body.signed #hall .podTitle :is(.titleChip, .regalia) {
+  font-size: 11px;
+  white-space: nowrap;
+  margin: 0;
+  padding: 2px 5px;
+}
+body.signed #hall .podTitle .regalia {
+  width: 98px;
+}
+body.signed:is([data-page="invite"], [data-page="trade"]) #hall .seat .plinth {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 56px;
+  min-height: 0;
+  gap: 3px;
+  padding: 2px;
+  margin-top: 13px;
+}
+body.signed:is([data-page="invite"], [data-page="trade"])
+  #hall
+  .place1
+  .plinth {
+  height: 68px;
+}
+body.signed #hall .seat {
+  align-content: end;
+  justify-items: center;
+  grid-template-columns: 100%;
+  gap: 3px;
+}
+body.signed #hall .seat .plinth {
+  width: 100%;
+}
+body.signed #hall .honorHead small {
+  font-size: 11px;
+  letter-spacing: 1.25px;
+}
+html[data-mode="light"] #hall :is(.est, .leaders, .who b) {
+  color: #045bbc;
+}
+html[data-mode="light"] #hall .who small {
+  color: #69537f;
+}
+@media (max-width: 959px) {
+  body.signed:has(#player) nav:not([hidden]) {
+    display: grid;
+    grid-template-columns: 21% 29% 29% 21%;
+    gap: 0;
+  }
+  body.signed:has(#player) nav a {
+    font-size: clamp(12px, 3.62vw, 16px) !important;
+    letter-spacing: 0;
+    white-space: nowrap;
+    padding-inline: 0;
+    min-width: 0;
+  }
+  body.signed #hall .seats {
+    margin-bottom: 5px;
+  }
+  #hall .contestRow .delta {
+    display: block;
+    line-height: 11px;
+    margin: 0;
+  }
+  body[data-page="invite"] #hall .contestRow {
+    grid-template-columns: 10% 32% 27% 31%;
+  }
+  #hall .est small {
+    font-size: clamp(9px, 2.55vw, 11px);
+  }
+  body.signed .folio .folioRanks small {
+    white-space: nowrap;
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  body.signed #hall .contestRow {
+    min-height: clamp(38px, 5dvh, 44px);
+    padding: 2px 0;
+  }
+}
+@media (min-width: 960px) {
+  body.signed #hall .seat .rankLink {
+    font-size: 17px;
+  }
+  body.signed #hall .podLevel {
+    font-size: 13px;
+  }
+  body.signed #hall .podReward strong {
+    font-size: 21px;
+  }
+  body.signed #hall .seat .podReward .peek {
+    font-size: 16px;
+  }
+  body.signed #hall .podTitle :is(.titleChip, .regalia) {
+    font-size: 13px;
+  }
+  #hall .contestRow {
+    font-size: 15px;
+    min-height: 42px;
+    grid-template-columns: 10% 40% 25% 25%;
+    padding: 4px 0;
+  }
+  #hall .contestRow .who {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  #hall .contestRow .who small {
+    font-size: 12px;
+  }
+  #hall .contestRow .est small {
+    font-size: 12px;
+  }
+  #hall .standings {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  #hall .contestRow:not(.labels) {
+    flex: 1;
+  }
+  #hall .contestRow.labels {
+    font-size: 14px;
+  }
+  #hall .asof {
+    font-size: 12px;
+  }
+  body.signed #hall .honorHead small {
+    font-size: 13px;
+  }
+}
+@media (min-width: 960px) and (max-height: 820px) {
+  #hall .contestRow {
+    min-height: 32px;
+    padding: 2px 0;
+  }
+  #hall .contestRow:not(.labels) {
+    font-size: 14px;
+  }
+  body.signed #hall .seat .plinth {
+    margin-top: 9px;
+  }
+}
+body.signed #hall .seat .plinth {
+  flex-wrap: nowrap;
+  line-height: 1.1;
+}
+body.signed #hall .plinth .podReward {
+  height: auto;
+  line-height: 1.1;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  justify-content: center;
+}
+body.signed #hall .plinth .podReward small {
+  flex: none;
+}
+body.signed #hall .podReward strong {
+  line-height: 1;
+}
+body.signed #hall .contestRow .rankLink,
+body.signed #hall .contestRow .peek {
+  min-height: 0;
+  height: auto;
+  line-height: 1.17;
+  padding: 0;
+}
+body.signed #hall .contestRow.labels {
+  min-height: 26px;
+  padding: 1px 0;
+}
+body.signed #hall .plinth .podReward strong {
+  margin: 0;
+  padding: 0;
+  height: auto;
+  display: inline;
+}
+body.signed #hall .plinth .podTitle {
+  height: 21px;
+  align-items: center;
+}
+@media (max-width: 959px) {
+  body.signed #hall .seats {
+    margin-top: 13px;
+  }
+  body.signed #hall .contestRow:not(.labels) {
+    min-height: clamp(36px, 4.8dvh, 45px);
+    line-height: 1.1;
+  }
+  body.signed #hall .contestRow small {
+    line-height: 1.15;
+  }
+  body.signed #hall {
+    height: auto;
+    min-height: var(--height);
+  }
+  body.signed #hall .pager {
+    margin-top: auto;
+  }
+}
+@media (min-width: 960px) {
+  body.signed #hall .contestRow:not(.labels) {
+    min-height: clamp(30px, 4.15dvh, 42px);
+    padding: 1px 0;
+  }
+  body.signed #hall .contestRow .est small,
+  body.signed #hall .contestRow > div:nth-child(3) small {
+    display: inline-block;
+    margin: 0 0 0 6px;
+    font-size: 11px;
+  }
+  body.signed[data-page="invite"] #hall .contestRow {
+    grid-template-columns: 9% 36% 25% 30%;
+  }
+  body.signed #hall .seats {
+    margin-top: 13px;
+  }
+}
+body.signed .folio .shelfPage .nameSlot .titleChip {
+  background: radial-gradient(
+    ellipse at center,
+    #92adca12,
+    transparent 72%
+  ) !important;
+  border-radius: 20px !important;
+  color: var(--shelf-tone, #c3d7ee) !important;
+  letter-spacing: 0.3px;
+}
+.nameSlot :is(.fx4, .fx6, .fx11, .fx16) {
+  --shelf-tone: #ffda87;
+}
+.nameSlot :is(.fx9, .fx13) {
+  --shelf-tone: #ffc9a1;
+}
+.nameSlot :is(.fx7, .fx14, .fx18) {
+  --shelf-tone: #e6bcff;
+}
+.nameSlot :is(.fx5, .fx2, .fx10, .fx15) {
+  --shelf-tone: #99f5dd;
+}

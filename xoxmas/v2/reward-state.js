@@ -55,6 +55,12 @@ const rewardState = (() => {
     }
   }
   function resume() {
+    if (
+      /(index\.html|\/)$/.test(location.pathname) ||
+      new URLSearchParams(location.search).has("entry") ||
+      document.getElementById("entryPoster")
+    )
+      return;
     const r = read().pending;
     if (
       r &&
@@ -128,5 +134,5 @@ const rewardState = (() => {
     });
     save(state);
   }
-  return { examples, read, issue, set, collect, stash, claim };
+  return { resume, examples, read, issue, set, collect, stash, claim };
 })();
