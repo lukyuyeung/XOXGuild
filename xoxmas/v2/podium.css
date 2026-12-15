@@ -1,0 +1,32 @@
+body .engraved.medalist{background:none!important;overflow:visible;isolation:isolate;position:relative}
+body .engraved.medalist:before{content:"";display:block;position:absolute;inset:0;width:100%;height:100%;background:var(--face) center/100% 100% no-repeat;clip-path:none;animation:none;transform:none;pointer-events:none;z-index:-1}
+body .engraved.medalist i{z-index:0;opacity:.6}
+body .engraved.medalist>span{position:relative;z-index:1}
+body .medalist canvas.fxScene{position:absolute!important;display:block;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);width:135.715%;height:288.89%;max-width:none;max-height:none;z-index:-2;mask-image:radial-gradient(ellipse closest-side,#000 69%,transparent 100%)}
+body :is(.titlePlate,#conditionTip) .medalist canvas.fxScene{width:175%;height:338%}
+body .podTitle .medalist canvas.fxScene,body .wear .medalist canvas.fxScene,body .rankLegend .medalist canvas.fxScene{width:130%;height:215%}
+body #hall .podTitle{overflow:visible}
+body #hall .podReward,body .folio .pilot h1,body .mainHonor small{position:relative;z-index:2}
+body .titlePlate:has(.medalist){margin-block:7px}
+body #conditionTip:has(.medalist){padding-block:27px 12px}
+body #conditionTip:has(.medalist) div{position:relative;margin-top:5px}
+body .vfxStage{position:relative;display:block;isolation:isolate;text-align:center;overflow:hidden;border-radius:20px;border:1px solid #47566d;margin-top:22px;padding:18px 10px 14px;background:radial-gradient(ellipse at 50% 39%,color-mix(in srgb,var(--tone) 21%,#061023),#030815 66%);box-shadow:inset 0 0 40px #02040c}
+.vfxStage .stageRank{font-size:12px;letter-spacing:2.2px;color:#d0dbef;font-weight:700;white-space:pre;position:relative;z-index:2}
+.vfxStage button{padding:0;cursor:pointer;background:none;color:inherit;border:0;font:inherit}
+.vfxStage .stageArt{display:grid;place-items:center;width:100%;height:clamp(195px,52vw,318px)}
+body .stageArt .engraved{width:min(49vw,314px);height:min(12.6vw,81px);font-size:clamp(15px,4.7vw,32px);font-weight:800}
+body .stageArt .medalist canvas.fxScene{width:214.286%;height:500%;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 100%)}
+.vfxStage .replayNote{display:block;position:relative;font-size:12px;color:#b2bfd6;margin-bottom:15px;pointer-events:none}
+.vfxStage .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:620px;margin:auto}
+.vfxStage .choices button{position:relative;background:#152037;border:1px solid #ffffff17;padding:10px 2px;font-size:clamp(12px,3.5vw,15px);border-radius:10px;min-height:42px}
+.vfxStage .choices button[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 18%,#0d172a);color:white}
+article .medalist{cursor:pointer}
+article .medalist:focus-visible{outline:2px solid #fff}
+body .gallery44 .rack44 .medalist canvas.fxScene{width:118%;height:254%}
+body .mainHonor .medalist canvas.fxScene{width:161%;height:305%}
+body .mainHonor:has(.medalist){gap:18px}
+body .podTitle .medalist canvas.fxScene{mask-image:radial-gradient(ellipse closest-side,#000 55%,transparent 100%)}
+@media (max-width:359px){
+ body .stageArt .engraved{font-size:4.3vw}
+ body .mainHonor .medalist canvas.fxScene{width:148%}
+}

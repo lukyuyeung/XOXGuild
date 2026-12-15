@@ -1,5 +1,7 @@
 (() => {
 const copy={
+  "重播稱號特效":"Replay title effect",
+  "點按稱號重播特效":"Tap the title to replay",
   "取得日期": "Earned ",
   "XOXMAS 2026–2027 跨年雙衝刺": "XOXMAS 2026–2027 Holiday Double Sprint",
   "XOXMAS 開場動畫": "XOXMAS intro",

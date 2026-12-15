@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XOXMAS · Title collection</title>
-<script src="locale.js?v=44"></script>
+<script src="locale.js?v=45"></script>
 <link rel="stylesheet" href="locale.css?v=44">
 <link rel="stylesheet" href="gallery.css?v=44">
 <style>
@@ -19,10 +19,15 @@ main>div:first-child .engraved{max-width:242px}
 @media(max-width:800px){body main{display:block}}
 @media(min-width:801px){body main>div:not(:first-child) article{--h:90px}body main>div:not(:first-child) .engraved{font-size:clamp(12px,1.53vw,15px)}}
 </style>
-</head>
+<link rel="stylesheet" href="podium.css?v=45"><script defer src="podium.js?v=45"></script></head>
 <body>
 <header><img src="fast-logo.webp" alt="XOXMAS"><button class="languageButton" type="button">EN</button></header>
 <section><h1>稱號收藏</h1><small>2026 / 27</small></section>
+<div class="vfxStage">
+<div class="stageRank"></div>
+<button class="stageArt" aria-label="重播稱號特效"></button>
+<small class="replayNote">點按稱號重播特效</small>
+<div class="choices"><button data-choice="0">交易王者</button><button data-choice="1">銀穹交易師</button><button data-choice="2">赤曜交易師</button><button data-choice="3">邀請王者</button><button data-choice="4">銀翼召集者</button><button data-choice="5">星火召集者</button></div></div>
 <main></main>
 <script>
 const names=['','菜鳥交易員','星際領航員','極光先鋒','巔峰交易員','XOXMAS 聖誕星','交易王者','百強交易員','銀穹交易師','赤曜交易師','千強先鋒','邀請王者','銀翼召集者','星火召集者','人脈領航員','連結先鋒','日冕統領','星海主宰','永恆星尊'];
