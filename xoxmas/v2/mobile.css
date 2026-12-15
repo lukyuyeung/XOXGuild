@@ -909,7 +909,11 @@ body[data-page="vip"]:has(.passport .raise) .steps {
   --flare: #ff8bea;
 }
 :is(.fx4, .fx5, .fx6, .fx7):after {
-  content: "✦";
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);
   position: absolute;
   font-size: 15px;
   color: var(--flare);
@@ -919,7 +923,11 @@ body[data-page="vip"]:has(.passport .raise) .steps {
   animation: spark14 2s ease-in-out infinite alternate;
 }
 :is(.fx6, .fx7):before {
-  content: "✦";
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);
   position: absolute;
   left: -4px;
   bottom: -6px;

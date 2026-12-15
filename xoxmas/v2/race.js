@@ -34,7 +34,7 @@ const pages = {
   vip: "升級禮遇",
 };
 const btn = (key, text, c = "") =>
-  `<button class="${c}" data-do="${key}">${text}</button>`;
+  `<button type="button" class="${c}" data-do="${key}">${text}</button>`;
 const dlg = $("dialog");
 dlg.id = "overlay";
 let page,
@@ -62,10 +62,11 @@ try {
     ),
   );
 } catch {}
-if (new URLSearchParams(location.search).has("entry")) {
+// Entry is a preview gate. Restoring this document must not restart onboarding.
+const reloading =
+  performance.getEntriesByType("navigation")[0]?.type === "reload";
+if (new URLSearchParams(location.search).has("entry") && !reloading)
   demo.auth = false;
-  history.replaceState(null, "", "race.html#profile");
-}
 if (demo.auth) {
   demo.joined = true;
   demo.joinedBeforeTrade = true;
@@ -254,7 +255,7 @@ function particles(kind, count) {
     Array.from(
       { length: count },
       (_, i) =>
-        `<i style="left:${(i * 37 + 3) % 98}%;animation-delay:-${(i * 0.71) % 4}s;animation-duration:${2 + (i % 6) * 0.36}s">${i % 3 ? "•" : "❄"}</i>`,
+        `<i class="${i % 3 ? "powder" : "flake"}" style="left:${(i * 37 + 3) % 98}%;animation-delay:-${(i * 0.71) % 4}s;animation-duration:${2 + (i % 6) * 0.36}s"></i>`,
     ).join("") +
     "</span>"
   );
@@ -306,7 +307,11 @@ function showLevelPoster(prize) {
   panel.querySelector("button").onclick = () => {
     const current = rewardState.read().pending;
     if (!current || current.id !== prize.id) {
-      location.reload();
+      panel.close();
+      panel.remove();
+      render();
+      if (current) restoreDraw();
+      else vault();
       return;
     }
     rewardState.set(current, "opened");
@@ -778,7 +783,7 @@ function trade() {
   ];
   return `<section class="score contest">
   <div class="numbers"><div><small>我的排名</small><strong>${rank}</strong></div><div><small>預估獎金</small><strong>${earned}</strong></div></div>
-<div class="qualify">${checks.map(([num, min, label]) => `<div><span><i class="${num >= min ? "pass" : "fail"}" aria-label="${num >= min ? "已達標" : "未達標"}">${num >= min ? "✓" : "✕"}</i>${label}</span><b>${fmt(num)} / ${fmt(min)}</b></div>`).join("")}</div>
+<div class="qualify">${checks.map(([num, min, label]) => `<div><span><i class="${num >= min ? "pass" : "fail"}" aria-label="${num >= min ? "已達標" : "未達標"}">${icon(num >= min ? "check" : "close")}</i>${label}</span><b>${fmt(num)} / ${fmt(min)}</b></div>`).join("")}</div>
  ${inRank ? `<div class="chase"><span>距第 17 名差 ${fmt(members[16].volume - members[17].volume)} USDT</span>${btn("rankShare", "分享排名 ↗", "rankShare")}</div>` : ""}</section>
  <button class="festive" data-do="awards">${particles("snow", 28)}<span>VIP 升級衝刺獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img class="present" alt="" src="../assets/xoxmas-v10/gift-4.png"></button>
  ${portal()}`;
@@ -975,7 +980,7 @@ function guest() {
  <div class="double36">活動期間 <b>VIP XP ×2</b>　·　開戶即自動參賽</div>
  ${btn("signup", "註冊全新 XOX 帳戶　›", "join36")}
  ${btn("signin", "已在活動期間開戶？登入", "login36")}
- <small class="fine36">私人預覽 · 不會建立真實帳戶</small></div></dialog>`;
+ <small class="fine36">私人預覽 · 從 VIP 0 開始，不會建立真實帳戶</small></div></dialog>`;
 }
 function switchAccount(data) {
   for (const k of Object.keys(demo)) delete demo[k];
@@ -988,7 +993,7 @@ function switchAccount(data) {
     : "XOXMAS-0826";
   referralLink = new URL("index.html?ref=" + referralCode, location.href).href;
   rankPage = 1;
-  history.replaceState(null, "", location.pathname + "#profile");
+
   dlg.close();
   save();
   render();
@@ -1205,12 +1210,23 @@ document.addEventListener("click", async (e) => {
         return shareCard(false, null, false, null, true);
       case "card":
         return shareCard();
-      case "signup":
-      case "signin":
+      case "signin": {
+        let resume = "";
+        try {
+          if (localStorage.xoxStarterDemo)
+            resume = btn(
+              "resumeStarter",
+              "繼續使用上次註冊的帳戶",
+              "soft wide",
+            );
+        } catch {}
         return modal(
-          key === "signup" ? "註冊新 XOX 帳戶" : "登入 XOX",
-          `<p>${key === "signup" ? "從 VIP 0、0 XP 開始。模擬成交累計 500 USDT，活動雙倍 XP 即可升至 VIP 1。" : "繼續查看預覽帳戶的戰績與獎品。"}<br>私人試玩，不會建立真實帳戶或下單。</p>${btn(key === "signup" ? "startVIP" : "auth", key === "signup" ? "以新戶開始試玩" : "進入 VIP 8 預覽帳戶", "wide")}${key === "signin" && localStorage.xoxStarterDemo ? btn("resumeStarter", "繼續使用上次註冊的帳戶", "soft wide") : ""}`,
+          "登入 XOX",
+          "<p>繼續查看預覽帳戶的戰績與獎品。<br>私人試玩，不會建立真實帳戶或下單。</p>" +
+            btn("auth", "進入 VIP 8 預覽帳戶", "wide") +
+            resume,
         );
+      }
       case "practice":
         if (!demo.auth || !practice) return;
         return modal(
@@ -1271,7 +1287,13 @@ document.addEventListener("click", async (e) => {
           ...JSON.parse(localStorage.xoxStarterDemo || "{}"),
           auth: true,
         });
-      case "startVIP": {
+      case "signup": {
+        e.preventDefault();
+        if (demo.auth || !e.target.isConnected) return;
+        let invitedBy = null;
+        try {
+          invitedBy = sessionStorage.xoxRef || null;
+        } catch {}
         const user = {
           auth: true,
           starter: true,
@@ -1279,7 +1301,7 @@ document.addEventListener("click", async (e) => {
           uid:
             crypto.randomUUID?.() ||
             Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-"),
-          invitedBy: sessionStorage.xoxRef || null,
+          invitedBy,
           beforeTrade: true,
           vip: 0,
           xp: 0,
@@ -1382,9 +1404,7 @@ $("nav").onclick = (e) => {
     );
   }
 };
-window.addEventListener("pageshow", (e) => {
-  if (e.persisted) location.reload();
-});
+
 document.addEventListener("click", (e) => {
   if (
     document.body.dataset.page === "trader" &&
@@ -1420,9 +1440,9 @@ function restoreDraw() {
   else showExchange(waiting);
 }
 restoreDraw();
-// Review links open the same confirmation dialogs as the public entry buttons.
+// A preview URL never creates an account without a tap.
 const reviewAction = new URLSearchParams(location.search).get("review");
-if (!demo.auth && ["signup", "signin"].includes(reviewAction)) {
+if (!demo.auth && reviewAction === "signin") {
   document.querySelector('[data-do="' + reviewAction + '"]')?.click();
 }
 

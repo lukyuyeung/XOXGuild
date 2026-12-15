@@ -233,7 +233,11 @@ small {
 }
 .hero:before,
 .hero:after {
-  content: "✦";
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);
   position: absolute;
   color: white;
   right: 40%;
