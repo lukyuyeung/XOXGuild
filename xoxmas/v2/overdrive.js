@@ -68,7 +68,7 @@ const previewKey = location.search;
 if (reward?.origin === "preview" && reward.previewKey !== previewKey) {
   const state = rewardState.read();
   delete state.pending;
-  localStorage.setItem("xox.overdrive.v1", JSON.stringify(state));
+  localStorage.setItem(rewardState.key, JSON.stringify(state));
   reward = null;
 }
 if (!reward) {
@@ -96,7 +96,7 @@ const pool = redeemed
     : null;
 const item = pool?.items.find((x) => x.amount === reward.amount);
 const realBox = !pool && (reward.origin !== "preview" || requested === "vip");
-const vipItem = vipPrize(reward.level || 1);
+const vipItem = vipPrize(reward.level || 1, reward.amount);
 const physical = item ? !item.cash : realBox;
 const floor = pool?.minimum ?? (physical ? 1 : 3);
 const grade = pool?.grade ?? 1;
@@ -119,7 +119,7 @@ if (physical) {
   };
   const ids = item
     ? item.description.split(" / ").map((name) => illustrations[name])
-    : vipItem.index
+    : vipItem.index || vipItem.slot !== 2
       ? []
       : [9, 10];
   for (const id of ids) {
@@ -132,11 +132,13 @@ if (physical) {
 }
 if (physical && !pool) {
   $(".unit").textContent = "參考價值 USD";
-  if (vipItem.index) {
+  if (vipItem.index || vipItem.slot !== 2) {
     $(".products").innerHTML = `<img src="${vipItem.pic}" alt="">`;
     $("#physical h2").textContent = vipItem.description;
     $("#physical small").textContent = vipItem.box + "盲盒 · " + vipItem.rank;
-    $("#physical p").textContent = "示例獎品 · 圖示為所屬盲盒";
+    $("#physical p").textContent = vipItem.index
+      ? "示例獎品 · 圖示為所屬盲盒"
+      : "私人試玩 · 不會實際派發";
   }
 }
 if (pool) {
@@ -234,9 +236,7 @@ function prepare() {
   finalTier = pool
     ? Math.round(4 * (1 - item.slot / (pool.items.length - 1)))
     : physical
-      ? vipItem.index
-        ? 0
-        : 2
+      ? vipItem.slot
       : [4, 15, 30, 99].filter((n) => reward.amount >= n).length;
   // Seed the choreography per award so rewind/reload cannot reshuffle it.
   let seed = parseInt(reward.id, 36) >>> 0;
@@ -366,6 +366,7 @@ $("#sound").onclick = () => {
 };
 function change(x) {
   phase = x;
+  $("#auto").hidden = x === "done" || x === "receipt";
   $("#intro").inert = x !== "upgrade";
   app.dataset.phase = x;
   const names = {
@@ -377,10 +378,14 @@ function change(x) {
   };
   $("#label").textContent = names[x] || "先鋒盲盒";
   $(".sr").textContent =
-    x === "done" ? reward.amount + " USDT" : names[x] || "";
+    x === "done"
+      ? physical
+        ? (item || vipItem).description
+        : reward.amount + " USDT"
+      : names[x] || "";
   $("#press span").textContent =
     {
-      idle: "長按充能",
+      idle: "長按 5 秒充能",
       charge: automatic ? "自動充能中" : "持續按住",
       rewind: "繼續充能",
       stop: "能量釋放",
@@ -415,6 +420,7 @@ function boot() {
     $("#reason").textContent = "示範金額不代表先鋒盲盒獎品";
   }
   if (!pool && realBox) {
+    $("#open-now").textContent = "開啟盲盒　›";
     app.classList.add("levelup");
     const to = reward.level || (reward.origin === "vip8" ? 8 : 1),
       prev = feeTable[to - 1],
@@ -450,7 +456,7 @@ $("#open-now").onclick = () => {
   if (phase === "upgrade") {
     change("idle");
     paint();
-    begin(true);
+    rewardState.set(reward, "opened");
   }
 };
 function begin(isAuto = false) {

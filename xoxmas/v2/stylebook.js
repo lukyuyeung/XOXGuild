@@ -23,19 +23,38 @@ const titleForVIP = {
   50: "星海主宰",
   75: "永恆星尊",
 };
-function vipPrize(l) {
+// Preview draw only. Production must persist the server award ID.
+function drawVanguard() {
+  let n = (crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296) * 100;
+  const rows = prizes.tiers[0].items;
+  const row = rows.find((r) => (n -= parseFloat(r[1])) < 0) || rows.at(-1);
+  return Number(row[3].slice(1));
+}
+function vipPrize(l, amount) {
   const i = Math.max(
       0,
       prizes.tiers.findLastIndex((x) => x.min <= l),
     ),
     tier = prizes.tiers[i],
-    row = tier.items[i === 0 ? 2 : 0];
+    row =
+      (i === 0 && tier.items.find((r) => Number(r[3].slice(1)) === amount)) ||
+      tier.items[i === 0 ? 2 : 0];
+  const slot = tier.items.indexOf(row);
   return {
     box: tier.name[0].replace(/盲盒$/, ""),
     description: row[2],
     rank: row[0],
     amount: Number(row[3].replace(/[^0-9.]/g, "")),
-    pic: i ? "vip-" + i + ".webp" : "product-9.webp",
+    pic: i
+      ? "vip-" + i + ".webp"
+      : [
+          "vip-gift1.svg",
+          "vip-gift5.svg",
+          "product-9.webp",
+          "vip-tag.svg",
+          "vip-phone.svg",
+        ][slot],
+    slot,
     index: i,
   };
 }

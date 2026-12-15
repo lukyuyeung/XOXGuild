@@ -96,7 +96,10 @@ function shareCard(
   });
   function words(t, x, y, s, col = "#fff", max = 945) {
     c.fillStyle = col;
-    c.font = "bold " + s + "px Arial,sans-serif";
+    c.font =
+      "bold " +
+      s +
+      "px Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
     c.fillText(t, x, y, max);
   }
   function draw() {
@@ -284,7 +287,10 @@ function shareCard(
             : lines;
       display.forEach((v, i) => {
         const size = display.length > 1 ? 48 : 100;
-        c.font = "bold " + size + "px Arial,sans-serif";
+        c.font =
+          "bold " +
+          size +
+          "px Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
         words(
           v,
           56,

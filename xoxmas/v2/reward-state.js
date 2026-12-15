@@ -1,6 +1,13 @@
 // Local prototype only. Live rewards must come from an authenticated, idempotent API.
 const rewardState = (() => {
-  const key = "xox.overdrive.v1";
+  let key = "xox.overdrive.v1";
+  try {
+    const starter =
+      sessionStorage.xoxStarter === "yes" &&
+      JSON.parse(localStorage.xoxStarterDemo || "{}");
+    if (starter?.isolated && starter.uid) key += "." + starter.uid;
+  } catch {}
+
   function read() {
     try {
       return JSON.parse(localStorage.getItem(key) || "{}");
@@ -134,5 +141,5 @@ const rewardState = (() => {
     });
     save(state);
   }
-  return { resume, examples, read, issue, set, collect, stash, claim };
+  return { key, resume, examples, read, issue, set, collect, stash, claim };
 })();
