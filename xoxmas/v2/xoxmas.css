@@ -143,3 +143,47 @@ dialog.benefit #example{background:linear-gradient(#fff,#cce0ff);box-shadow:0 3p
 .complete .tree-art,.complete .start{animation:allGifts 1.4s ease-out}
 @keyframes allGifts{40%{filter:brightness(1.35) drop-shadow(0 0 14px #ffdf77)}}
 }
+
+/* Reserve the app chrome before sizing the room, including the opening animation. */
+body:has(.scene) {
+  --app-width:min(100vw,440px);
+  --top:calc(clamp(46px,7.2dvh,60px) + env(safe-area-inset-top,0px));
+  --room:calc(100dvh - var(--top) - var(--bottom));
+  background:#060e1f;
+  min-height:0;
+  height:100dvh;
+  grid-template-columns:var(--app-width);
+  grid-template-rows:var(--room);
+  place-content:center;
+  padding:var(--top) 0 var(--bottom);
+  box-sizing:border-box;
+}
+.appTop {
+  position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:110;
+  display:flex;align-items:center;gap:10px;width:var(--app-width);height:var(--top);
+  padding:env(safe-area-inset-top,0px) 5% 0;background:#101010;border-bottom:1px solid #282828;
+  padding-inline:min(5vw,22px);pointer-events:none;font:16px Arial,sans-serif
+}
+.appTop img{width:17.8%;margin-right:auto}
+.appTop span{color:#101010;background:#f6f6f6;border-radius:8px;padding:7px 9px}
+.appTop svg{width:34px;height:34px;border:1px solid #36363b;border-radius:8px;padding:4px;stroke:#aaaabc;stroke-width:2;stroke-linecap:round}
+body:has(.scene) .appRail{width:var(--app-width)}
+body .scene{min-height:0;width:100%;height:100%;aspect-ratio:auto}
+body :is(.launch,.gift-transition){inset:var(--top) 0 var(--bottom);width:var(--app-width);margin:auto}
+.launch-stage{width:min(88vw,386px)}
+.gift-transition-stage{width:min(var(--app-width),var(--room))}
+.scene #event-clock{margin:0}
+@media(max-height:720px){
+ .scene h1.heading{font-size:3dvh}
+ .scene nav .start{height:44px;top:auto;bottom:1%}
+ .scene #event-clock{top:auto;bottom:calc(2% + 44px);height:6%}
+ .scene .prompt{padding-block:0.35cqw}
+}
+.scene .gift{grid-template: minmax(0,1fr) / minmax(0,1fr)}
+.scene .tree-art,.scene .tree-star-glow{top:25%;height:61%}
+.scene .window{top:26%}
+@media(max-height:720px){
+ .scene .gift-4{top:67%;height:13%}
+ .scene .gift-2{top:69%;height:11%}
+ .scene .tree-art,.scene .tree-star-glow{top:25%;height:59%}
+}
