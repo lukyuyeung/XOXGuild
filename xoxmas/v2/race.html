@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
+    <meta charset="utf-8"><script src="locale.js?v=42"></script>
     <script src="stylebook.js?v=41a"></script><script src="fees.js"></script>
-    <meta charset="utf-8" />
+
   <link rel="stylesheet" href="frame.css?v=41a"><script defer src="frame.js"></script>
 <script src="reward-state.js?v=41a"></script>
     <link rel="icon" href="xox.png" />
@@ -12,18 +13,18 @@
     <link rel="stylesheet" href="race.css?v=41a" />
     <script defer src="campaign-data.js"></script>
     <script defer src="theme.js?v=41a"></script>
-    <script defer src="invitation.js"></script><script defer src="aura.js?v=41a"></script><script defer src="capsule.js?v=41a"></script><script defer src="race.js?v=41a"></script>
+    <script defer src="invitation.js"></script><script defer src="aura.js?v=41a"></script><script defer src="capsule.js?v=42"></script><script defer src="race.js?v=42"></script>
     <script defer src="qrcode.js"></script><link rel="stylesheet" href="mobile.css?v=41a">
-    <script defer src="card.js?v=41a"></script>
+    <script defer src="card.js?v=42"></script>
   <link rel="stylesheet" href="layout.css?v=41a">
-<link rel="stylesheet" href="atelier.css?v=41a"><link rel="stylesheet" href="sprint.css?v=41a"><link rel="stylesheet" href="type.css?v=41a"><link rel="stylesheet" href="promotion.css?v=41a"><link rel="stylesheet" href="winter36.css?v=41a"><link rel="stylesheet" href="polish.css?v=41a"></head>
+<link rel="stylesheet" href="atelier.css?v=41a"><link rel="stylesheet" href="sprint.css?v=41a"><link rel="stylesheet" href="type.css?v=41a"><link rel="stylesheet" href="promotion.css?v=41a"><link rel="stylesheet" href="winter36.css?v=41a"><link rel="stylesheet" href="polish.css?v=41a"><link rel="stylesheet" href="locale.css?v=42"></head>
   <body>
     <header>
       <div class="wrap">
         <a class="backHome" href="index.html#home" aria-label="返回活動首頁">‹</a><a class="eventLogo" href="index.html#home" aria-label="XOXMAS"
           ><img src="fast-logo.webp" alt="XOXMAS"
         /></a>
-        <button data-do="rules">活動規則</button><button id="theme-switch" aria-label="切換顯示主題">淺色</button>
+        <button data-do="rules">活動規則</button><button type="button" class="languageButton">EN</button><button id="theme-switch" aria-label="切換顯示主題">淺色</button>
       </div>
     </header>
     <div id="player"></div>
@@ -793,6 +794,7 @@ main[data-tier="5"]:before{box-shadow:inset 0 0 12px #fff4af99,inset 0 0 64px #f
 #physical small{display:none}
 #physical h2 {font-size:min(5.6cqw,3dvh);line-height:1.2;color:white;margin:1.1dvh 0 .5dvh;text-wrap:balance}
 #physical p{font-size:min(4.2cqw,2.1dvh);color:var(--light);font-weight:600}
+#physical p:lang(en):after{content:" · Illustration only"}
 #physical p:after{content:"  ·  圖片僅供參考";font-size:.78em;color:#c2d0de;font-weight:400}
 .physical #receipt #earned{font-size:min(6.8cqw,4dvh);text-wrap:balance}
 .physical[data-phase="done"] .stage .atmosphere{mask-image:linear-gradient(black 40%,transparent 84%)}

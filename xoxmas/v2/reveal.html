@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
+    <meta charset="utf-8"><script src="locale.js?v=42"></script>
     <script defer src="stylebook.js?v=36"></script><script defer src="fees.js"></script>
-    <meta charset="utf-8" />
+
   <link rel="stylesheet" href="frame.css?v=36"><script defer src="frame.js"></script>
     <meta
       name="viewport"
@@ -13,13 +14,13 @@
     <link rel="icon" href="../assets/xoxmas-v8/user-logo.png" />
     <link rel="stylesheet" href="overdrive.css?v=m37" />
     <script defer src="reward-state.js?v=m36"></script>
-    <script defer src="campaign-data.js"></script><script defer src="invitation.js"></script><script defer src="capsule.js?v=37"></script>
+    <script defer src="campaign-data.js"></script><script defer src="invitation.js"></script><script defer src="capsule.js?v=42"></script>
   <link rel="stylesheet" href="layout.css?v=36">
-<link rel="stylesheet" href="atelier.css?v=36"><link rel="stylesheet" href="type.css?v=36"><script async src="loading.js?v=36"></script></head>
+<link rel="stylesheet" href="atelier.css?v=36"><link rel="stylesheet" href="type.css?v=36"><script async src="loading.js?v=36"></script><link rel="stylesheet" href="locale.css?v=42"></head>
   <body>
     <div id="boxLoading" role="status" style="position:fixed;inset:0;z-index:9999;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#0b3971,#030e20 65%);color:white"><img width="158" style="margin:auto" src="poster.webp" alt=""><strong>正在準備盲盒…</strong><a hidden href="" style="color:#96cdff;padding:14px">重新載入</a></div>
     <main id="app" data-phase="upgrade">
-      <header>
+      <header><button type="button" class="languageButton">EN</button>
         <img src="xox.png" alt="XOX" /><button
           id="sound"
           aria-label="音效"

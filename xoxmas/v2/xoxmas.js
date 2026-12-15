@@ -359,10 +359,10 @@ function updateEventClock(now=Date.now()){
  const timer=document.getElementById('event-clock');
  if(now>=end){timer.textContent='活動已結束 · 獎勵結算中';return}
  const left=Math.ceil(((now<start?start:end)-now)/1000);
- timer.innerHTML=(now<start?'距離活動開始':'距離活動結束')+[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map((n,i)=>'<b>'+String(n).padStart(2,'0')+'</b>'+'天時分秒'[i]).join('');
+ timer.innerHTML=(now<start?'距離活動開始':'距離活動結束')+[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map((n,i)=>'<b>'+String(n).padStart(2,'0')+'</b>'+(document.documentElement.lang==='en'?'dhms':'天時分秒')[i]).join('');
 }
 updateEventClock();
-setInterval(updateEventClock,1000);
+setInterval(updateEventClock,1000);addEventListener("xoxlanguage",()=>updateEventClock());
 
 const inbound=new URLSearchParams(location.search).get('ref');
 if(inbound&&/^[A-Za-z0-9-]{3,32}$/.test(inbound))sessionStorage.xoxRef=inbound;

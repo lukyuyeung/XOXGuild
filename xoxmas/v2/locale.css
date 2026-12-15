@@ -1,0 +1,71 @@
+@font-face{font-family:XOXInter;src:url(xox-inter.woff2) format("woff2");font-weight:400;font-display:swap}
+html:lang(en){--xox-font:XOXInter,Arial,sans-serif}
+html:lang(en) body,html:lang(en) body :is(h1,h2,h3,h4,label,small,p,span,em,b,strong,div,button,input,select,a,td,th,time){font-family:XOXInter,Arial,sans-serif!important;letter-spacing:normal}
+body button.languageButton{display:inline-flex;justify-content:center;align-items:center;cursor:pointer;pointer-events:auto;font:700 14px/1 Arial,sans-serif!important;padding:0 8px;min-width:42px;height:36px;border-radius:11px;border:1px solid #8592ad70;background:#172337;color:#f2f7ff;white-space:nowrap;flex:none}
+body .scene>.languageButton{display:none}
+@media(min-width:960px){body .scene>.languageButton{display:flex;position:absolute;right:3%;top:3%;z-index:100}}
+#entryPoster .languageButton{position:absolute;top:12px;right:90px;z-index:5;border-radius:22px;background:#061833ee}
+#entryPoster .masBrand{max-width:calc(100% - 133px)}
+.extraLang{text-align:right;padding:7px}
+html:lang(en) .scene .heading em,html:lang(en) #entryPoster .english36{display:none!important}
+html:lang(en) #entryPoster .winterStage h1{width:59%;text-wrap:balance;line-height:1.06;font-size:clamp(22px,6.8vw,30px)}
+html:lang(en) #entryPoster .dates36 b{font-size:14px;line-height:1.35;text-wrap:balance}
+html:lang(en) #entryPoster .loot36 :is(b,small){white-space:normal;line-height:1.15}
+html:lang(en) #entryPoster .loot36 small{font-size:12px}
+html:lang(en) #entryPoster .loot36 b{font-size:14px}
+html:lang(en) #entryPoster .jackpot36 span{font-size:14px}
+html:lang(en) body :is(.guideTabs,.editTabs){flex-wrap:wrap}
+html:lang(en) body :is(.guide,.giftRead,.partner,.editor,.sharePanel) :is(p,h2,h3,h4,small){overflow-wrap:anywhere;white-space:normal;line-height:1.4}
+html:lang(en) body .guide p{font-size:15px}
+html:lang(en) .guide td,html:lang(en) .guide th{white-space:normal;overflow-wrap:anywhere}
+html:lang(en) body .partnerHero h3{max-width:58%;line-height:1.1}
+html:lang(en) body .accelerate span{font-size:0}
+html:lang(en) body .accelerate span strong{font-size:clamp(22px,6vw,28px)}
+html:lang(en) body .locker .accelerate strong:before{content:"Up to ";font-size:14px}
+html:lang(en) body .locker .accelerate b{font-size:13px}
+html:lang(en) body .giftDetail strong{font-size:18px}
+html:lang(en) .actions button{font-size:12px}
+html:lang(en) .refStats div{min-width:0}
+html:lang(en) .refStats small{white-space:normal}
+html:lang(en) .festive span{max-width:68%;white-space:normal;line-height:1.25}
+html:lang(en) .contestRow .who small.rankReward{letter-spacing:-.3px}
+html:lang(en) .contestRow .est{white-space:normal}
+html:lang(en) .contestRow .est button{white-space:normal;line-height:1.2}
+html:lang(en) .seat .plinth button{white-space:normal;line-height:1.1}
+html:lang(en) .appRail div{font-size:11px}
+html:lang(en) .shower{pointer-events:none}
+html:lang(en) body #event-clock{font-size:14px}
+html:lang(en) body #physical p:after{content:" · Illustration only"}
+@media(max-width:959px){
+body:has(#player) header .wrap{gap:5px}
+body:has(#player) header .eventLogo{min-width:0;flex:1}
+body:has(#player) header .eventLogo img{max-width:100%;object-fit:contain;object-position:left}
+body:has(#player) header .wrap button{min-width:40px;padding-inline:7px;font-size:14px}
+html:lang(en) body.signed:has(#player) nav a{font-size:clamp(12px,3.46vw,15px)!important}
+html:lang(en) body.signed .passport .rates{font-size:13px}
+html:lang(en) body.signed .passport .goal{font-size:14px}
+html:lang(en) body .score h2,html:lang(en) body .myRanks h2{font-size:16px}
+html:lang(en) body .bonusLine{font-size:12px}
+html:lang(en) body .step .prize span{font-size:14px}
+html:lang(en) body .step .prize{gap:5px}
+html:lang(en) .score .referralHead h2{font-size:15px}
+html:lang(en) body .referralHead small{font-size:12px}
+html:lang(en) body .titleChip{font-size:11px}
+html:lang(en) body .qualify{gap:4px}
+html:lang(en) body .qualify span{font-size:12px}
+html:lang(en) body .holidayHead h2{font-size:16px}
+}
+html:lang(en) body[data-page="vip"] .ladder .step .prize span{white-space:normal;line-height:1.18;overflow:visible;text-overflow:clip}
+html:lang(en) #hall .contestRow .est small{white-space:normal;font-size:12px;line-height:1.2}
+html:lang(en) #hall .contestRow .who .rankLink{white-space:normal;overflow-wrap:anywhere;text-align:left}
+@media(max-width:360px){
+html:lang(en) #hall .contestRow.labels>div{white-space:normal;line-height:1.1}
+html:lang(en) #hall .contestRow.labels{min-height:30px}
+html:lang(en) #hall .contestRow .who small.rankReward{font-size:10px;padding-inline:2px}
+html:lang(en) #hall .contestRow .est small{font-size:11px}
+html:lang(en) #hall .contestRow .rankLink{font-size:11px}
+}
+@media(min-width:960px){
+html:lang(en) #entryPoster .winterStage h1{width:100%;text-align:center;margin-inline:auto}
+#entryPoster .winterStage .languageButton{top:18px;right:auto;left:12px}
+}

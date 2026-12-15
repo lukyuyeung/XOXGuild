@@ -340,6 +340,7 @@ function openReward(panel, prize) {
   root.append($("#drawMarkup").content.cloneNode(true));
   const rail = document.querySelector(".appRail");
   if (rail) root.append(rail.cloneNode(true));
+  window.xoxObserve(root);
   runCapsule(root, (action) => {
     panel.close();
     panel.remove();
@@ -571,14 +572,14 @@ function traderPage(d) {
  <div class="arena shade${d.cover}"></div>${particles("snow", 20)}
  <div class="folioTop"><span>TRADER　/　26–27</span>${tool}</div>
  <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="${crestFile(mine ? frameChoice("portraitFrame") : unlockedTier(vip))}" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
- <h1>${name}</h1>
+ <h1 translate="no">${name}</h1>
  ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${chip(active)}</button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}<small>公會　—</small></div>` : `<p>未公開個人檔案</p><p>${d.inv ? "好友邀請衝刺" : "VIP 升級衝刺"}　#${d.r}</p>`}
  </div>
  ${
    open
      ? `<div class="folioStats"><h2>本期戰績</h2>
  <div class="duo">${stat("合資格交易量 · USDT", d.volume)}${stat("總回報率", d.roi)}</div>
- <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("VIP 升級衝刺", d.trade)}${stat("好友邀請衝刺", d.invite)}</div></div>
+ <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("VIP衝刺", d.trade)}${stat("邀請衝刺", d.invite)}</div></div>
  <div class="caseHead"><h2>稱號收藏 <small>${set.length}</small></h2>${mine ? btn("titles", "精選展示 ›", "link") : set.length > 6 ? "<small>左右滑動</small>" : ""}</div>
  <div class="trophies">${Array.from(
    { length: Math.ceil(set.length / 6) },
@@ -797,7 +798,7 @@ let referralLink = new URL("index.html?ref=" + referralCode, location.href)
 async function copyInvite() {
   const field = $("#inviteURL");
   try {
-    await navigator.clipboard.writeText(referralLink);
+    await navigator.clipboard.writeText(field.value);
   } catch {
     field.focus();
     field.select();
@@ -813,6 +814,12 @@ async function copyInvite() {
     setTimeout(() => (button.innerHTML = icon("copy") + "複製"), 1800);
   }
 }
+function sharedInvite(){
+ const dest=new URL(referralLink);
+ if(document.documentElement.lang==="en")dest.searchParams.set("lang","en");
+ return dest.href;
+}
+addEventListener("xoxlanguage",()=>{const field=$("#inviteURL");if(field)field.value=sharedInvite();});
 function invite() {
   const ranked = points() > 0;
   const nextBox = [...invitePools]
@@ -820,7 +827,7 @@ function invite() {
     .find((p) => Number(p.cost) > available());
   return `<section class="score contest referrals">
  <div class="row referralHead"><h2>我的邀請連結</h2><small>邀請碼　${referralCode}</small></div>
- <div class="urlLine"><input id="inviteURL" readonly aria-label="我的邀請連結" value="${nameHTML(referralLink)}">${btn("copyInvite", icon("copy") + "複製")}</div>
+ <div class="urlLine"><input id="inviteURL" readonly aria-label="我的邀請連結" value="${nameHTML(sharedInvite())}">${btn("copyInvite", icon("copy") + "複製")}</div>
  <div class="numbers"><div><small>我的排名</small><strong>${ranked ? "#15" : "未上榜"}</strong></div><div><small>預估獎勵</small>${ranked ? '<button class="peek" data-preview="3">白金盲盒 ×2</button>' : "<strong>—</strong>"}</div></div>
  <div class="refStats">${stat("有效邀請", ranked ? "5 人" : "0 人")}${stat("累積積分", points() + " 分")}${stat("可用積分", available() + " 分")}<div class="exchange">${btn("shop", "兌換")}${btn("history", "兌換紀錄 ›", "link")}</div></div>${nextBox ? '<small class="nextHint">再得 ' + (nextBox.cost - available()) + " 分可兌換" + nextBox.name + "盲盒</small>" : ""}</section>
  <button class="festive invites" data-do="awards">${particles("snow", 24)}<span>邀請獎勵　·　名次詳情 ›</span><strong>最高 50% <small>永久佣金</small></strong><span>前 20 名再獲排名盲盒</span><img class="pine" alt="" src="fast-tree.webp"><img alt="" class="present" src="fast-gift-1.webp"></button>
@@ -961,7 +968,7 @@ function guest() {
     "手續費差額",
   ];
   return `<dialog id="entryPoster" class="invitation36" aria-label="跨年雙衝刺新戶邀請">
- <div class="winterStage">
+ <div class="winterStage"><button type="button" class="languageButton">EN</button>
  <a class="toHome" href="index.html#home" aria-label="返回首頁"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 5l-7 7 7 7M4 12h16"/></svg>返回</a>
  ${particles("snow", 23)}
  <img class="masBrand" src="fast-logo.webp" alt="XOXMAS">

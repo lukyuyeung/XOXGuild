@@ -52,8 +52,17 @@ function shareCard(
   let index = identity ? Math.max(0, available.indexOf(4)) : podium ? 3 : 0,
     x,
     loaded = false;
-  const url = () => root + (boxes[1].checked ? "?ref=" + code : "");
-  const copy = () =>
+  const url = () => {
+    const link=new URL(root);
+    if (boxes[1].checked) link.searchParams.set("ref",code);
+    if (document.documentElement.lang==="en") link.searchParams.set("lang","en");
+    return link.href;
+  };
+  const copy = () => document.documentElement.lang==="en"
+    ? (prize ? "XOXMAS sample prize · "+xoxText(prize.name)+". " : "")+
+      "Join the XOXMAS Holiday Double Sprint! Earn 2× VIP XP on eligible trades, keep your lower fees for life and unlock a Vanguard Box. Only new XOX accounts opened Dec 21, 2026 – Jan 31, 2027 UTC qualify."+
+      (boxes[1].checked?" My invite code is "+code+".":"")+"\n"+url()
+    :
     (prize ? "XOXMAS 示意獎品 · " + prize.name + "。" : "") +
     `一齊參加 XOXMAS 跨年雙衝刺！活動期間合資格交易享雙倍 VIP XP，升級後永久保留手續費優惠，還可解鎖先鋒盲盒。${boxes[1].checked ? "我的邀請碼 " + code + "。" : ""}\n${url()}`;
   const pics = [
@@ -99,8 +108,8 @@ function shareCard(
     c.font =
       "bold " +
       s +
-      "px Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
-    c.fillText(t, x, y, max);
+      "px XOXInter, Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
+    c.fillText(t===demo.name || t===draft?.name || String(t).startsWith(demo.name+"   ·") ? t : xoxText(t), x, y, max);
   }
   function draw() {
     if (!loaded || !canvas.isConnected) return;
@@ -290,12 +299,12 @@ function shareCard(
         c.font =
           "bold " +
           size +
-          "px Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
+          "px XOXInter, Arial, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif";
         words(
           v,
           56,
           (display.length > 1 ? 437 : 494) + 76 * i,
-          Math.min(size, (size * 510) / c.measureText(v).width),
+          Math.min(size, (size * 510) / c.measureText(xoxText(v)).width),
           i === 0 && lines.length > 1 ? accent : "white",
           510,
         );
@@ -360,7 +369,7 @@ function shareCard(
     c.fillRect(0, 770, 1080, 310);
     words("VIP 永久保級", 60, 692, 64, "#ffe2a3", 465);
     words("暫停交易，仍享升級後的優惠費率", 60, 753, 37, "#e4eaf3", 955);
-    words("KEEP YOUR VIP TIER", 542, 687, 31, "#ffe2a3", 445);
+    words(document.documentElement.lang==="en"?"PERMANENT FEE SAVINGS":"KEEP YOUR VIP TIER", 542, 687, 31, "#ffe2a3", 445);
     c.fillStyle = "#ffffff30";
     c.fillRect(60, 805, 955, 2);
     if (identity) {
