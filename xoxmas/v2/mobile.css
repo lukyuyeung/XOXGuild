@@ -806,3 +806,348 @@ body:has(#player) main .myRanks {
 body[data-page="vip"]:has(.passport .raise) .steps {
   height: clamp(71px, calc(100dvh - 690px), 320px);
 }
+#xpDetails {
+  pointer-events: none;
+  bottom: 78px;
+}
+.myRanks a {
+  grid-template-columns: 33% 30% 37%;
+  font-variant-numeric: tabular-nums;
+}
+.myRanks a b {
+  text-align: center;
+  white-space: nowrap;
+}
+.editTabs,
+.honorList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin: 10px 0;
+}
+.editTabs {
+  background: var(--soft);
+  padding: 4px;
+  border-radius: 14px;
+}
+.editTabs button {
+  color: var(--ink);
+  background: none;
+  padding: 7px;
+  border-radius: 11px;
+}
+.editTabs [aria-pressed="true"] {
+  background: #126bfa;
+  color: white;
+}
+.honorList button {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  border: 1px solid var(--line);
+  padding: 10px 1px;
+  background: transparent;
+  border-radius: 14px;
+}
+.honorList small,
+#honorNote {
+  font-size: 12px;
+}
+.honorList [aria-pressed="true"] {
+  outline: 2px solid #247aff;
+  background: #287aff14;
+}
+.honorList .titleChip {
+  font-size: 14px;
+  padding: 5px 10px;
+}
+.fx0 {
+  background: #41495b;
+  color: white;
+  border-color: #7688a5;
+}
+.fx2,
+.fx3,
+.fx4,
+.fx5,
+.fx6,
+.fx7 {
+  --flare: #4df7fa;
+  --deep: #064557;
+  color: white !important;
+  background: linear-gradient(
+      110deg,
+      var(--deep) 34%,
+      var(--flare) 50%,
+      var(--deep) 63%
+    )
+    0 0/350% 100% !important;
+  text-shadow: 0 1px 3px #000b;
+  border: 1px solid var(--flare);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--flare) 28%, transparent);
+  position: relative;
+  animation: sweep14 4s ease-in-out infinite;
+}
+.fx3 {
+  --deep: #422387;
+  --flare: #dd9aff;
+}
+.fx4 {
+  --deep: #763f0c;
+  --flare: #ffd477;
+}
+.fx5 {
+  --deep: #243394;
+  --flare: #74eeff;
+}
+.fx6 {
+  --deep: #792420;
+  --flare: #ffb04f;
+}
+.fx7 {
+  --deep: #492376;
+  --flare: #ff8bea;
+}
+:is(.fx4, .fx5, .fx6, .fx7):after {
+  content: "✦";
+  position: absolute;
+  font-size: 15px;
+  color: var(--flare);
+  text-shadow: 0 0 6px var(--flare);
+  right: -4px;
+  top: -8px;
+  animation: spark14 2s ease-in-out infinite alternate;
+}
+:is(.fx6, .fx7):before {
+  content: "✦";
+  position: absolute;
+  left: -4px;
+  bottom: -6px;
+  color: white;
+  animation: spark14 1.6s ease-in-out infinite alternate-reverse;
+}
+@keyframes sweep14 {
+  0%,
+  20% {
+    background-position: 100% 0;
+  }
+  80%,
+  100% {
+    background-position: 0 0;
+  }
+}
+@keyframes spark14 {
+  from {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.15) rotate(90deg);
+    opacity: 1;
+  }
+}
+.contest .tabs {
+  margin: 0;
+}
+.contest .numbers strong {
+  font-size: 28px;
+}
+.qualify {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 4px;
+}
+.qualify div {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  place-items: center;
+  background: #8897c010;
+  border-radius: 9px;
+  padding: 7px 0;
+}
+.qualify span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.qualify i {
+  display: inline-grid;
+  place-items: center;
+  background: #db394a;
+  color: white;
+  font: bold 14px Arial;
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+}
+.qualify .pass {
+  background: #07985e;
+}
+.chase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  padding-top: 7px;
+}
+.chase button {
+  padding: 4px;
+}
+.jackpot {
+  display: grid;
+  text-align: left;
+  justify-items: start;
+  gap: 5px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 85% 70%,
+    #176bf2,
+    #0c327c 40%,
+    #061941 83%
+  );
+  color: #f7faff;
+  border-radius: 18px;
+  border: 1px solid #3971c3;
+  padding: 13px 16px;
+  font-size: 14px;
+}
+.jackpot:after {
+  position: absolute;
+  content: "";
+  inset: 0 0 0 53%;
+  background: url("../assets/xoxmas-v8/ship.png") center/contain no-repeat;
+  z-index: -1;
+  filter: drop-shadow(0 0 10px #54d4ff88);
+}
+.jackpot strong {
+  font-size: 32px;
+  margin: 0;
+  letter-spacing: 0;
+  color: white;
+}
+.jackpot small {
+  display: inline;
+  color: #a8ceff;
+}
+.jackpot .titleChip {
+  font-size: 12px;
+}
+body[data-page="trade"] .ranking {
+  padding: 12px;
+}
+body[data-page="trade"] .ranking tbody tr:nth-child(-n + 3) {
+  background: linear-gradient(95deg, #efa62a24, transparent);
+}
+body[data-page="trade"] .ranking tbody tr:nth-child(-n + 3) td:first-child {
+  font-size: 21px;
+  font-weight: 900;
+  color: #c68311;
+}
+body[data-page="trade"] .ranking tbody tr:has(em) {
+  background: linear-gradient(100deg, #1375ff40, #129aff17);
+  box-shadow: inset 3px 0 #298fff;
+}
+.rankTitle {
+  display: block;
+  margin: 4px 0 0 auto;
+  font-size: 11px;
+  line-height: 17px;
+  border-radius: 12px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+@media (max-width: 365px) {
+  .qualify div,
+  .chase {
+    font-size: 11px;
+  }
+  .qualify i {
+    width: 16px;
+    height: 16px;
+  }
+  .qualify span {
+    gap: 2px;
+  }
+  .myRanks a b {
+    font-size: 12px;
+  }
+  .honorList small {
+    font-size: 11px;
+  }
+  .contest .numbers strong {
+    font-size: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titleChip,
+  .rankTitle,
+  :is(.titleChip, .rankTitle):after,
+  :is(.titleChip, .rankTitle):before {
+    animation: none;
+  }
+}
+button.xpBoost:hover {
+  transform: none;
+  filter: none;
+}
+.pickers [hidden] {
+  display: none !important;
+}
+button.jackpot {
+  justify-content: stretch;
+  text-align: left;
+}
+.jackpot:after {
+  left: 61%;
+  right: 1%;
+}
+.contest .tabs button.active {
+  background: #1368ed !important;
+  color: white !important;
+}
+.contest .tabs button {
+  border-radius: 10px;
+}
+body[data-page="trade"] .ranking tr:has(em) td:first-child {
+  font-weight: bold;
+  font-size: 18px;
+  color: var(--blue);
+}
+body[data-page="trade"] .ranking tr:has(em) em {
+  font-weight: bold;
+  font-style: normal;
+}
+body[data-page="trade"] .ranking tr:has(em) td:last-child {
+  font-size: 18px;
+}
+body[data-page="trade"] .ranking tr:has(em) td:last-child:after {
+  content: "USDT";
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+body[data-page="trade"] .ranking tbody tr:nth-child(2) td:first-child {
+  color: #8898ad;
+}
+body[data-page="trade"] .ranking tbody tr:nth-child(3) td:first-child {
+  color: #c3774c;
+}
+@media (max-width: 365px) {
+  .jackpot:after {
+    left: 65%;
+  }
+  .jackpot {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .jackpot strong {
+    font-size: 26px;
+  }
+  .jackpot .titleChip {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+}

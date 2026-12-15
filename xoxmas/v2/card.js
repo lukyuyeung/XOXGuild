@@ -4,13 +4,22 @@ function shareCard(invite = false) {
   const time = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
   const themes = ["聖誕夜", "星際航行", "極光", "黑曜金"];
   const labels = ["個人資料", "邀請碼", "時間", "交易量", "排名", "回報率"];
+  const frame =
+    level >= 50 ? 4 : level >= 30 ? 3 : level >= 16 ? 2 : level >= 5 ? 1 : 0;
+  const unlock = [
+    "VIP 5 冰藍框",
+    "VIP 16 紫晶框",
+    "VIP 30 鎏金框",
+    "VIP 50 星耀框",
+  ][frame];
+  if (frame) labels.push(["", "冰藍框", "紫晶框", "鎏金框", "星耀框"][frame]);
   modal(
     invite ? "分享邀請" : "分享戰績",
     `<div class="sharePanel">
  <div class="deck"><button aria-label="上一張">‹</button><canvas id="card" width="1080" height="1080" aria-label="分享卡"></canvas><button aria-label="下一張">›</button></div>
- <div class="dots"></div><div class="checks">${labels.map((x, i) => `<label><input type="checkbox" ${!invite || i < 3 ? "checked" : ""}>${x}</label>`).join("")}</div>
+ <div class="dots"></div><div class="checks">${labels.map((x, i) => `<label><input type="checkbox" ${!invite || i < 3 || i === 6 ? "checked" : ""}>${x}</label>`).join("")}</div>
  <div class="actions">${["複製圖片", "保存圖片", "複製連結", "其他分享"].map((s, i) => `<button disabled><svg viewBox="0 0 24 24"><path d="${["M8 8h12v13H8zM4 16V3h12", "M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4", "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2", "M5 12h1m5 0h1m5 0h1"][i]}"/></svg>${s}</button>`).join("")}</div>
- <small id="notice" role="note">左右滑動更換款式 · 1080 × 1080</small></div>`,
+ <small id="notice" role="note">左右滑動換款 · ${unlock ? unlock + " 解鎖" : "已解鎖星耀框"}</small></div>`,
   );
   const canvas = $("#card"),
     c = canvas.getContext("2d"),
@@ -58,14 +67,22 @@ function shareCard(invite = false) {
       c.fill();
     }
     const im = pics[index + 2],
-      w = 480,
+      w = 370,
       h = (w * im.height) / im.width;
     c.save();
     c.beginPath();
-    c.rect(520, 10, 560, 750);
+    c.rect(520, 20, 550, 480);
     c.clip();
-    c.drawImage(im, 570, 395 - h / 2, w, h);
+    c.drawImage(im, 635, 266 - h / 2, w, h);
     c.restore();
+    c.fillStyle = "#020b22cc";
+    c.beginPath();
+    c.roundRect(577, 504, 458, 226, 26);
+    c.fill();
+    words("VIP 永久保級", 609, 567, 44, "white", 400);
+    words("Keep your VIP tier", 609, 612, 36, accent, 398);
+    words("活動限定 · 雙倍經驗", 609, 668, 39, "white", 400);
+    words("2× VIP XP during XOXMAS", 609, 709, 32, accent, 399);
     c.drawImage(pics[0], 60, 48, 222, 72);
     words("XOXMAS   /   2026 — 2027", 60, 214, 42, accent);
     words(
@@ -79,7 +96,7 @@ function shareCard(invite = false) {
     words(roi && !first ? "本期總回報率" : "VIP XP ×2", 60, 446, 43);
     const lines = [];
     if (volume) lines.push("交易量   " + activityVolume() + " USDT");
-    if (rank) lines.push("交易量榜   " + (first ? "待達標" : "#18"));
+    if (rank) lines.push("衝榜活動   " + (first ? "待達標" : "#18"));
     if (!lines.length) lines.push("升級享永久費率優惠", "交易達標解鎖盲盒");
     lines.forEach((line, i) => words(line, 60, 597 + 75 * i, 41, accent, 513));
     c.fillStyle = "#11161f";
@@ -111,6 +128,45 @@ function shareCard(invite = false) {
         for (let b = 0; b < n; b++)
           if (qr.isDark(a, b))
             c.fillRect(ox + (b + 4) * step, oy + (a + 4) * step, step, step);
+    }
+    if (frame && boxes[6].checked && personal) {
+      const edge = c.createLinearGradient(0, 0, 1080, 1080);
+      const hue = ["", "#38baff", "#ba75ff", "#ffb72f", "#76fff3"][frame];
+      [
+        hue,
+        "white",
+        hue,
+        frame === 4 ? "#c283ff" : "#192843",
+        hue,
+        "white",
+        hue,
+      ].forEach((v, i) => edge.addColorStop(i / 6, v));
+      c.strokeStyle = edge;
+      c.lineWidth = 14;
+      c.strokeRect(7, 7, 1066, 1066);
+      c.lineWidth = 3;
+      c.strokeRect(23, 23, 1034, 1034);
+      for (let i = 0; i < 4; i++) {
+        c.save();
+        c.translate(540, 540);
+        c.rotate((i * Math.PI) / 2);
+        c.translate(-540, -540);
+        c.fillStyle = edge;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(178, 0);
+        c.lineTo(115, 31);
+        c.lineTo(54, 31);
+        c.lineTo(31, 54);
+        c.lineTo(31, 115);
+        c.lineTo(0, 178);
+        c.fill();
+        c.restore();
+      }
+    }
+    if (frame) {
+      boxes[6].disabled = !personal;
+      boxes[6].parentElement.style.opacity = personal ? 1 : 0.45;
     }
     $(".dots").textContent =
       themes[index] +
