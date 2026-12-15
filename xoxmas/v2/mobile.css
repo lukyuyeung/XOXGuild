@@ -391,38 +391,418 @@ body:has(#player) dialog::backdrop {
     animation: none;
   }
 }
-@media(max-height:750px){
- body:has(#player) .pool-access{margin:6px auto 0;padding:7px 10px}
- body:has(#player) .next,body:has(#player) .ladder{padding:6px 12px}
- body:has(#player) .next img{max-height:48px;object-fit:contain}
+@media (max-height: 750px) {
+  body:has(#player) .pool-access {
+    margin: 6px auto 0;
+    padding: 7px 10px;
+  }
+  body:has(#player) .next,
+  body:has(#player) .ladder {
+    padding: 6px 12px;
+  }
+  body:has(#player) .next img {
+    max-height: 48px;
+    object-fit: contain;
+  }
 }
-@media(max-height:630px){
- body:has(#player) .passport,body:has(#player) .performance{padding:5px 9px}
- body:has(#player) .goal,body:has(#player) .xp{margin:2px 0}
- body:has(#player) .xp .link{font-size:0}
- body:has(#player) .xp .link:after{content:"XP ×2 · 費率 ›";font-size:12px}
- body:has(#player) .steps{height:77px}
- body:has(#player) .next{display:flex;justify-content:space-between;align-items:center}
- body:has(#player) .next .row{margin:0;padding:0}
- body:has(#player) .next .row:first-child{display:grid;gap:0}
- body:has(#player) .next img{display:none}
- body:has(#player) .results{display:grid;grid-template-columns:1fr 1fr;gap:3px}
- body:has(#player) .results div{display:flex;flex-direction:column;padding:0}
- body:has(#player) .results b{font-size:16px}
- body:has(#player) .performance .total{display:flex;align-items:center;justify-content:center;gap:6px}
- body:has(#player) .performance .total strong{font-size:22px}
+@media (max-height: 630px) {
+  body:has(#player) .passport,
+  body:has(#player) .performance {
+    padding: 5px 9px;
+  }
+  body:has(#player) .goal,
+  body:has(#player) .xp {
+    margin: 2px 0;
+  }
+  body:has(#player) .xp .link {
+    font-size: 0;
+  }
+  body:has(#player) .xp .link:after {
+    content: "XP ×2 · 費率 ›";
+    font-size: 12px;
+  }
+  body:has(#player) .steps {
+    height: 77px;
+  }
+  body:has(#player) .next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  body:has(#player) .next .row {
+    margin: 0;
+    padding: 0;
+  }
+  body:has(#player) .next .row:first-child {
+    display: grid;
+    gap: 0;
+  }
+  body:has(#player) .next img {
+    display: none;
+  }
+  body:has(#player) .results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  body:has(#player) .results div {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  body:has(#player) .results b {
+    font-size: 16px;
+  }
+  body:has(#player) .performance .total {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  body:has(#player) .performance .total strong {
+    font-size: 22px;
+  }
 }
-@media(max-height:750px){
- body:has(#player) main .pool-access{margin:0!important;padding:5px 10px;min-height:34px}
- body:has(#player) .ladder>.row{padding:0;margin:0;min-height:32px}
- body:has(#player) .grid{gap:5px}
- body:has(#player) nav{margin:0 0 4px}
- body:has(#player) #player{padding-top:3px}
- body:has(#player) .steps{margin-top:3px}
+@media (max-height: 750px) {
+  body:has(#player) main .pool-access {
+    margin: 0 !important;
+    padding: 5px 10px;
+    min-height: 34px;
+  }
+  body:has(#player) .ladder > .row {
+    padding: 0;
+    margin: 0;
+    min-height: 32px;
+  }
+  body:has(#player) .grid {
+    gap: 5px;
+  }
+  body:has(#player) nav {
+    margin: 0 0 4px;
+  }
+  body:has(#player) #player {
+    padding-top: 3px;
+  }
+  body:has(#player) .steps {
+    margin-top: 3px;
+  }
 }
-@media(max-height:630px){
- body:has(#player) nav a{height:35px}
- body:has(#player) .grid{gap:3px}
- body:has(#player) .next{margin:0}
- body:has(#player) .step{min-height:70px;height:70px}
+@media (max-height: 630px) {
+  body:has(#player) nav a {
+    height: 35px;
+  }
+  body:has(#player) .grid {
+    gap: 3px;
+  }
+  body:has(#player) .next {
+    margin: 0;
+  }
+  body:has(#player) .step {
+    min-height: 70px;
+    height: 70px;
+  }
+}
+.passport .identity button:not(.soft) {
+  margin-left: 0;
+}
+.passport .identity > div {
+  flex: 1;
+}
+.passport .identity {
+  justify-content: flex-start;
+}
+.passport {
+  position: relative;
+}
+.boostWrap {
+  display: flex;
+}
+.xpBoost {
+  font: bold 15px Arial;
+  color: white;
+  background: linear-gradient(135deg, #168dff, #0644ec);
+  border-radius: 18px;
+  padding: 5px 15px;
+  box-shadow: inset 0 1px 2px #ffffff66;
+}
+#xpDetails {
+  display: none;
+  position: absolute;
+  z-index: 12;
+  bottom: 60px;
+  right: 10px;
+  width: min(290px, 92%);
+  white-space: normal;
+  font-size: 14px;
+  color: white;
+  background: #12315c;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #0005;
+}
+@media (hover: hover) {
+  .xpBoost:hover + #xpDetails {
+    display: block;
+  }
+}
+.xpBoost:focus-visible + #xpDetails {
+  display: block;
+}
+.rates,
+.winLine,
+.myRanks > div,
+.numbers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rates {
+  border-top: 1px solid var(--line);
+  margin-top: 7px;
+  padding-top: 8px;
+  font-size: 14px;
+}
+.rates span,
+.winLine,
+.score small,
+.myRanks small {
+  color: var(--muted);
+}
+.rates strong,
+.winLine b {
+  color: var(--ink);
+}
+body:has(#player) main .score,
+body:has(#player) main .myRanks {
+  padding: 14px 16px;
+  border-radius: 19px;
+  margin: 0;
+}
+.score {
+  background-image: linear-gradient(
+    125deg,
+    #1280ff17,
+    transparent 70%
+  ) !important;
+}
+.score .row,
+.myRanks h2,
+.score h2 {
+  margin: 0;
+}
+.score small,
+.myRanks small {
+  font-size: 14px;
+}
+.numbers {
+  margin: 10px 0 12px;
+}
+.numbers strong {
+  display: block;
+  font-size: 36px;
+  line-height: 1.18;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.numbers > div:last-child {
+  text-align: right;
+}
+.numbers > div:last-child strong {
+  color: #098759;
+  font-size: 29px;
+}
+[data-mode="dark"] .numbers > div:last-child strong {
+  color: #57e1a7;
+}
+.winLine {
+  font-size: 14px;
+}
+.winLine b {
+  font-size: 17px;
+}
+.winMeter {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    #33ca98 62.2%,
+    transparent 62.2% 63%,
+    #e97582 63%
+  );
+  border-radius: 6px;
+  margin-top: 6px;
+}
+.myRanks a {
+  display: grid;
+  grid-template-columns: 31% 28% 41%;
+  align-items: center;
+  color: var(--ink);
+  font-size: 15px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.myRanks > div {
+  margin-bottom: 6px;
+}
+.myRanks a:last-child {
+  padding-bottom: 0;
+}
+.myRanks strong {
+  text-align: right;
+  color: var(--blue);
+}
+.myRanks a:hover {
+  background: #2379ed11;
+}
+@media (max-height: 830px) {
+  body:has(#player) main .score,
+  body:has(#player) main .myRanks {
+    padding: 8px 13px;
+  }
+  .numbers {
+    margin: 4px 0;
+  }
+  .myRanks a {
+    padding: 4px 0;
+  }
+  .rates {
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+  body:has(#player) .steps {
+    height: clamp(75px, calc(100dvh - 680px), 240px);
+  }
+}
+@media (min-height: 831px) {
+  body:has(#player) .steps {
+    height: clamp(150px, calc(100dvh - 678px), 320px);
+  }
+}
+@media (max-height: 740px) {
+  .myRanks a {
+    padding: 2px 0;
+    font-size: 14px;
+  }
+  .numbers strong {
+    font-size: 27px;
+  }
+  .numbers > div:last-child strong {
+    font-size: 24px;
+  }
+  .score .soft {
+    padding: 4px 10px;
+  }
+  .score h2,
+  .myRanks h2 {
+    font-size: 16px;
+  }
+  body:has(#player) main .grid {
+    gap: 5px;
+  }
+  .myRanks > div {
+    margin-bottom: 2px;
+  }
+  .locker button {
+    padding: 6px;
+  }
+  .winMeter {
+    margin-top: 2px;
+  }
+  .passport .identity {
+    margin-bottom: 3px;
+  }
+}
+@media (max-width: 365px) {
+  .rates,
+  .score small,
+  .winLine {
+    font-size: 12px;
+  }
+  .xpBoost {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+  .myRanks a {
+    font-size: 13px;
+  }
+  .identity .soft {
+    padding: 6px 9px;
+  }
+  .passport .identity .titleChip {
+    padding-inline: 4px;
+  }
+}
+.rates strong,
+.myRanks strong {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+.myRanks a {
+  gap: 0;
+  grid-template-columns: 1fr 1fr auto;
+}
+.numbers strong {
+  margin: 6px 0 1px;
+}
+@media (min-height: 870px) {
+  .myRanks a {
+    padding: 8px 0;
+    font-size: 16px;
+  }
+  .numbers {
+    margin: 14px 0 17px;
+  }
+  .rates {
+    font-size: 15px;
+  }
+}
+@media (max-height: 630px) {
+  body:has(#player) main .score,
+  body:has(#player) main .myRanks {
+    padding: 4px 10px;
+  }
+  .numbers {
+    margin: 0;
+  }
+  .numbers strong {
+    margin: 0;
+    font-size: 24px;
+  }
+  .myRanks a {
+    padding: 1px 0;
+  }
+  .rates {
+    margin-top: 1px;
+    padding-top: 2px;
+  }
+  .score .soft {
+    font-size: 13px;
+    padding: 2px 8px;
+  }
+  .myRanks h2,
+  .score h2 {
+    font-size: 15px;
+  }
+  .myRanks > div {
+    margin: 0;
+  }
+  .locker button {
+    padding: 4px;
+  }
+  .winLine b {
+    font-size: 14px;
+  }
+  .winMeter {
+    height: 3px;
+  }
+  body:has(#player) main .grid {
+    gap: 3px;
+  }
+}
+body[data-page="vip"]:has(.passport .raise) .steps {
+  height: clamp(71px, calc(100dvh - 690px), 320px);
 }

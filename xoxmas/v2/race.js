@@ -23,7 +23,7 @@ const capsule = (series, i) =>
   `<i class="art capsule" style="background-image:url(${series}-${i}.webp)" aria-hidden="true"></i>`;
 const vanguard = (i = 0) =>
   i === 0
-    ? '<i class="art capsule" style="background-image:url(poster.webp);border-radius:25%"></i>'
+    ? '<i class="art capsule" style="background-image:url(poster.webp);"></i>'
     : capsule("vip", i);
 const invitation = (i) =>
   i === 6 ? '<i class="art capsule bronze"></i>' : capsule("invite", 6 - i);
@@ -94,7 +94,7 @@ const available = () => points() - demo.spent;
 function vip() {
   const nextIndex = Math.min(tier(level) + 1, prizes.tiers.length - 1),
     next = prizes.tiers[nextIndex];
-  return `<aside><section class="next"><div class="row"><h2>${tier(level)===nextIndex?"最高檔獎池":"下一檔獎池"}</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
+  return `<aside><section class="next"><div class="row"><h2>${tier(level) === nextIndex ? "最高檔獎池" : "下一檔獎池"}</h2>${btn("tiers", "全部檔位 ›", "link")}</div>
 <div class="row">${vanguard(nextIndex)}<div><h3>${next.name[0]}</h3><em>VIP ${next.min} 解鎖</em></div>${btn("box" + nextIndex, "預覽", "soft")}</div>
 </section></aside>
 <section class="ladder"><div class="row"><h2>逐級獎勵</h2><em>${ready ? "升級解鎖先鋒盲盒" : demo.claimed ? "已開啟" : "1 個待開啟"}</em></div>
@@ -151,6 +151,8 @@ const inventory = () =>
   );
 const owner = () => demo.uid || (first ? "starter" : "member");
 const activityVolume = () => (first ? "500" : "150,000");
+const xpText =
+  "2026/12/21 00:00 至 2027/01/31 23:59（UTC）活動期間，合資格交易可獲雙倍 VIP EXP。";
 function player() {
   const goal = target;
   const startXP = feeTable[level][0],
@@ -166,27 +168,22 @@ function player() {
  <div class="identity"><button class="portrait" data-do="edit" aria-label="編輯頭像">${avatar()}</button><div><h2>${nameHTML()}</h2><span class="vipChip">VIP ${level}</span> <button class="titleChip" data-do="titles">${level && !demo.hideTitle ? "菜鳥交易員" : "我的稱號"} ›</button></div>${btn("edit", "編輯", "soft")}</div>
  <div class="row goal"><b>${ready ? "升級已就緒" : level === 75 ? "VIP 75 已達最高級" : "距離 VIP " + (level + 1)}</b>${ready ? btn("upgrade", "升級 VIP " + (level + 1) + " ↑", "raise") : level === 75 ? "" : "尚差 " + fmt((target - xp) / 2) + " USD 交易量"}</div>
  ${bar(pct, 100)}
- <div class="row xp"><span>${fmt(xp)} / ${fmt(goal)} XP · ${pct}%</span>${btn("fees", "XP ×2 · 合約費率 ›", "link")}</div>
+ <div class="row xp"><span>${fmt(xp)} / ${fmt(goal)} XP · ${pct}%</span><span class="boostWrap"><button class="xpBoost" data-do="fees" aria-describedby="xpDetails">XP ×2</button><span id="xpDetails" role="tooltip">${xpText}</span></span></div>
+ <div class="rates"><b>合約費率</b><span>Maker <strong>${feeTable[level][1]}</strong></span><span>Taker <strong>${feeTable[level][2]}</strong></span></div>
  </section>`;
 }
 function profile() {
   const n = inventory().filter((r) => !r.claim).length;
-  return `<section class="performance">
+  return `<section class="score">
  <div class="row"><h2>本期戰績</h2>${btn("card", "分享戰績 ↗", "soft")}</div>
- <div class="total"><strong>${activityVolume()}</strong> USDT<small>合資格交易量</small></div>
- <div class="results">${stat("總回報率", first ? "—" : "+8.42%")}${stat("交易勝率", first ? "—" : "62.5%")}${stat("交易筆數", first ? "1" : "48")}${stat("勝 / 負", first ? "—" : "30 / 18")}</div></section>
- <div class="locker">${btn("titles", "稱號庫 <b>" + (level ? 1 : 0) + "</b>")}${btn("vault", "獎品倉庫 <b>" + n + "</b>")}</div>
- <div class="links">${btn("standing", "排名與獎勵 ›", "link")}<a href="pools.html?from=profile#vip-0">預覽獎池 ›</a></div>`;
-}
-function standings() {
-  modal(
-    "排名與預估獎勵",
-    `<div class="standing">
- <a href="#trade" data-board="trade">交易量榜 <span>${first ? "待達標" : "#18"}</span><b>${first ? "查看進度" : "390 USDT"} ›</b></a>
- <a href="#trade" data-board="vip">VIP 榜 <span>${first ? "未入前 20" : "#20"}</span><b>${first ? "查看排名" : "144 USDT"} ›</b></a>
- <a href="#invite">邀請人榜 <span>${points() ? "#15" : "未上榜"}</span><b>${points() ? "白金盲盒 ×2" : "邀請好友"} ›</b></a>
- <p>各榜獨立估算，實際獎勵以審核為準。</p></div>`,
-  );
+ <div class="numbers"><div><small>合資格交易量 · USDT</small><strong>${activityVolume()}</strong></div><div><small>總回報率</small><strong>${first ? "—" : "+8.42%"}</strong></div></div>
+ <div class="winLine"><span>勝率 <b>${first ? "—" : "62.5%"}</b></span><span>${first ? "1 筆交易" : "48 筆交易　30 勝 / 18 負"}</span></div>
+ ${first ? "" : '<div class="winMeter"></div>'}</section>
+ <section class="myRanks"><div><h2>我的排名</h2><small>預估獎勵</small></div>
+ <a href="#trade" data-board="trade">交易量榜 <b>${first ? "待達標" : "#18"}</b><strong>${first ? "—" : "390 USDT"}</strong></a>
+ <a href="#trade" data-board="vip">VIP 榜 <b>${first ? "未入前 20" : "#20"}</b><strong>${first ? "—" : "144 USDT"}</strong></a>
+ <a href="#invite">邀請人榜 <b>${points() ? "#15" : "未上榜"}</b><strong>${points() ? "白金盲盒 ×2" : "—"}</strong></a></section>
+ <div class="locker">${btn("titles", "稱號庫 <b>" + (level ? 1 : 0) + "</b>")}${btn("vault", "獎品倉庫 <b>" + n + "</b>")}</div>`;
 }
 const badge = (r) => String(r);
 function ranks(k) {
@@ -315,7 +312,9 @@ function render() {
 ${page === "profile" ? "" : `<a class="pool-access" href="pools.html?from=${page}#${page === "invite" ? "invite-6" : page === "trade" ? board + "-rank" : "vip-0"}">預覽獎池　› <small>名次獎勵・盲盒機率</small></a>`}`
     : guest();
   if (page === "vip" && demo.auth)
-    $(".steps").scrollTop = $(".step").offsetHeight * Math.max(0, level - ($(".steps").clientHeight < 150 ? 1 : 2));
+    $(".steps").scrollTop =
+      $(".step").offsetHeight *
+      Math.max(0, level - ($(".steps").clientHeight < 150 ? 1 : 2));
 }
 
 function awards(k) {
@@ -436,12 +435,10 @@ document.addEventListener("click", async (e) => {
         if (row) row.scrollIntoView({ block: "center", behavior: "instant" });
         return;
       }
-      case "standing":
-        return standings();
       case "fees":
         return modal(
-          "合約費率與雙倍 XP",
-          `<p>VIP ${level} · 合約</p><p>Maker ${feeTable[level][1]} · Taker ${feeTable[level][2]}</p><p>現貨</p><p>Maker ${feeTable[level][3]} · Taker ${feeTable[level][4]}</p><p>2026/12/21 00:00 至 2027/01/31 23:59 UTC，每 1 USD 合資格交易量累積 2 VIP XP。升級後永久保留對應費率。</p>`,
+          "活動限定 · VIP EXP ×2",
+          `<p>${xpText}</p><p>每 1 USD 合資格交易量可累積 2 VIP XP。升級後永久保留對應費率。</p><p>VIP ${level} 現貨費率<br>Maker ${feeTable[level][3]} · Taker ${feeTable[level][4]}</p>`,
         );
       case "titles":
         return titles();
