@@ -144,7 +144,7 @@ if (pool) {
   ][grade];
   $("#intro h1").textContent = pool.name;
   $("#new-title").textContent = pool.index
-    ? pool.cost + " 分兌換 · " + (redeemed ? "已扣示範積分" : "試玩不扣分")
+    ? pool.cost + " 分兌換 · " + (redeemed ? "已扣積分" : "試玩不扣分")
     : "邀請榜前三名限定 · 試玩";
   $("#unlock").textContent = pool.name + "盲盒 × 1";
   $("#historyName").textContent = pool.name + "盲盒 · " + item.rank;
@@ -362,7 +362,7 @@ function change(x) {
       charge: automatic ? "自動充能中" : "持續按住",
       rewind: "繼續充能",
       stop: "能量釋放",
-      done: "收下獎勵",
+      done: reward.origin === "preview" ? "完成預覽" : "查看入倉紀錄",
     }[x] || "";
   auto.textContent = automatic || x === "stop" ? "直接揭曉" : "自動充能";
 }
@@ -376,7 +376,9 @@ function boot() {
   lit = -1;
   start = performance.now();
   $("#receipt").hidden = true;
-  if (!pool) $("#level").textContent = reward.origin === "vip8" ? "8" : "1";
+  if (!pool)
+    $("#level").textContent =
+      reward.level || (reward.origin === "vip8" ? "8" : "1");
   $("#reason").textContent =
     reward.origin === "vip8"
       ? "VIP 8　·　升級獎勵"
@@ -389,6 +391,21 @@ function boot() {
     $("#new-title").textContent = "數字滾輪 · 動畫示範";
     $("#unlock").textContent = "USDT 開獎測試";
     $("#reason").textContent = "示範金額不代表先鋒盲盒獎品";
+  }
+  if (!pool && realBox) {
+    app.classList.add("levelup");
+    const to = reward.level || (reward.origin === "vip8" ? 8 : 1),
+      prev = feeTable[to - 1],
+      after = feeTable[to];
+    $("#new-title").textContent =
+      "VIP " +
+      (to - 1) +
+      " → VIP " +
+      to +
+      (to === 1 ? " · 解鎖「菜鳥交易員」" : " · 永久保級");
+    $("#reason").innerHTML =
+      `<span>合約費率　升級前 → 升級後</span><br>Maker　${prev[1]} → <b>${after[1]}</b><br>Taker　${prev[2]} → <b>${after[2]}</b>`;
+    $(".upgrade-panel").insertBefore($("#reason"), $(".orbit"));
   }
   change("upgrade");
   $("#load")
@@ -478,7 +495,15 @@ function collect() {
       ? item.description
       : "Logitech Pebble 2 滑鼠 或 Anker 磁吸電源";
   if (!pool)
-    $("#historyLevel").textContent = reward.origin === "vip8" ? "8" : "1";
+    $("#historyLevel").textContent =
+      reward.level || (reward.origin === "vip8" ? "8" : "1");
+  if (reward.origin !== "preview") {
+    $("#return").href = "race.html?vault=1#profile";
+    $("#return").textContent = "前往獎品倉庫";
+  } else {
+    $("#receipt h2").textContent = "預覽完成";
+    $("#receipt small").textContent = "預覽不會存入倉庫";
+  }
   $("#return").focus({ preventScroll: true });
 }
 function replay(amount) {
@@ -518,6 +543,7 @@ function stop(now) {
 function finish(burst = true) {
   if (phase === "done") return;
   rewardState.set(reward, "revealed");
+  rewardState.stash(reward);
   tint(finalTier);
   core.style.removeProperty("opacity");
   core.style.removeProperty("transform");
@@ -768,7 +794,11 @@ let lastPaint = -1000;
 function tick(now) {
   const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
   last = now;
-  if (phase === "upgrade" && now - start > 3600) {
+  if (
+    phase === "upgrade" &&
+    reward.origin === "preview" &&
+    now - start > 3600
+  ) {
     change("idle");
     paint();
   }

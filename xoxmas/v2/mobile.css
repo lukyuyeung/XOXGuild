@@ -1,0 +1,428 @@
+body:has(#player) {
+  padding-bottom: calc(var(--bottom) + 8px);
+}
+body:has(#player) header .wrap {
+  height: clamp(46px, 7.2dvh, 62px);
+}
+body:has(#player) .passport {
+  padding: 12px 14px;
+}
+.passport .identity {
+  margin-bottom: 8px;
+  gap: 9px;
+}
+.passport .identity h2 {
+  font-size: 19px;
+  margin: 0 0 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.face {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.portrait,
+.pickers button {
+  background: none;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+  position: relative;
+}
+.portrait {
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 0 0 2px #3084ff;
+}
+.titleChip {
+  padding: 3px 9px;
+  border-radius: 14px;
+  display: inline-flex;
+  color: #c5f7ff;
+  background: linear-gradient(110deg, #043575 35%, #327cb4, #053878 65%) 0
+    0/300% 100%;
+  font-size: 13px;
+  line-height: 17px;
+  border: 1px solid #56beff;
+  animation: shine 4s linear infinite;
+  white-space: nowrap;
+}
+@keyframes shine {
+  to {
+    background-position: 150% 0;
+  }
+}
+.raise {
+  font-weight: bold;
+  color: #062047;
+  background: linear-gradient(110deg, #eab867, #fff6cc, #ffc453);
+  border-radius: 18px;
+  padding: 7px 14px;
+  box-shadow: 0 0 14px #eeb35740;
+}
+.passport progress {
+  margin: 7px 0 2px;
+  height: 9px;
+}
+.xp .link {
+  font-size: 13px;
+  padding: 4px 0;
+}
+body nav {
+  margin: 4px 0 9px;
+}
+body nav a {
+  height: 44px;
+}
+body:has(#player) main .grid {
+  gap: 9px;
+}
+body:has(#player) .performance {
+  padding: 12px 15px;
+}
+body:has(#player) .performance .total {
+  padding: 9px 0;
+}
+.results {
+  padding-top: 10px;
+  gap: 6px;
+}
+.results b {
+  margin: 0;
+}
+.locker,
+.links {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+.locker button {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(140deg, #253752, #162639);
+  color: #f7fbff;
+  border: 1px solid #335381;
+  padding: 12px 4px;
+  border-radius: 15px;
+}
+.locker b {
+  border-radius: 12px;
+  background: #2379ed;
+  padding: 2px 7px;
+  font-size: 13px;
+}
+.links a,
+.links button {
+  font-size: 14px;
+  color: var(--blue);
+  padding: 5px;
+}
+body:has(#player) .grid .standing {
+  display: none;
+}
+body:has(#player) .steps {
+  height: clamp(110px, calc(100dvh - 640px), 320px);
+}
+body[data-page="vip"] .pool-access {
+  margin: 0;
+}
+body[data-page="vip"] .next {
+  padding: 9px 14px;
+}
+body[data-page="vip"] .next .row + .row {
+  margin: 3px 0;
+}
+body:has(#player) dialog {
+  max-height: calc(98dvh - var(--bottom));
+  margin: auto auto calc(var(--bottom) + 6px);
+  width: min(97vw, 432px);
+  border-radius: 24px;
+  padding: 18px;
+}
+body:has(#player) dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(5px);
+}
+.headshot {
+  width: 92px;
+  height: 92px;
+  margin: 10px auto;
+}
+.pickers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 12px auto;
+  width: min(88%, 32dvh);
+}
+.pickers button {
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.pickers [aria-pressed="true"] {
+  outline: 3px solid #378dff;
+  outline-offset: 2px;
+}
+.editor .upload {
+  padding: 10px;
+  background: var(--soft);
+  display: block;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--blue);
+  margin: 0;
+}
+.editor .upload input {
+  display: none;
+}
+.editor #hint {
+  display: block;
+  margin: 6px 0;
+  text-align: center;
+}
+.editor input[type="text"] {
+  margin: 4px 0;
+  font-size: 16px;
+}
+.editor .wide {
+  margin: 8px 0 0;
+}
+.titleHero {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  margin: 14px auto 24px;
+}
+.titleHero img {
+  width: min(160px, 28dvh);
+  mask-image: radial-gradient(black 52%, transparent 70%);
+}
+.titleHero .titleChip {
+  font-size: 21px;
+  line-height: 30px;
+  padding: 5px 20px;
+  box-shadow: 0 0 24px #318cff66;
+}
+.stored {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.stored img {
+  width: 56px;
+  mask-image: radial-gradient(black 55%, transparent 72%);
+}
+.stored div {
+  flex: 1;
+}
+.stored b,
+.stored small {
+  display: block;
+}
+.option {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--soft);
+  gap: 8px;
+  border-radius: 10px;
+}
+.option input {
+  width: 18px;
+  flex: none;
+  margin: 0;
+}
+.deck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deck button {
+  background: none;
+  color: var(--muted);
+  padding: 0;
+  font-size: 30px;
+  width: 24px;
+}
+.deck #card {
+  width: min(calc(100% - 48px), 44dvh);
+  height: auto;
+  max-height: none;
+  touch-action: pan-y;
+}
+.dots {
+  text-align: center;
+  font-size: 14px;
+  color: var(--blue);
+  letter-spacing: 2px;
+}
+.checks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px 0;
+  padding: 12px 0;
+}
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  margin: 0;
+}
+.checks input {
+  width: 17px;
+  height: 17px;
+  accent-color: #1687ff;
+  margin: 0;
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.actions button {
+  background: none;
+  color: var(--ink);
+  display: grid;
+  justify-items: center;
+  font-size: 14px;
+  gap: 5px;
+  padding: 0;
+}
+.actions svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: var(--soft);
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#notice {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 780px) {
+  body:has(#player) .passport,
+  body:has(#player) .performance {
+    padding: 8px 12px;
+  }
+  body:has(#player) .performance .total {
+    padding: 4px 0;
+  }
+  .results b,
+  .results div:nth-child(-n + 2) b {
+    font-size: 19px;
+  }
+  .results {
+    padding-top: 6px;
+    gap: 3px;
+  }
+  .total strong {
+    font-size: 31px;
+  }
+  .total small {
+    margin: 0;
+  }
+  body nav a {
+    height: 40px;
+  }
+  .locker button {
+    padding: 9px 4px;
+  }
+  body:has(#player) .gate {
+    padding: 10px 14px;
+  }
+  .gate .passArt {
+    height: 12dvh;
+  }
+  .gate .limit {
+    padding: 8px;
+    margin: 8px 0;
+  }
+  .gate p {
+    margin: 5px 0;
+    font-size: 15px;
+  }
+  .gate h1 {
+    font-size: 21px;
+  }
+  .headshot {
+    width: 58px;
+    height: 58px;
+  }
+}
+@media (max-width: 360px) {
+  .passport .identity h2 {
+    font-size: 17px;
+  }
+  .passport .identity {
+    gap: 6px;
+  }
+  .portrait {
+    width: 40px;
+    height: 40px;
+  }
+  .titleChip,
+  .vipChip {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .xp,
+  .xp .link {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titleChip {
+    animation: none;
+  }
+}
+@media(max-height:750px){
+ body:has(#player) .pool-access{margin:6px auto 0;padding:7px 10px}
+ body:has(#player) .next,body:has(#player) .ladder{padding:6px 12px}
+ body:has(#player) .next img{max-height:48px;object-fit:contain}
+}
+@media(max-height:630px){
+ body:has(#player) .passport,body:has(#player) .performance{padding:5px 9px}
+ body:has(#player) .goal,body:has(#player) .xp{margin:2px 0}
+ body:has(#player) .xp .link{font-size:0}
+ body:has(#player) .xp .link:after{content:"XP ×2 · 費率 ›";font-size:12px}
+ body:has(#player) .steps{height:77px}
+ body:has(#player) .next{display:flex;justify-content:space-between;align-items:center}
+ body:has(#player) .next .row{margin:0;padding:0}
+ body:has(#player) .next .row:first-child{display:grid;gap:0}
+ body:has(#player) .next img{display:none}
+ body:has(#player) .results{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+ body:has(#player) .results div{display:flex;flex-direction:column;padding:0}
+ body:has(#player) .results b{font-size:16px}
+ body:has(#player) .performance .total{display:flex;align-items:center;justify-content:center;gap:6px}
+ body:has(#player) .performance .total strong{font-size:22px}
+}
+@media(max-height:750px){
+ body:has(#player) main .pool-access{margin:0!important;padding:5px 10px;min-height:34px}
+ body:has(#player) .ladder>.row{padding:0;margin:0;min-height:32px}
+ body:has(#player) .grid{gap:5px}
+ body:has(#player) nav{margin:0 0 4px}
+ body:has(#player) #player{padding-top:3px}
+ body:has(#player) .steps{margin-top:3px}
+}
+@media(max-height:630px){
+ body:has(#player) nav a{height:35px}
+ body:has(#player) .grid{gap:3px}
+ body:has(#player) .next{margin:0}
+ body:has(#player) .step{min-height:70px;height:70px}
+}

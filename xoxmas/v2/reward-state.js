@@ -13,7 +13,13 @@ const rewardState = (() => {
       localStorage.setItem(key, JSON.stringify(data));
     } catch {}
   }
-  function issue(amount = 35, origin = "preview", previewKey = "") {
+  function issue(
+    amount = 35,
+    origin = "preview",
+    previewKey = "",
+    owner = "member",
+    level = null,
+  ) {
     const { pending, receipts = [] } = read();
     if (pending && (origin === "preview" || pending.origin !== "preview"))
       return pending;
@@ -21,6 +27,8 @@ const rewardState = (() => {
       id: Date.now().toString(36),
       amount,
       origin,
+      owner,
+      level,
       previewKey,
       stage: "upgrade",
     };
@@ -36,7 +44,9 @@ const rewardState = (() => {
   function collect(prize) {
     const state = read();
     if (state.pending?.id === prize.id) {
-      save({ receipts: [prize, ...state.receipts].slice(0, 20) });
+      save({
+        receipts: [prize, ...state.receipts.filter((r) => r.id !== prize.id)],
+      });
       if (prize.origin === "vip8") {
         const user = JSON.parse(localStorage.xoxDemo2 || "{}");
         user.claimed = true;
@@ -55,5 +65,30 @@ const rewardState = (() => {
   }
   addEventListener("pageshow", resume);
   resume();
-  return { read, issue, set, collect };
+  function stash(prize) {
+    const state = read();
+    if (
+      prize.origin === "preview" ||
+      state.pending?.id !== prize.id ||
+      state.receipts.some((r) => r.id === prize.id)
+    )
+      return;
+    state.receipts.unshift({ ...prize, stage: "revealed" });
+    save(state);
+  }
+  function claim(id, owner, choice) {
+    const state = read(),
+      r = state.receipts?.find((x) => x.id === id);
+    if (
+      !r ||
+      r.claim ||
+      r.origin === "preview" ||
+      (r.owner || (r.origin === "new" ? "starter" : "member")) !== owner
+    )
+      return false;
+    r.claim = choice;
+    save(state);
+    return read().receipts?.some((x) => x.id === id && x.claim === choice);
+  }
+  return { read, issue, set, collect, stash, claim };
 })();

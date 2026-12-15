@@ -594,3 +594,8 @@ main[data-tier="5"]:before{box-shadow:inset 0 0 12px #fff4af99,inset 0 0 64px #f
 .physical #receipt #earned{font-size:min(6.8cqw,4dvh);text-wrap:balance}
 .physical[data-phase="done"] .stage .atmosphere{mask-image:linear-gradient(black 40%,transparent 84%)}
 @media(prefers-reduced-motion:reduce){.products img{animation:none}}
+.levelup #load{display:none}
+.levelup .orbit{height:min(25dvh,55cqw)}
+.levelup #reason{font-size:min(4.2cqw,2.1dvh);line-height:1.55;background:#020c22a6;padding:8px;border-radius:14px;margin:10px auto;color:#eee}
+.levelup #reason span{color:#92d8ff}
+.levelup #intro h1{font-size:min(15cqw,7dvh)}

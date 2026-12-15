@@ -1,0 +1,59 @@
+:root {
+  --rail: clamp(54px, 7.6dvh, 72px);
+  --bottom: calc(var(--rail) + env(safe-area-inset-bottom, 0px));
+}
+.appRail {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 440px, max(320px, 56.34svh));
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  background: #101010;
+  color: #a5a5a7;
+  border-top: 1px solid #2c2c2d;
+  box-sizing: border-box;
+  height: var(--bottom);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font:
+    13px/1.1 Arial,
+    sans-serif;
+}
+.appRail div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.appRail svg {
+  height: 23px;
+  width: 23px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.appRail .brand {
+  width: 42px;
+  height: 42px;
+}
+body:has(.scene) {
+  min-height: calc(100svh - var(--bottom));
+  padding-bottom: var(--bottom);
+  box-sizing: content-box;
+}
+body .scene {
+  width: min(100%, 440px, calc((100svh - var(--bottom)) * 0.5634));
+}
+body #app {
+  height: calc(100dvh - var(--bottom));
+  min-height: 0;
+  max-width: 440px;
+}
+body:has(#content) {
+  padding-bottom: calc(var(--bottom) + 12px);
+}
