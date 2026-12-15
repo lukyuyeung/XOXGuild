@@ -2227,3 +2227,438 @@ body[data-page="invite"] #hall td:has(em) em {
     display: none;
   }
 }
+.referralHead h2 {
+  font-size: 17px;
+}
+.referralHead small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.urlLine {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--soft);
+  border: 1px solid #3784ec90;
+  padding: 4px;
+  border-radius: 13px;
+  margin: 9px 0 3px;
+}
+body .urlLine #inviteURL {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 15px Arial;
+  padding: 6px;
+  margin: 0;
+  text-overflow: ellipsis;
+}
+.urlLine button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  padding: 10px 12px;
+  min-width: 78px;
+}
+.urlLine svg {
+  width: 17px;
+  height: 17px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+}
+.referrals .refStats {
+  border-bottom: 0;
+  padding: 8px 0 0;
+}
+.exchange {
+  display: grid;
+  justify-items: center;
+}
+.exchange button.link {
+  font-size: 13px;
+  padding: 4px 2px 0;
+}
+.peek {
+  padding: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 14px;
+  display: block;
+  margin-left: auto;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.referrals .numbers .peek {
+  font-size: 21px;
+  margin-top: 6px;
+}
+body[data-page="invite"] #hall .place1 .halo:before {
+  display: none;
+}
+body[data-page="invite"] #hall .halo:after {
+  content: "";
+  position: absolute;
+  top: -43%;
+  left: 4%;
+  width: 120%;
+  height: 76%;
+  background: url(santa.svg) center/contain no-repeat;
+  transform: rotate(13deg);
+  pointer-events: none;
+}
+body[data-page="invite"] #hall .place2 .halo:after {
+  transform: scaleX(-1) rotate(14deg);
+  left: -26%;
+}
+body[data-page="invite"] #hall .seats {
+  margin-top: clamp(16px, 3dvh, 28px);
+}
+body[data-page="invite"] #hall .plinth {
+  background:
+    linear-gradient(
+      90deg,
+      #05173722,
+      transparent 24%,
+      transparent 76%,
+      #04142a4d
+    ),
+    linear-gradient(180deg, var(--shade), #081935);
+  border: 1px solid var(--metal);
+  border-top: 4px solid var(--metal);
+  align-content: center;
+  position: relative;
+  box-shadow:
+    inset 0 3px 1px #ffffff30,
+    0 3px 8px #0002;
+  overflow: hidden;
+}
+#hall .plinth .peek {
+  width: 100%;
+  margin: 0;
+  color: var(--metal);
+  font-size: clamp(12px, 3.45vw, 15px);
+  text-shadow: 0 1px 3px #00162c;
+}
+#hall .plinth .peek:after {
+  content: " ›";
+}
+body[data-page="invite"] .plinth:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    125deg,
+    var(--metal) 0 4px,
+    transparent 4px 8px
+  );
+  opacity: 0.64;
+  pointer-events: none;
+}
+#hall td .peek {
+  font-size: clamp(12px, 3.6vw, 15px);
+}
+.boxPreview .prizeStage {
+  margin: 8px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 17px;
+  padding: 4px;
+  background: radial-gradient(ellipse at 18% 45%, #1057a0, #061431 75%);
+  color: white;
+}
+.prizeStage img {
+  width: 43%;
+  max-height: 23dvh;
+  object-fit: contain;
+  position: relative;
+}
+.prizeStage div {
+  position: relative;
+}
+.prizeStage div small {
+  color: #a1e9ff;
+  font-size: 12px;
+}
+.prizeStage b {
+  font-size: 22px;
+  display: block;
+  margin: 5px 0;
+  color: #ffe5a1;
+}
+.prizeStage div span {
+  font-size: 13px;
+}
+.boxPreview h3 {
+  margin: 10px 0 4px;
+}
+.boxPreview ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.boxPreview li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.boxPreview li div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 62px;
+}
+.boxPreview li img {
+  width: 52px;
+  height: clamp(35px, 6.4dvh, 58px);
+  object-fit: contain;
+}
+.boxPreview li img[src="token.svg"] {
+  width: 36px;
+}
+.boxPreview li img + img {
+  margin-left: -26px;
+}
+.boxPreview small {
+  font-weight: 400;
+}
+body[data-page="vip"] .ladder .holidayHead {
+  background: linear-gradient(115deg, #082459, #025962);
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  color: #fff;
+  padding: 11px 14px !important;
+}
+.holidayHead h2,
+.holidayHead em {
+  position: relative;
+  color: white;
+}
+.holidayHead em {
+  color: #ffe59c;
+}
+.holidayHead h2:before {
+  content: "";
+  display: inline-block;
+  width: 27px;
+  height: 25px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: url("../assets/xoxmas-v10/gift-4.png") center/contain no-repeat;
+}
+body[data-page="vip"] .next {
+  background: #092758 url(winter.svg) center/100% 100% no-repeat;
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px 16px 17px;
+}
+body[data-page="vip"] .next .row {
+  position: relative;
+  justify-content: flex-start;
+  gap: 12px;
+}
+body[data-page="vip"] .next :is(h2, h3, em, .link) {
+  color: #fff;
+  text-shadow: 0 1px 4px #00276b;
+}
+body[data-page="vip"] .next em {
+  color: #ffe596;
+}
+body[data-page="vip"] .next .soft {
+  background: #f7faff;
+  color: #073568;
+}
+body[data-page="vip"] .step u {
+  background-image: repeating-linear-gradient(
+    145deg,
+    #fef6e7 0 5px,
+    #db2448 5px 10px
+  );
+  background-size: 5px 100%;
+}
+body[data-page="vip"] .step u:after {
+  background: radial-gradient(
+    circle at 35% 25%,
+    white,
+    #4dba97 24%,
+    #03624b 75%
+  );
+  border: 1px solid #f4d38e;
+}
+body[data-page="vip"] .current u:after {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: #ffda74;
+  clip-path: polygon(
+    50% 0,
+    63% 34%,
+    100% 39%,
+    73% 62%,
+    81% 100%,
+    50% 80%,
+    19% 100%,
+    27% 62%,
+    0 39%,
+    36% 34%
+  );
+}
+@media (max-width: 365px) {
+  .referralHead h2 {
+    font-size: 15px;
+  }
+  .referralHead small {
+    font-size: 11px;
+  }
+  .referrals .numbers .peek {
+    font-size: 17px;
+  }
+  .exchange button.link {
+    font-size: 12px;
+  }
+  .holidayHead h2 {
+    font-size: 16px;
+  }
+  .holidayHead em {
+    font-size: 12px;
+  }
+  body[data-page="vip"] .next .row {
+    gap: 6px;
+  }
+}
+body[data-page="vip"] .next button {
+  margin-left: 0;
+}
+body[data-page="vip"] .next h3 {
+  white-space: nowrap;
+}
+body[data-page="vip"] .next .art {
+  width: clamp(44px, 14vw, 60px);
+}
+body[data-page="vip"] .next .soft {
+  padding: 8px 13px;
+  white-space: nowrap;
+}
+body[data-page="vip"] .ladder .steps {
+  margin-bottom: 6px;
+}
+body[data-page="vip"] .ladder {
+  padding: 0;
+  overflow: hidden;
+}
+body[data-page="vip"] .ladder .holidayHead {
+  margin: 0;
+  min-height: 40px;
+}
+body[data-page="vip"] .ladder .current {
+  box-shadow: inset 0 0 0 1px #d2ae63;
+  background-image: linear-gradient(120deg, #f2b53615, transparent 48%);
+}
+body[data-page="vip"] .step u:after {
+  justify-self: center;
+}
+body[data-page="vip"] .step u {
+  position: relative;
+}
+body[data-page="vip"] .step u:after {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+body[data-page="invite"] .plinth .peek {
+  position: static;
+}
+#hall td .peek {
+  position: relative;
+}
+#hall .peek:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#hall td .peek:before {
+  inset: -6px -2px -13px;
+}
+@media (max-height: 740px) {
+  body[data-page="vip"] .ladder .holidayHead {
+    padding: 5px 10px !important;
+  }
+  body[data-page="vip"] .next .row {
+    gap: 6px;
+  }
+  body[data-page="vip"] .next {
+    padding: 9px 10px;
+  }
+  body[data-page="invite"] #hall .halo:after {
+    top: -36%;
+  }
+  body[data-page="invite"] #hall .seats {
+    margin-top: 21px;
+  }
+  body[data-page="invite"] #hall .plinth small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 630px) {
+  body[data-page="vip"] .next .art {
+    display: none;
+  }
+  body[data-page="vip"] .next .row {
+    white-space: nowrap;
+  }
+  body[data-page="vip"] .next :is(h2, h3) {
+    font-size: 14px;
+  }
+  body[data-page="vip"] .next .link,
+  body[data-page="vip"] .next .soft {
+    font-size: 13px;
+    padding: 5px;
+  }
+  body[data-page="vip"] .next {
+    background-position: top left;
+    background-size: 145% 100%;
+  }
+  body[data-page="vip"] .step .prize small {
+    display: none;
+  }
+  body[data-page="vip"] .step .prize {
+    font-size: 13px;
+  }
+  body[data-page="invite"] #hall .seats {
+    margin-top: 19px;
+  }
+  body[data-page="invite"] #hall .honorHead {
+    flex-basis: 46px;
+  }
+  body[data-page="invite"] #hall td .peek {
+    font-size: 11px;
+  }
+  body[data-page="invite"] #hall td small {
+    font-size: 10px;
+  }
+}
+body[data-page="vip"] main .pool-access {
+  margin-block: 0 !important;
+}
+body[data-page="vip"] .next {
+  margin-bottom: 0 !important;
+}

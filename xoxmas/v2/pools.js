@@ -54,7 +54,7 @@ function render() {
       invite:
         "按累積積分排名，兌換不扣排名積分。同分比較合資格直邀的完整有效交易量。點選排名箱查看內容。",
     };
-    result = `<section id="list"><h2>${inv ? "前 20 名排名箱" : "動態獎池 · 最高 1,000,000 USDT"}</h2><p>${description[group]}</p><p>${inv ? "前 10 名另享官方表揚、公會創建支援及段位優先資格。" : "每滿 1,000 萬 USDT 經審核的合資格交易量，增加 1,000 USDT。"}</p><table><tr><th>名次</th><th>${inv ? "排名箱" : "每人佔比"}</th><th>${inv ? "永久佣金" : "組別合計"}</th></tr>${prizes[group].map(([r, a, b, c], i) => `<tr><td>${r}</td><td>${inv ? `<a class="gallery-link" href="#invite-${Math.max(0, i - 2)}">${a.split("|").pop()} ×${b} ›</a>` : a === "N/A" ? "待定" : a}</td><td>${inv ? c.replace("佣金率 ", "") : b}</td></tr>`).join("")}</table></section>`;
+    result = `<section id="list"><h2>${inv ? "前 20 名排名箱" : "動態獎池 · 最高 1,000,000 USDT"}</h2><p>${description[group]}</p><p>${inv ? "前 10 名另享官方表揚、公會創建支援及段位優先資格。" : "每滿 1,000 萬 USDT 經審核的合資格交易量，增加 1,000 USDT。"}</p><table><tr><th>名次</th><th>${inv ? "排名箱" : "每人佔比"}</th><th>${inv ? "永久佣金" : "組別合計"}</th></tr>${prizes[group].map(([r, a, b, c], i) => `<tr><td>${r}</td><td>${inv ? `<a class="gallery-link" href="#invite-${Math.max(0, i - 2)}">${a.split("|").pop().trim()}盲盒 ×${b} ›</a>` : a === "N/A" ? "待定" : a}</td><td>${inv ? c.replace("佣金率 ", "") : b}</td></tr>`).join("")}</table></section>`;
   } else {
     const t = inv ? prizes.boxes[n] : prizes.tiers[n];
     const items = inv
@@ -74,7 +74,7 @@ function render() {
         ? "vip-" + n + ".webp"
         : "poster.webp";
     result = `<div class="showcase"><img src="${src}" alt=""><div><small>${inv ? ["XOX EXCLUSIVE", "LEGENDARY", "DIAMOND", "PLATINUM", "GOLD", "SILVER", "BRONZE"][n] : t.name[1]}</small><h2>${inv ? t[0] + "盲盒" : t.name[0]}</h2><p>${inv ? (n ? t[1] + " 分兌換一次" : "邀請榜前三名限定") : t.xp + " VIP XP 解鎖"}</p></div></div>
- <section id="list">${!inv && n === 11 ? "<p>第 12 檔總覽列 VIP 66–75，明細列 66–70。VIP 71–75 待確認。</p>" : ""}<div class="row"><h2>可獲獎品</h2><small>單次機率</small></div>${items.map(([type, odds, prize, price]) => `<article><div><small>${type}　${price}</small>${prize}</div><b>${odds}</b></article>`).join("")}<p>${inv ? "每次獲得一份獎品。標明可兌換的獎品才列出替代選項。" : "每升一級獲一個對應盲盒。美元標價為獎品參考價值。"}</p></section>`;
+ <section id="list">${!inv && n === 11 ? "<p>第 12 檔總覽列 VIP 66–75，明細列 66–70。VIP 71–75 待確認。</p>" : ""}<div class="row"><h2>可獲獎品</h2>${inv?"":"<small>單次機率</small>"}</div>${items.map(([type, odds, prize, price]) => `<article><div><small>${type}　${price}</small>${prize}</div>${inv?"":`<b>${odds}</b>`}</article>`).join("")}<p>${inv ? "每次獲得一份獎品。標明可兌換的獎品才列出替代選項。" : "每升一級獲一個對應盲盒。美元標價為獎品參考價值。"}</p></section>`;
   }
   $("#content").innerHTML = select + result;
   if (inv && !rank) {

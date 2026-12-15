@@ -1,5 +1,5 @@
 function shareCard(invite = false) {
-  const code = "XOXMAS-0826",
+  const code = referralCode,
     root = new URL("index.html", location.href).href;
   const time = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
   const themes = ["聖誕夜", "星際航行", "極光", "黑曜金"];
