@@ -441,16 +441,17 @@ function boot() {
     $(".upgrade-panel").insertBefore($("#reason"), $(".orbit"));
   }
   change("upgrade");
-  $("#load")
-    .getAnimations({ subtree: true })
-    .forEach((a) => {
-      a.cancel();
-      a.play();
-    });
+  ($("#load").getAnimations?.({ subtree: true }) || []).forEach((a) => {
+    a.cancel();
+    a.play();
+  });
   rate = idleRate;
   if (reward.stage === "revealed") {
     finish(false);
-  } else if (reward.stage === "opened") change("idle");
+  } else if (reward.stage === "opened") {
+    $("#intro").style.display = "none";
+    change("idle");
+  }
 }
 $("#open-now").onclick = () => {
   if (phase === "upgrade") {
@@ -900,3 +901,5 @@ function tick(now) {
 resize();
 boot();
 anim = requestAnimationFrame(tick);
+
+document.getElementById("boxLoading")?.remove();
