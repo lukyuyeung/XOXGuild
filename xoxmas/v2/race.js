@@ -276,7 +276,7 @@ function firstGift() {
  <button class="giftDetail" data-do="box0" aria-label="查看先鋒盲盒獎品"><i class="fixedPod" aria-hidden="true"></i><small>VIP ${level + 1}　·　升級禮遇</small>
  <strong>先鋒盲盒 × 1　<span>›</span></strong></button>
  <div class="bonusLine">${level === 0 ? "新稱號 " + rookie() : "合約手續費永久減免"}</div>
- ${ready ? '<b class="xpDone">已達標</b>' : btn("practice", "模擬成交", "fillAction")}</section>`;
+ </section>${ready ? "" : btn("practice", "模擬成交", "repeatFill")}`;
 }
 function showLevelPoster(prize) {
   const next = prize.level,
@@ -337,10 +337,11 @@ function openReward(panel, prize) {
   runCapsule(root, (action) => {
     panel.close();
     panel.remove();
+    if (prize.origin === "vip8") demo.claimed = true;
     render();
     const reward = inventory().find((r) => r.id === prize.id);
     if (action === "share" && reward) shareCard(false, prizeInfo(reward));
-    else vault();
+    else if (action === "vault") vault();
   });
 }
 function player() {
@@ -360,20 +361,37 @@ function player() {
  ${bar(pct, 100)}
  <div class="row xp"><span>${level === 75 ? "最高級" : "本級 " + fmt(xp - startXP) + " / " + fmt(goal - startXP) + " XP · " + pct + "%"}</span><span class="boostWrap"><button class="xpBoost" data-do="fees" aria-describedby="xpDetails">XP ×2</button><span id="xpDetails" role="tooltip">${xpText}</span></span></div>
  <div class="rates"><b>合約費率</b><span>Maker <strong>${feeTable[level][1]}</strong></span><span>Taker <strong>${feeTable[level][2]}</strong></span></div>
- ${page === "vip" && level < 75 ? `<div class="nextFee"><b>VIP ${level + 1} · ${prizes.tiers[tier(level + 1)].name[0]} ×1</b><span>Maker ${feeTable[level + 1][1]}　Taker ${feeTable[level + 1][2]}</span></div>` : ""}
  </section>`;
+}
+function accelerator() {
+  return `<button class="accelerate" data-do="affiliate"><small>XOX TRADER ACCELERATOR</small><span>最高 <strong>US$10,000</strong> 交易資金</span><b>申請成為 XOX Affiliate　›</b></button>`;
+}
+function affiliate() {
+  const url = document.body.dataset.applicationUrl;
+  if (url) return window.open(url, "_blank", "noopener,noreferrer");
+  modal(
+    "XOX Trader Accelerator",
+    `<div class="partner">
+<div class="accelerate"><small>XOX AFFILIATE</small><span>最高 <strong>US$10,000</strong></span><b>交易資金支持</b></div>
+<h3>用交易成績，開拓你的社群</h3>
+<p>提交個人交易紀錄及社群資料，申請成為 XOX Affiliate。團隊會按你的交易表現及發展計劃評估支援方案。</p>
+<h4>交易資金</h4><p>獲選交易員可獲最高 US$10,000 交易資金，實際額度視審核結果而定。</p>
+<h4>品牌推廣與社群營運</h4><p>與 XOX 團隊策劃推廣活動，建立你的交易社群。</p>
+<h4>基金發展</h4><p>合資格者可進一步洽談由 FOFO（NASDAQ: FOFO）協助籌建個人基金的方案。合作安排待確認。</p>
+<div class="pendingForm">申請表準備中 · 暫未開放申請</div></div>`,
+  );
 }
 function profile() {
   const n = inventory().filter((r) => !r.claim).length;
-  return `<section class="score">${first && level < 2 ? firstGift() : ""}
- <div class="row"><h2>本期戰績</h2><a class="visitMe" href="#trader/me">完整檔案 ›</a>${btn("card", "分享戰績 ↗", "soft")}</div>
+  return `<section class="score">${first && level === 0 ? firstGift() : practice ? btn("practice", "模擬成交", "repeatFill") : ""}
+ <div class="row"><h2>本期戰績</h2>${btn("card", "分享戰績 ↗", "soft")}</div>
  <div class="numbers"><div><small>合資格交易量 · USDT</small><strong>${activityVolume()}</strong></div><div><small>總回報率</small><strong>${first ? "—" : "+8.42%"}</strong></div></div>
  <div class="winLine"><span>勝率 <b>${first ? "—" : "62.5%"}</b></span><span>${first ? fills + " 筆交易" : "48 筆交易　30 勝 / 18 負"}</span></div>
  ${first ? "" : '<div class="winMeter"></div>'}</section>
  <section class="myRanks"><div><h2>我的排名</h2><small>預估獎勵</small></div>
  <a href="#trade">VIP衝刺 <b>${first ? "待達標" : "#18"}</b><strong>${first ? "—" : "390 USDT"}</strong></a>
  <a href="#invite">邀請衝刺 <b>${points() ? "#15" : "未上榜"}</b><strong>${points() ? "白金盲盒 ×2" : "—"}</strong></a></section>
- <div class="locker">${milestone()}${btn("vault", "獎品倉庫 <b>" + n + "</b>")}</div>`;
+ <div class="locker">${milestone()}${btn("vault", "獎品倉庫 <b>" + n + "</b>")}${accelerator()}</div>`;
 }
 const badge = (r) => String(r);
 const seasonPool = Math.min(1000000, Math.floor(260000000 / 10000000) * 1000);
@@ -702,16 +720,16 @@ function hall() {
         gift = invitePrize(r),
         title = awardsFor(inv, r)[0];
       return `<div role="row" class="contestRow ${mine ? "isSelf" : ""}">
- <div role="cell">${r}${drift(r)}</div><div role="cell" class="who"><span><b>VIP ${mine ? level : t.vip}</b> ${rankLink(r, (mine ? "我 · " : "") + name)}</span><small>${honors[title][0]}</small></div>
- <div role="cell">${volume}${inv ? `<small>${mine ? points() : scores[r - 1]} 分</small>` : ""}</div>
+ <div role="cell">${r}${drift(r)}</div><div role="cell" class="who"><span><b>VIP ${mine ? level : t.vip}</b> ${rankLink(r, (mine ? "我 · " : "") + name)}</span><small class="rankReward fx${title}">${honors[title][0]}</small></div>
+ <div role="cell">${inv ? (mine ? points() : scores[r - 1]) + " 分" : volume}</div>
  <div role="cell" class="est">${inv ? `<button class="peek" data-preview="${gift.index}">${gift.label}</button><small>佣金 ${gift.rate}</small>` : t.amount}</div></div>`;
     })
     .join("");
   return `<section class="ranking hall ${firstPage ? "podium" : "subpage"}" id="hall" aria-label="${pages[page]}榮譽榜">
  <div class="honorHead"><small>${inv ? "INVITATION SPRINT" : "VIP LEVEL-UP SPRINT"} · TOP ${count * 10}</small><h2>${inv ? "邀請榮譽榜" : "榮譽榜"}</h2></div>
  ${firstPage ? `<div class="seats">${seats}</div>` : ""}
- <div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader">交易員 · 預計稱號</div><div role="columnheader">交易額 (USDT)</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
- ${firstPage ? `<button class="leaders" data-do="leaders">前三名交易額及獎勵明細　›</button>` : ""}
+ <div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader">交易員 · 預計稱號</div><div role="columnheader">${inv ? "邀請積分" : "交易額 (USDT)"}</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
+ ${firstPage ? `<button class="leaders" data-do="leaders">前三名${inv ? "積分" : "交易額"}及獎勵明細　›</button>` : ""}
  <div class="asof">${inv ? "按積分排名 · 無固定 USDT 獎金　" : "升跌比較上期　"}示例 · 12/28 UTC</div><div class="pager"><button data-do="prev" ${firstPage ? "disabled" : ""}>上一頁</button><select aria-label="查看名次" id="jumpRank">${Array.from({ length: count }, (_, i) => `<option value="${i + 1}" ${i + 1 === rankPage ? "selected" : ""}>第 ${10 * i + 1}–${10 * i + 10} 名</option>`).join("")}</select><button data-do="next" ${rankPage === count ? "disabled" : ""}>下一頁</button></div></section>`;
 }
 function turnRank(n) {
@@ -995,7 +1013,7 @@ function render() {
   $("nav").innerHTML = Object.entries(pages)
     .map(
       ([k, n]) =>
-        `<a href="#${k}" ${k === page ? 'aria-current="page"' : ""}>${n}</a>`,
+        `<a href="#${k}" ${(k === "profile" && inventory().some((r) => !r.claim)) || (k === "vip" && ready) ? 'class="notice"' : ""} ${k === page ? 'aria-current="page"' : ""}>${n}</a>`,
     )
     .join("");
   $("header button").innerHTML = "規則";
@@ -1138,7 +1156,7 @@ document.addEventListener("click", async (e) => {
             .slice(0, 3)
             .map((t, i) => {
               const gift = invitePrize(t.r);
-              return `<article><strong>${t.r}　VIP ${t.vip}　${t.name}</strong><p>預計稱號　${honors[awardsFor(inv, t.r)[0]][0]}</p><p>交易額　${fmt(t.volume)} USDT</p>${inv ? `<p>邀請積分　${scores[i]} 分</p><p>佣金率 ${gift.rate}　·　${gift.label}</p>` : `<p>預計獎金　${t.amount} USDT</p>`}</article>`;
+              return `<article><strong>${t.r}　VIP ${t.vip}　${t.name}</strong><p>預計稱號　${honors[awardsFor(inv, t.r)[0]][0]}</p>${inv ? `<p>邀請積分　${scores[i]} 分</p><p>佣金率 ${gift.rate}　·　${gift.label}</p>` : `<p>交易額　${fmt(t.volume)} USDT</p><p>預計獎金　${t.amount} USDT</p>`}</article>`;
             })
             .join("")}</div>`,
         );
@@ -1156,6 +1174,8 @@ document.addEventListener("click", async (e) => {
         );
       case "titles":
         return editPlayer(true);
+      case "affiliate":
+        return affiliate();
       case "vault":
         return vault();
 

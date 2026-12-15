@@ -546,7 +546,12 @@ function runCapsule(root, onExit) {
     if (!automatic && phase !== "stop") begin(true);
   };
   press.onclick = (e) => {
-    if (phase === "done" && (!ignoreRelease || e.detail === 0)) collect();
+    if (
+      phase === "done" &&
+      reward.origin === "preview" &&
+      (!ignoreRelease || e.detail === 0)
+    )
+      collect();
     else if (phase === "idle" && e.detail === 0) begin(true);
   };
   $("#return").onclick = (e) => {
@@ -628,6 +633,23 @@ function runCapsule(root, onExit) {
     core.style.removeProperty("opacity");
     core.style.removeProperty("transform");
     change("done");
+    if (reward.origin !== "preview") {
+      rewardState.collect(reward);
+      const actions = document.createElement("div");
+      actions.className = "winActions";
+      actions.innerHTML =
+        '<button id="prizeShare">分享獎品</button><button id="toVault">前往倉庫</button><button id="toRace">返回活動</button>';
+      $(".bottom").append(actions);
+      const go = (action, url) =>
+        embedded ? notifyParent(action) : location.replace(url);
+      $("#prizeShare").onclick = () =>
+        go(
+          "share",
+          "race.html?prize=" + encodeURIComponent(reward.id) + "#profile",
+        );
+      $("#toVault").onclick = () => go("vault", "race.html?vault=1#profile");
+      $("#toRace").onclick = () => go("back", "race.html#profile");
+    }
     $("#label").textContent = item
       ? item.rank + " · " + (physical ? "實物獎品" : "USDT")
       : physical
