@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 74" preserveAspectRatio="none" fill="none">
+<defs>
+ <linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff5c7"/><stop offset=".45" stop-color="#f4c25a"/><stop offset=".6" stop-color="#ae5a14"/><stop offset="1" stop-color="#ffde8a"/></linearGradient>
+ <radialGradient id="r" cx=".32" cy=".2"><stop stop-color="#fff4e4"/><stop offset=".25" stop-color="#ff6c69"/><stop offset=".7" stop-color="#c4193c"/><stop offset="1" stop-color="#630c29"/></radialGradient>
+ <radialGradient id="b"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ffffad"/><stop offset="1" stop-color="#ffc046" stop-opacity="0"/></radialGradient>
+ <g id="f" stroke-linecap="round">
+ <path stroke="#053c40" stroke-width="4" d="M0 0 51 0M6 0l12-13M4 1l14 14M16 1l15-14M15-1l17 14M26 0l15-10M27 0l16 10M37 0l13-6M37 0l13 6"/>
+ <path stroke="#13715a" stroke-width="2" d="M3 0l8-14M5 0l11 15M10 0l12-16M11 0l13 14M19 0l14-13M20 0l13 12M27 0l16-10M28 0l18 10M32 0l17-5M36 0l16 6M35 0l22-2"/>
+ <path stroke="#61b794" d="M5 0l9-12M8 0l12 14M13 0l13-12M16 0l13 11M21 0l14-9M23 0l15 8M29 0l15-7M33 0l13 6M34 0l19 1"/>
+ <path stroke="#defff7" stroke-opacity=".86" stroke-width="2" d="M8-8l5-5m4 4 7-4m2 6 6-4m4 5 6-2m1 7 6 1"/>
+ </g>
+ <g id="side">
+ <path stroke="url(#g)" d="M0 4Q47 55 130 2M67 6v27M29 16v28"/>
+ <use href="#f" transform="translate(0 4)rotate(69)"/><use href="#f" transform="translate(2 2)rotate(37)"/><use href="#f" transform="translate(10 3)rotate(12)"/><use href="#f" transform="translate(44 1)rotate(8)scale(.85)"/><use href="#f" transform="translate(69 0)scale(.65)"/>
+ <path fill="url(#g)" d="M25 36h8v7h-8zM64 24h6v6h-6z"/>
+ <circle cx="29" cy="50" r="10" fill="url(#r)" stroke="#da893f"/><path d="M20 48q8 9 18 2M29 43v14m-5-7h10m-8-4 7 8m0-8-7 8" stroke="#ffdb8a"/>
+ <circle cx="67" cy="34" r="7" fill="url(#g)"/><circle cx="65" cy="31" r="2" fill="white"/>
+ <g fill="url(#b)"><circle cx="13" cy="31" r="10"/><circle cx="42" cy="13" r="10"/><circle cx="56" cy="20" r="8"/><circle cx="82" cy="17" r="8"/><circle cx="102" cy="13" r="6"/></g>
+ <path fill="url(#g)" d="M87 45l3 6 6 2-6 2-3 7-2-7-6-2 6-2zM98 53h39l-15 2z"/>
+ </g>
+</defs>
+<use href="#side"/><use href="#side" transform="translate(390 0)scale(-1 1)"/>
+</svg>

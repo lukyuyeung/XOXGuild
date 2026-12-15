@@ -1206,35 +1206,11 @@ button.wear {
   color: white;
   text-shadow: 0 0 6px white;
 }
-.shower.gold i {
-  color: #884300;
-  background: linear-gradient(115deg, #ffab15, #fff09a, #ffbc25);
-  border: 1px solid #fff3a6;
-  border-radius: 50%;
-  width: 12px;
-  height: 12px;
-  text-shadow: none;
-  box-shadow: 0 0 4px #ffb344;
-  font: bold 9px/11px Arial;
-  text-align: center;
-  animation-name: coinFall;
-}
 .shower + span {
   position: relative;
   text-shadow:
     0 1px 4px #00223e,
     0 0 4px #061226;
-}
-@keyframes coinFall {
-  0% {
-    transform: translateY(0) rotate(0);
-  }
-  40% {
-    transform: translateY(36px) rotateY(180deg) rotate(35deg);
-  }
-  100% {
-    transform: translateY(95px) rotateY(460deg) rotate(-35deg);
-  }
 }
 @keyframes flurry {
   to {
@@ -1252,15 +1228,6 @@ button.wear {
   margin-left: 18px;
   padding: 8px 21px;
   font-size: 17px;
-}
-.legend .gold {
-  inset: -11px -16px;
-}
-.legend .gold i {
-  width: 17px;
-  height: 17px;
-  font-size: 13px;
-  line-height: 16px;
 }
 .festive {
   position: relative;
@@ -1623,9 +1590,6 @@ button.wear {
 #hall .seat .fx6 {
   overflow: visible;
 }
-#hall .plinth .gold {
-  inset: -6px -10px -19px;
-}
 #hall tbody tr:nth-child(-n + 3):not(:has(em)) {
   background: transparent;
 }
@@ -1687,15 +1651,6 @@ button.wear {
   padding: 9px 26px;
   font-size: 20px;
 }
-#effectStage .gold {
-  inset: -33px -50px;
-}
-#effectStage .gold i {
-  width: 18px;
-  height: 18px;
-  font-size: 14px;
-  line-height: 17px;
-}
 #effectStage small {
   margin-top: 33px;
   color: #ccddee;
@@ -1707,5 +1662,568 @@ button.wear {
   }
   .festive .present {
     right: 16%;
+  }
+}
+/* Hall occupies the available viewport between the active tabs and app rail. */
+body:is([data-page="invite"], [data-page="trade"]):has(#hall) {
+  padding-bottom: calc(var(--bottom) + 4px);
+}
+body[data-page="invite"] main .grid {
+  gap: 0;
+}
+button.toHall {
+  padding: 0;
+  width: 100%;
+  height: 38px;
+  display: flex;
+  background: none;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+button.toHall img {
+  width: 95%;
+  height: 46px;
+  animation: crest 2.8s ease-in-out infinite;
+}
+@keyframes crest {
+  50% {
+    transform: translateY(2px);
+    filter: drop-shadow(0 1px 4px #3e9fff80);
+  }
+}
+body #hall {
+  --height: calc(
+    100dvh - var(--bottom) - var(--navHeight, 46px) -
+      var(--app-top-inset, 0px) - 8px
+  );
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--height);
+  min-height: 434px;
+  padding: 0 9px 6px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  justify-content: flex-start;
+  overflow: visible;
+  border-radius: 18px;
+  margin: 0;
+  scroll-margin-top: calc(var(--navHeight, 46px) + 4px);
+  background-image: linear-gradient(180deg, #257fff20, transparent 45%);
+}
+#hall .honorHead {
+  display: grid;
+  place-content: center;
+  background: url(laurels.svg) center top/100% 100% no-repeat;
+  margin: 0 -9px;
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+  flex: 0 0 clamp(48px, 8dvh, 76px);
+}
+#hall .honorHead small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+#hall h2 {
+  margin: 2px 0 0;
+  font-size: clamp(18px, 2.6dvh, 24px);
+  line-height: 1.18;
+  letter-spacing: 1px;
+}
+#hall h2:before,
+#hall h2:after {
+  display: none;
+}
+#hall .seats {
+  margin: 12px 0 3px;
+  gap: 4px;
+  flex: none;
+}
+#hall .seat {
+  gap: 1px;
+  line-height: 1.25;
+  min-width: 0;
+}
+#hall .halo {
+  width: clamp(34px, 5.9dvh, 58px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+}
+#hall .place1 .halo {
+  width: clamp(42px, 7.2dvh, 68px);
+}
+#hall .halo b {
+  font-size: 12px;
+  bottom: -5px;
+}
+#hall .seat > small {
+  font-size: clamp(10px, 2.8vw, 12px);
+  white-space: nowrap;
+}
+#hall .plinth {
+  margin: 2px 0 0;
+  padding: 5px 0;
+  height: clamp(48px, 6.7dvh, 66px);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+#hall .place1 .plinth {
+  height: clamp(57px, 8.4dvh, 82px);
+}
+#hall .place2 .plinth {
+  height: clamp(52px, 7.6dvh, 74px);
+}
+#hall .plinth small {
+  color: #fff;
+  font-size: 12px;
+  flex-basis: 100%;
+}
+#hall .plinth a {
+  color: var(--metal);
+  font-size: 15px;
+  font-weight: bold;
+  flex-basis: 100%;
+}
+#hall .seat .titleChip {
+  margin: 1px 9% 0;
+  font-size: 11px;
+  line-height: 14px;
+  padding: 1px 4px;
+}
+#hall table {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  line-height: 1.18;
+}
+#hall thead {
+  flex: none;
+}
+#hall tbody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+}
+#hall.podium tbody {
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+#hall tr {
+  display: grid;
+  grid-template-columns: 12% 27% 32% 29%;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+#hall tr > * {
+  width: auto !important;
+  min-width: 0;
+  position: static;
+  padding: 0 2px !important;
+  border: 0;
+  line-height: 1.15;
+  font-size: clamp(13px, 1.7dvh, 16px);
+  font-variant-numeric: tabular-nums;
+}
+#hall tr th {
+  font-size: clamp(12px, 1.6dvh, 14px);
+  line-height: clamp(24px, 4dvh, 38px);
+  white-space: nowrap;
+  background: none;
+}
+#hall th:nth-child(3),
+#hall td:nth-child(3) {
+  text-align: right;
+  padding-right: 6px !important;
+}
+#hall td small,
+#hall td em {
+  font-size: clamp(12px, 1.6dvh, 14px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  line-height: 1.24;
+  max-width: 100%;
+}
+#hall td a {
+  color: var(--blue);
+  white-space: nowrap;
+}
+#hall td .titleChip {
+  margin-top: 2px;
+  line-height: 14px;
+}
+#hall tr:has(em) {
+  box-shadow: inset 3px 0 #3384ff;
+  background: linear-gradient(95deg, #137aff40, #129aff18);
+}
+body #hall tr:has(em) td:last-child:after {
+  display: none;
+}
+#hall .pager {
+  flex: none;
+  margin-top: 5px;
+  gap: 6px;
+}
+#hall .pager > * {
+  margin: 0;
+  padding: 0 10px;
+  height: clamp(32px, 4.9dvh, 44px);
+  font-size: 14px;
+}
+#hall .pager select {
+  flex: 1;
+  text-align: center;
+}
+body[data-page="invite"] #hall tr {
+  grid-template-columns: 13% 31% 22% 34%;
+}
+body[data-page="invite"] .referrals {
+  margin-bottom: 10px;
+}
+.refStats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+.refStats b {
+  font-size: 17px;
+}
+.refStats button,
+.referrals .soft {
+  padding: 8px 12px;
+}
+.referrals .chase {
+  padding: 4px 0 0;
+}
+.referrals .numbers > div:last-child strong {
+  font-size: 22px;
+}
+button.invites {
+  background: radial-gradient(
+    ellipse at 82% 64%,
+    #05987c,
+    #06515d 43%,
+    #092544 85%
+  );
+}
+.invites strong {
+  font-size: 28px;
+}
+body .regalia {
+  position: relative;
+  isolation: isolate;
+  background: url(champion.svg) center/100% 100% no-repeat;
+  display: inline-grid;
+  width: 8.8em;
+  aspect-ratio: 3.75;
+  place-items: center;
+  vertical-align: middle;
+  font: bold 13px/1 Arial;
+  color: #fff0ba;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #240709;
+  animation: glisten 3s ease-in-out infinite;
+}
+.regalia:before,
+.regalia:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 12%;
+  height: 45%;
+  background: white;
+  clip-path: polygon(
+    50% 0,
+    60% 39%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0 50%,
+    40% 40%
+  );
+  animation: flash 2.4s ease-in-out infinite;
+  left: 12%;
+}
+.regalia:after {
+  left: auto;
+  right: 12%;
+  top: 54%;
+  animation-delay: 1s;
+}
+@keyframes glisten {
+  50% {
+    filter: drop-shadow(0 0 5px #fbb42e99);
+  }
+}
+@keyframes flash {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+#effectStage .regalia {
+  font-size: clamp(22px, 7.2vw, 30px);
+}
+#effectStage small {
+  margin-top: 16px;
+}
+.legend .regalia {
+  font-size: 18px;
+}
+#hall .regalia {
+  width: 96%;
+  font-size: 12px;
+}
+@media (max-height: 745px) {
+  #hall .seat > small {
+    font-size: 10px;
+  }
+  #hall .plinth b {
+    font-size: 13px;
+  }
+  #hall .seats {
+    margin-top: 7px;
+  }
+  #hall .place1 .halo:before {
+    height: 11px;
+    top: -11px;
+    width: 21px;
+  }
+  #hall .halo {
+    width: 32px;
+  }
+  #hall .place1 .halo {
+    width: 39px;
+  }
+  #hall td .titleChip {
+    font-size: 10px;
+    line-height: 11px;
+    padding: 0 4px;
+  }
+  #hall td small,
+  #hall td em {
+    line-height: 1.1;
+  }
+  #hall .plinth {
+    padding: 2px 0;
+  }
+}
+@media (max-width: 370px) {
+  #hall tr th {
+    font-size: 11px;
+  }
+  #hall .seat > small {
+    font-size: 9px;
+  }
+  #hall .regalia {
+    font-size: 10px;
+  }
+  #hall .seat .titleChip {
+    font-size: 10px;
+  }
+  #hall .pager > * {
+    font-size: 13px;
+    padding: 0 7px;
+  }
+  .referrals .numbers > div:last-child strong {
+    font-size: 18px;
+  }
+  .refStats small {
+    font-size: 12px;
+  }
+  .invites strong {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.toHall img,
+  .regalia,
+  .regalia:before,
+  .regalia:after {
+    animation: none;
+  }
+}
+#hall a {
+  display: block;
+}
+#hall .plinth a {
+  text-align: center;
+}
+#hall .seat > small {
+  font-size: clamp(10px, 2.95vw, 12px);
+}
+#hall .seat {
+  grid-template-columns: minmax(0, 1fr);
+}
+#hall td em {
+  font-style: normal;
+  font-weight: bold;
+}
+#hall td:has(em) {
+  padding-inline: 0 !important;
+}
+#hall td:has(em) small,
+#hall td:has(em) em {
+  font-size: 12px;
+}
+#hall.subpage td:has(em) em {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+#hall .plinth .regalia {
+  max-width: 116px;
+}
+@media (max-height: 720px) {
+  #hall.subpage td:has(em) em {
+    white-space: nowrap;
+  }
+  #hall .seat > small {
+    font-size: 10px;
+  }
+  #hall .plinth .regalia {
+    max-width: 98px;
+  }
+  #hall td .titleChip {
+    line-height: 12px !important;
+  }
+}
+@media (max-height: 620px) {
+  #hall.podium .honorHead {
+    flex-basis: 40px;
+  }
+  #hall.podium .halo {
+    width: 30px;
+  }
+  #hall.podium .place1 .halo {
+    width: 34px;
+  }
+  #hall.podium .seat > small {
+    font-size: 9px;
+  }
+  #hall.podium .seat {
+    font-size: 12px;
+  }
+  #hall.podium td small,
+  #hall.podium td b {
+    font-size: 11px;
+  }
+  #hall.podium .plinth {
+    height: 43px;
+  }
+  #hall.podium .place1 .plinth {
+    height: 51px;
+  }
+  #hall.podium .place2 .plinth {
+    height: 47px;
+  }
+}
+#effectStage {
+  padding: 14px 8px 12px;
+}
+#effectStage small {
+  margin-top: 6px;
+}
+@media (max-height: 760px) {
+  .honorList button {
+    padding: 5px 0;
+  }
+  .honorList .titleChip {
+    padding: 3px 5px;
+  }
+}
+
+#hall .honorHead {
+  background-size: 100% 100%;
+}
+#hall .seat > small {
+  line-height: 1.4;
+}
+#hall .seat .tierNumber {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: normal;
+}
+@media (max-width: 370px) {
+  #hall .honorHead small {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  #hall h2 {
+    font-size: 16px;
+  }
+}
+@media (max-height: 620px) {
+  #hall .seat .tierNumber {
+    display: none;
+  }
+  #hall .honorHead small {
+    letter-spacing: 0;
+  }
+}
+body[data-page="invite"] #hall td:has(em) em {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#effectStage {
+  position: relative;
+}
+#effectStage .regalia {
+  font-size: min(6.6vw, 25px);
+  max-width: 76%;
+}
+.tokenRain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.tokenRain img {
+  position: absolute;
+  top: -24px;
+  left: 3%;
+  width: 20px;
+  animation: coinGlide 3s infinite linear;
+}
+.tokenRain img:nth-child(even) {
+  left: auto;
+  right: 3%;
+}
+.tokenRain img:nth-child(3n) {
+  width: 14px;
+}
+@keyframes coinGlide {
+  0% {
+    transform: translateY(0) rotateY(0) rotate(-18deg);
+  }
+  100% {
+    transform: translateY(192px) rotateY(540deg) rotate(28deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tokenRain {
+    display: none;
   }
 }

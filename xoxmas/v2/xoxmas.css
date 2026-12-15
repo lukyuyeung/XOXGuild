@@ -188,3 +188,7 @@ body :is(.launch,.gift-transition){inset:var(--top) 0 var(--bottom);width:var(--
  .scene .tree-art,.scene .tree-star-glow{top:25%;height:59%}
 }
 .launch .loading-bar{opacity:1;width:min(62vw,250px);height:4px}.launch #loadStatus{text-align:center;font:14px Arial,sans-serif;color:#b7d1fa;margin-top:14px}
+.gift-transition{background:radial-gradient(ellipse at 50% 48%,#073d86f7,#020c23fc 74%);backdrop-filter:blur(12px)}
+.gift-transition-stage p{top:12%;margin:0;text-shadow:0 2px 15px #368fff;letter-spacing:.04em;font:bold clamp(16px,5.4vw,23px)/1.3 Arial,sans-serif}
+.gift-transition-stage p:before{content:"X O X M A S   /   2 0 2 6";white-space:pre;font:bold 11px Arial;color:#fce09c;display:block;margin-bottom:12px;text-align:center}
+.gift-transition-stage canvas{overflow:visible}

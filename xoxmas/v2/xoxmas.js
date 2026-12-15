@@ -14,7 +14,15 @@ const scene = document.querySelector('.scene');
 const giftArea = document.querySelector('.gifts');
 const benefit = document.querySelector('.benefit');
 const guild = document.querySelector('.guild');
-const rewardArt = benefit.querySelector('img');
+let rewardArt = benefit.querySelector('.reward-art');
+const badges = rewards.map((_,i)=>{
+ const img=new Image();
+ img.className='reward-art';
+ img.alt=rewards[i][0];
+ img.src=badgeSrc(i);
+ return img;
+});
+let openingGift=false;
 const collect = benefit.querySelector('.collect');
 const count = document.querySelector('output');
 const opened = new Set();
@@ -69,9 +77,18 @@ const gifts = rewards.map(([title], index) => {
   button.innerHTML = '<img alt=""><span class="tooltip"></span>';
   button.firstElementChild.src = cleanArt + giftArt[index] + '?v=' + giftArtVersions[index];
   button.lastElementChild.textContent = '拆開禮物';
-  button.addEventListener('click', () => {
-    selected = index;
-    rewardArt.src = badgeSrc(index);
+  button.addEventListener('click', async () => {
+    if(openingGift||benefit.open)return;
+    openingGift=true;
+    const next=badges[index];
+    try{await next.decode()}catch{
+      next.src=badgeSrc(index);
+      try{await next.decode()}catch{openingGift=false;button.lastElementChild.textContent='圖片載入失敗，請重試';return}
+    }
+    openingGift=false;
+    selected=index;
+    rewardArt.replaceWith(next);
+    rewardArt=next;
     showExample(index,false);
     collect.textContent = opened.has(index) ? '返回' : '收下禮物';
     openDialog(benefit, button);benefit.querySelector(".gift-scroll").scrollTop=0;
@@ -179,6 +196,9 @@ async function playGiftAnimation({data, assets}, cancelled) {
       const elapsed = Math.min(now - start, duration);
       const frame = Math.min(data.op - 0.001, data.ip + elapsed * data.fr / 1000);
       ctx.clearRect(0, 0, data.w, data.h);
+      ctx.save();
+      ctx.translate(data.w*.13,data.h*.07);
+      ctx.scale(.74,.74);
       for (const layer of [...data.layers].reverse()) {
         if (frame < layer.ip || frame >= layer.op) continue;
         const asset = assets.get(layer.refId);
@@ -215,6 +235,7 @@ async function playGiftAnimation({data, assets}, cancelled) {
         }
         ctx.restore();
       }
+      ctx.restore();
       if (elapsed < duration) requestAnimationFrame(draw); else resolve();
     };
     requestAnimationFrame(draw);
@@ -265,7 +286,7 @@ async function runLaunch() {
       if (!r.ok) throw new Error('Logo timing unavailable');
       return r.json();
     });
-    const files=[...new Set([...Array.from(document.images,i=>i.src).filter(Boolean),cleanArt+'room.png',cleanArt+'popup.png',...giftArt.map((g,i)=>cleanArt+g+'?v='+giftArtVersions[i]),...giftArt.map((_,i)=>badgeSrc(i))])];
+    const files=[...new Set([...Array.from(document.images,i=>i.src).filter(Boolean),cleanArt+'room.png',cleanArt+'popup.png',...giftArt.map((g,i)=>cleanArt+g+'?v='+giftArtVersions[i]),...badges.map(b=>b.src)])];
     const totalAssets=files.length+timings.length+1;
     let loaded=0;
     function tick(){
@@ -275,7 +296,7 @@ async function runLaunch() {
       progress.setAttribute('aria-valuenow',pct);
       status.textContent='載入活動素材　'+pct+'%';
     }
-    const ready=async url=>{const img=await image(url);await img.decode();tick();return img};
+    const ready=async url=>{const img=badges.find(b=>b.src===url)||await image(url);await img.decode();tick();return img};
     const [frames,gift]=await Promise.all([
        Promise.all(timings.map((_,i)=>ready(art+'logo-frames/'+String(i).padStart(3,'0')+'.webp'))),
        loadGift().then(g=>{tick();return g}),Promise.all(files.map(ready))
@@ -321,7 +342,7 @@ async function runLaunch() {
     launch.hidden = true;
     await giftPlayback;
     if (finished) return;
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 690));
     if (finished) return;
     giftTransition.classList.add('fade-out');
     await new Promise(resolve => setTimeout(resolve, 600));
