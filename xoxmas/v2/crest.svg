@@ -1,0 +1,20 @@
+<svg viewBox="0 0 520 240" width="520" height="240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".21" stop-color="#819cbd"/><stop offset=".4" stop-color="#eefaff"/><stop offset=".57" stop-color="#47629a"/><stop offset=".7" stop-color="#c5efff"/><stop offset="1" stop-color="#405386"/></linearGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#fffbe1"/><stop offset=".5" stop-color="#ffce71"/><stop offset="1" stop-color="#c47623"/></linearGradient>
+<linearGradient id="ice" x2=".2" y2="1"><stop stop-color="#66f6ff"/><stop offset=".5" stop-color="#1267ff"/><stop offset="1" stop-color="#081652"/></linearGradient>
+<g id="wing" stroke-linejoin="round" stroke-width="2" stroke="url(#alloy)" fill="#0b1d48">
+<path d="M165 66L8 31 49 92 119 112 60 101 92 139 140 149 101 148 131 174 181 178Z"/>
+<path fill="url(#alloy)" d="M8 31l157 35-3 14L46 49 62 78Z M63 103l86 19-5 9-61-17Z M103 149l65 7-2 7-35-4Z"/>
+<path fill="url(#ice)" d="M51 56l106 30-1 28-85-31Z M88 121l63 15v11l-47-12Z M133 164l36 2v9Z"/>
+<path fill="#fff" d="M57 59l100 27-2 5-81-22Z" stroke="none"/>
+</g></defs>
+<use href="#wing"/><use href="#wing" transform="translate(520 0) scale(-1 1)"/>
+<g stroke="url(#alloy)" fill="#091432">
+<circle cx="260" cy="121" r="112" stroke-width="6" fill="none"/>
+<circle cx="260" cy="121" r="103" stroke-width="9" fill="none"/>
+<circle cx="260" cy="121" r="97" stroke="#72ecff" stroke-width="3" fill="none"/>
+<path d="M261 4L307 12 288 22 263 23 234 22 213 12Z" stroke-width="2"/>
+<path d="M260 0l16 15-16 17-16-17Z" fill="url(#edge)" stroke-width="2"/>
+<path d="M260 4l9 11-9 6-9-6Z" fill="white" stroke="none"/>
+</g></svg>

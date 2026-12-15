@@ -267,16 +267,16 @@ async function runLaunch() {
     giftTransition.hidden = true;
     scene.inert = false;
   };
-  const skip=launch.querySelector('button');
+  const retry=launch.querySelector('button');
   const status=document.querySelector('#loadStatus');
-  skip.hidden=true;
+  retry.hidden=true;
   let playing=false;
-  skip.onclick=()=>playing?finish():location.reload();
+  retry.onclick=()=>location.reload();
   const fail=()=>{
     if(finished)return;
     finished=true;clearTimeout(timeout);
     status.textContent="素材載入未完成";
-    skip.textContent="重新載入";skip.hidden=false;
+    retry.textContent="重新載入";retry.hidden=false;
   };
   timeout=setTimeout(fail,60000);
   try {
@@ -305,7 +305,7 @@ async function runLaunch() {
     clearTimeout(timeout);
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
     status.hidden=progress.hidden=true;
-    playing=true;skip.hidden=false;
+    playing=true;
     timeout=setTimeout(finish,22000);
     if (finished) return;
     await new Promise(resolve => setTimeout(resolve, 250));

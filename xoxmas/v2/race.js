@@ -326,25 +326,116 @@ function traderPage(d) {
   $("#player").innerHTML = "";
   $("nav").hidden = true;
   $("nav").innerHTML = "";
+  const tool = mine
+    ? btn("edit", "編輯", "glass")
+    : `<a href="${back}">返回榮譽榜</a>`;
+  const set = [...new Set([active, ...collected].filter(Boolean))];
   $("main").innerHTML = `<div class="folio">
- <div class="row folioTop"><h2>${mine ? "我的交易員檔案" : "交易員檔案"}</h2>${mine ? btn("shareID", "分享完整檔案 ↗", "shareID") : `<a href="${back}">返回榮譽榜 ›</a>`}</div>
- <section class="skyID">
- <div class="scenery shade${d.cover}"><img src="../assets/xoxmas-v8/ship.png" alt="">${particles("snow", 24)}${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}</div>${mine ? btn("cover", "更換封面", "coverPick") : ""}
- <div class="pilot">${open ? avatar(face) : icon("lock")}<div><h2>${name}</h2>${open ? `<span class="vipChip">VIP ${vip}</span>　公會　—` : "未公開個人檔案"}</div>${mine ? btn("edit", "編輯", "link") : ""}</div>
- ${open ? `<div class="equipped"><span>佩戴稱號</span>${active ? chip(active) : "—"}${mine ? btn("titles", "更換 ›", "link") : ""}</div>` : `<p>${d.inv ? "邀請活動" : "衝榜活動"}　#${d.r}</p>`}
- </section>
+ <div class="arena shade${d.cover}"></div>${particles("snow", 20)}
+ <div class="folioTop"><span>TRADER　/　26–27</span>${mine ? btn("cover", "封面", "glass") : ""}${tool}</div>
+ <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="crest.svg" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
+ <h1>${name}</h1>
+ ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${insignia(active)}<span>${honors[active][0]}</span></button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}<small>公會　—</small></div>` : `<p>未公開個人檔案</p><p>${d.inv ? "邀請活動" : "衝榜活動"}　#${d.r}</p>`}
+ </div>
  ${
    open
-     ? `<section class="score folioStats"><div class="row"><h2>本期戰績</h2><small>XOXMAS　26 / 27</small></div>
- <div class="numbers"><div><small>合資格交易量 · USDT</small><strong>${d.volume}</strong></div><div><small>總回報率</small><strong>${d.roi}</strong></div></div>
- <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("衝榜活動", d.trade)}${stat("邀請活動", d.invite)}</div></section>
- <section class="trophyCase"><div class="row"><h2>稱號收藏</h2><small>${collected.length} 枚</small></div>
- <div class="trophies">${collected.map((i) => `<div>${chip(i)}<small>${honors[i][1]}</small></div>`).join("")}</div></section>
- ${mine ? `<div class="privacyCaption"><small>${demo.openStats ? "公開檔案" : "僅自己可見"} · 分享圖片不會更改公開設定</small></div>` : "<small>私人預覽 · 戰績及稱號為示例</small>"}`
+     ? `<div class="folioStats"><h2>本期戰績</h2>
+ <div class="duo">${stat("合資格交易量 · USDT", d.volume)}${stat("總回報率", d.roi)}</div>
+ <div class="folioRanks">${stat("交易勝率", d.rate)}${stat("衝榜活動", d.trade)}${stat("邀請活動", d.invite)}</div></div>
+ <div class="caseHead"><h2>稱號收藏 <small>${set.length}</small></h2>${mine ? btn("titles", "更換稱號 ›", "link") : set.length > 3 ? "<small>左右滑動</small>" : ""}</div>
+ <div class="trophies">${set.map((i) => `<button class="insigniaSlot" data-emblem="${i}" aria-pressed="${active === i}">${insignia(i)}<span>${honors[i][0]}</span></button>`).join("")}</div>
+ ${set.length > 3 ? '<div class="shelfNav"><button aria-label="向左">‹</button><small>1 / ' + Math.ceil(set.length / 3) + '</small><button aria-label="向右">›</button></div>' : ""}
+ ${mine ? `<div class="folioActions"><small>${demo.openStats ? "已公開" : "僅自己可見"}</small>${btn("shareID", "分享完整檔案 ↗", "shareID")}</div>` : "<small>私人預覽 · 戰績及稱號為示例</small>"}`
      : ""
  }
  </div>`;
+  const shelf = $(".trophies"),
+    nav = $(".shelfNav");
+  if (nav) {
+    nav
+      .querySelectorAll("button")
+      .forEach(
+        (b, i) =>
+          (b.onclick = () =>
+            shelf.scrollBy({
+              left: shelf.clientWidth * (i ? 1 : -1),
+              behavior: "smooth",
+            })),
+      );
+    shelf.onscroll = () => {
+      hideCondition();
+      nav.querySelector("small").textContent =
+        1 +
+        Math.round(shelf.scrollLeft / shelf.clientWidth) +
+        " / " +
+        Math.ceil(set.length / 3);
+    };
+  }
 }
+function insignia(i) {
+  return `<i class="emblem medal${i}" aria-hidden="true"></i>`;
+}
+function hideCondition() {
+  document.getElementById("conditionTip")?.remove();
+}
+function showCondition(el) {
+  hideCondition();
+  const i = +el.dataset.emblem;
+  const tips = [
+    "",
+    "VIP 升至 1 級",
+    "VIP 升至 5 級",
+    "VIP 升至 16 級",
+    "衝榜活動結算時名列前十",
+    "活動期間經本站開立新帳戶",
+    "衝榜活動結算時獲得冠軍",
+    "衝榜活動結算時名列前百",
+  ];
+  const tip = document.createElement("div");
+  tip.id = "conditionTip";
+  tip.role = "tooltip";
+  tip.innerHTML = `<b>${honors[i][0]}</b><br>${tips[i]}`;
+  document.body.append(tip);
+  const rect = el.getBoundingClientRect(),
+    wrap = $("main").getBoundingClientRect();
+  tip.style.left =
+    Math.max(
+      wrap.left + 4,
+      Math.min(
+        wrap.right - tip.offsetWidth - 4,
+        rect.x + rect.width / 2 - tip.offsetWidth / 2,
+      ),
+    ) + "px";
+  tip.style.top =
+    (rect.y < tip.offsetHeight + 10
+      ? rect.bottom + 4
+      : rect.top - tip.offsetHeight - 6) + "px";
+}
+document.addEventListener("pointerover", (e) => {
+  const el = e.target.closest("[data-emblem]");
+  if (el && e.pointerType === "mouse") showCondition(el);
+});
+document.addEventListener("pointerout", (e) => {
+  const el = e.target.closest("[data-emblem]");
+  if (el && e.pointerType === "mouse" && !el.contains(e.relatedTarget))
+    hideCondition();
+});
+document.addEventListener("focusin", (e) => {
+  if (e.target.matches("[data-emblem]:focus-visible")) showCondition(e.target);
+});
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-emblem]");
+  if (el) showCondition(el);
+  else hideCondition();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") hideCondition();
+});
+document.addEventListener("focusout", (e) => {
+  if (e.target.matches("[data-emblem]")) hideCondition();
+});
+window.addEventListener("scroll", hideCondition);
+window.addEventListener("hashchange", hideCondition);
 function viewPlayer(r) {
   const from = "#" + page;
   history.replaceState({ rankPage, top: scrollY }, "", location.href);
@@ -433,6 +524,7 @@ function trade() {
 <div class="qualify">${checks.map(([num, min, label]) => `<div><span><i class="${num >= min ? "pass" : "fail"}" aria-label="${num >= min ? "已達標" : "未達標"}">${num >= min ? "✓" : "✕"}</i>${label}</span><b>${fmt(num)} / ${fmt(min)}</b></div>`).join("")}</div>
  ${inRank ? `<div class="chase"><span>距第 17 名差 ${fmt(members[16].volume - members[17].volume)} USDT</span></div>` : ""}</section>
  <button class="festive" data-do="awards">${particles("snow", 28)}<span>衝榜獎池　·　計算方式 ›</span><strong>${fmt(seasonPool)} <small>USDT</small></strong><span>前十可獲限定稱號「巔峰交易員」</span><img class="pine" alt="" src="../assets/xoxmas-v10/tree.png"><img class="present" alt="" src="../assets/xoxmas-v10/gift-4.png"></button>
+ <div class="seasonTitles">${[6, 4, 7].map((id, j) => `<button data-emblem="${id}">${insignia(id)}<span>${["冠軍", "前 10", "前 100"][j]}<b>${honors[id][0]}</b></span></button>`).join("")}</div>
  ${portal()}`;
 }
 const referralCode = "XOXMAS-0826";
@@ -772,7 +864,7 @@ document.addEventListener("click", async (e) => {
       case "cover":
         modal(
           "選擇檔案封面",
-          `<div class="coverGrid">${["聖誕夜", "星際航行", "極光", "黑曜金"].map((label, i) => `<button aria-pressed="${(demo.cover || 0) === i}" data-cover="${i}"><span class="scenery shade${i}"><img src="../assets/xoxmas-v8/ship.png" alt=""></span>${label}</button>`).join("")}</div>`,
+          `<div class="coverGrid">${["聖誕夜", "星際航行", "極光", "黑曜金"].map((label, i) => `<button aria-pressed="${(demo.cover || 0) === i}" data-cover="${i}"><span class="scenery shade${i}"></span>${label}</button>`).join("")}</div>`,
         );
         dlg.querySelectorAll("[data-cover]").forEach(
           (b) =>
@@ -976,7 +1068,7 @@ function editPlayer(showTitles = false) {
  <div class="pickers">${["雪峰", "夜航", "星貓", "琥珀", "聖誕", "極光"].map((n, i) => `<button aria-label="${n}" aria-pressed="${i === selected}" data-pfp="${i}">${avatar(i)}</button>`).join("")}<button data-pfp="-1" aria-label="自訂頭像" aria-pressed="${selected === -1}" ${photo ? "" : "hidden"}><img class="face" alt=""></button></div>
  <label class="upload">上載個人頭像<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
  <small id="hint">512 × 512 px · JPG、PNG 或 WebP · 2 MB 以內</small></div>
- <div id="honorPane"><button id="effects" aria-expanded="false">預覽冠軍特效 ›</button><div id="effectStage" hidden><span class="tokenRain" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => `<img alt="" src="token.svg" style="animation-delay:-${i * 0.51}s">`).join("")}</span>${chip(6)}<small>衝榜冠軍限定 · 僅供預覽</small></div><div class="honorList">${honors.map(([title, rule, open], i) => `<button data-title-id="${i}" aria-pressed="${honor === i}" ${open ? "" : "disabled"}>${open ? chip(i) : `<span class="sealed">${icon("lock")} ${title}</span>`}<small>${open ? rule : "未解鎖 · " + rule}</small></button>`).join("")}</div><small id="honorNote">排名稱號於活動結算後發放</small></div>
+ <div id="honorPane"><button id="effects" aria-expanded="false">預覽冠軍特效 ›</button><div id="effectStage" hidden><span class="tokenRain" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => `<img alt="" src="token.svg" style="animation-delay:-${i * 0.51}s">`).join("")}</span>${chip(6)}<small>衝榜冠軍限定 · 僅供預覽</small></div><div class="honorList">${honors.map(([title, rule, open], i) => `<button data-title-id="${i}" aria-pressed="${honor === i}" aria-disabled="${!open}">${i ? insignia(i) : ""}${open ? chip(i) : `<span class="sealed">${icon("lock")} ${title}</span>`}</button>`).join("")}</div><small id="honorNote">排名稱號於活動結算後發放</small></div>
  <label class="pubOpt"><input id="openStats" type="checkbox" ${demo.openStats ? "checked" : ""}>公開戰績、稱號與公會</label><small>關閉後，榜上仍顯示名稱、排名及榜單數據。</small>
  <label>用戶名稱<input type="text" maxlength="14" value="${nameHTML()}"></label>
  <button id="saveProfile" class="wide">儲存變更</button>${btn("logout", "登出", "link wide")}</div>`,
@@ -1005,7 +1097,7 @@ function editPlayer(showTitles = false) {
         const i = Number(b.dataset.titleId),
           [title, rule, open] = honors[i];
         $("#honorNote").textContent =
-          title + " · " + (open ? "儲存後生效" : rule + " 解鎖");
+          title + " · " + rule + (open ? " · 儲存後生效" : " 解鎖");
         if (!open) return;
         honor = i;
         dlg
@@ -1013,6 +1105,17 @@ function editPlayer(showTitles = false) {
           .forEach((x) => x.setAttribute("aria-pressed", x === b));
       }),
   );
+  dlg.querySelectorAll("[data-title-id]").forEach((b) => {
+    const explain = () => {
+      const [title, rule] = honors[Number(b.dataset.titleId)];
+      $("#honorNote").textContent = title + " · " + rule;
+    };
+    b.onmouseenter = explain;
+    b.onfocus = explain;
+    b.onmouseleave = () => {
+      $("#honorNote").textContent = "排名稱號於活動結算後發放";
+    };
+  });
   function pick(i) {
     selected = i;
     if (i === -1) {

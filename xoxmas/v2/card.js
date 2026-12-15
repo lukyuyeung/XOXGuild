@@ -49,7 +49,7 @@ function shareCard(invite = false, prize = null, identity = false) {
     "../assets/xoxmas-v8/ship.png",
     "perk-5.webp",
     "perk-0.webp",
-    ...(identity ? ["night-pass.svg"] : []),
+    ...(identity ? ["alpine.webp", "crest.svg", "insignia.png"] : []),
     ...(prize
       ? [
           prize.pic,
@@ -105,50 +105,46 @@ function shareCard(invite = false, prize = null, identity = false) {
         "hue-rotate(-45deg)",
         "hue-rotate(177deg)",
       ][index];
-      c.drawImage(pics[6], 0, 0, 1080, 310);
+      c.drawImage(pics[6], 0, -125, 1080, 608);
       c.restore();
-      c.drawImage(
-        pics[3],
-        473,
-        65,
-        290,
-        (290 * pics[3].height) / pics[3].width,
-      );
-      c.drawImage(pics[0], 60, 48, 222, 72);
-      words("XOXMAS  /  26–27", 62, 174, 32, "white", 320);
+      const dusk = c.createLinearGradient(0, 150, 0, 476);
+      dusk.addColorStop(0, "#06142a00");
+      dusk.addColorStop(1, "#05132a");
+      c.fillStyle = dusk;
+      c.fillRect(0, 150, 1080, 335);
+      c.drawImage(pics[0], 52, 50, 190, 62);
+      words("XOXMAS  26–27", 805, 91, 27, "white", 219);
       if (personal) {
         c.save();
         c.beginPath();
-        c.arc(165, 296, 106, 0, Math.PI * 2);
-        c.fillStyle = "#092349";
-        c.fill();
+        c.arc(540, 160, 98, 0, Math.PI * 2);
         c.clip();
-        c.drawImage(pics[1], 59, 190, 212, 212);
+        c.drawImage(pics[1], 442, 62, 196, 196);
         c.restore();
-        c.strokeStyle = accent;
-        c.lineWidth = 8;
-        c.stroke();
+        c.drawImage(pics[7], 280, 39, 520, 240);
+        panel(470, 244, 140, 48, "#ffe0a6");
       }
-      const left = personal ? 314 : 60;
-      words(
-        personal ? demo.name : "XOXMAS 交易員",
-        left,
-        358,
-        56,
-        "white",
-        420,
-      );
-      words(
-        (personal ? "VIP " + level + "    ·    " : "") + "公會  —",
-        left,
-        416,
-        35,
-        accent,
-      );
+      c.save();
+      c.textAlign = "center";
+      if (personal) words("VIP " + level, 540, 279, 32, "#362212", 122);
+      words(personal ? demo.name : "XOXMAS 交易員", 540, 356, 58, "white", 960);
       if (showTitles && worn()) {
-        panel(749, 309, 280, 70, "#041435e6");
-        words(honors[worn()][0], 772, 357, 38, accent, 232);
-      }
+        const i = worn() - 1;
+        panel(325, 374, 430, 64, "#081737");
+        c.drawImage(
+          pics[8],
+          (i % 4) * 443.5,
+          i < 4 ? 0 : 417,
+          443.5,
+          440,
+          356,
+          379,
+          54,
+          54,
+        );
+        words(honors[worn()][0], 564, 419, 39, "#ffe6a9", 286);
+      } else words("XOXMAS  /  TRADER", 540, 421, 38, accent);
+      c.restore();
       const stats = [];
       if (volume) stats.push(["合資格交易量 · USDT", activityVolume()]);
       if (roi) stats.push(["總回報率", first ? "—" : "+8.42%"]);
@@ -277,20 +273,28 @@ function shareCard(invite = false, prize = null, identity = false) {
     c.fillRect(0, 770, 1080, 310);
     if (identity) {
       const collection = honors
-        .filter(([_, __, eligible], i) => eligible && i && i !== worn())
-        .map((h) => h[0]);
-      words(
-        boxes.at(-2).checked && collection.length
-          ? collection.join("　·　")
-          : "XOXMAS   /   TRADER PROFILE",
-        60,
-        855,
-        38,
-        accent,
-        650,
-      );
-      words("私人預覽 · 示意戰績", 60, 912, 34);
-      if (date) words(time, 60, 956, 30, "#b0c8ee");
+        .map((h, i) => (h[2] && i !== worn() ? i : 0))
+        .filter(Boolean);
+      if (boxes.at(-2).checked && collection.length) {
+        collection.slice(0, 2).forEach((id, j) => {
+          const i = id - 1,
+            x = 60 + 339 * j;
+          c.drawImage(
+            pics[8],
+            (i % 4) * 443.5,
+            i < 4 ? 0 : 417,
+            443.5,
+            440,
+            x,
+            796,
+            75,
+            75,
+          );
+          words(honors[id][0], x + 82, 847, 34, "white", 235);
+        });
+      } else words("XOXMAS   /   TRADER PROFILE", 60, 855, 38, accent, 650);
+      words("公會 —　·　私人預覽示意戰績", 60, 914, 31, accent);
+      if (date) words(time, 60, 955, 30, "#b0c8ee");
     } else {
       if (personal) {
         c.save();

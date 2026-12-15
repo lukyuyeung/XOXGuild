@@ -3161,198 +3161,297 @@ body[data-page="trader"] nav[hidden],
 body[data-page="trader"] #player {
   display: none !important;
 }
-.folio {
-  display: grid;
-  gap: 10px;
-  padding: 10px 0 15px;
-}
-.folio .row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.folio h2 {
-  font-size: 18px;
-  margin: 0;
-}
-.folioTop {
-  padding: 0 6px;
-}
-.folioTop button {
-  padding: 8px 13px;
-}
-.folio section {
-  margin: 0;
-  padding: 15px;
-  border-radius: 19px;
-  overflow: hidden;
-}
-.folio .skyID {
-  background: #061836;
-  color: white;
-  padding: 0;
-  border: 1px solid #3063a6;
-}
-.scenery {
-  position: relative;
-  height: clamp(76px, 11dvh, 114px);
-  background: url(night-pass.svg) center/cover;
-  overflow: hidden;
-}
-.scenery img {
-  width: 29%;
-  position: absolute;
-  right: 24%;
-  top: 6%;
-  filter: drop-shadow(0 6px 9px #00183699);
-}
-.pilot {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  position: relative;
-  padding: 4px 16px 12px;
-  color: #cee3ff;
-  font-size: 14px;
-}
-.pilot .face,
-.pilot > svg {
-  box-sizing: border-box;
-  width: 84px;
-  height: 84px;
-  margin-top: -36px;
-  border-radius: 50%;
-  border: 3px solid #bfeaff;
-  outline: 4px solid #061836;
-  box-shadow: 0 2px 20px #008cff66;
-}
-.pilot h2 {
-  font-size: 21px;
-  color: white;
-  margin: 0 0 5px;
-  overflow-wrap: anywhere;
-}
-.equipped {
-  border-top: 1px solid #a1caff35;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 16px;
-  background: #0b2652;
-  color: #d2e7ff;
-  font-size: 14px;
-}
-.equipped .link {
-  margin-left: auto;
-  color: #9adfff;
-  padding: 4px;
-}
-.folio .titleChip,
-.folio .regalia {
-  font-size: 14px;
-}
-.folio .skyID p {
-  padding: 0 18px 12px;
-  color: white;
-}
-.folioRanks {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  text-align: center;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  margin-top: 12px;
-}
-.folioRanks > div + div {
-  border-left: 1px solid var(--line);
-}
-.folioRanks b,
-.folioRanks small {
-  display: block;
-}
-.folioRanks b {
-  font-size: 18px;
-  margin-top: 4px;
-}
-.trophies {
-  max-height: clamp(98px, 18dvh, 208px);
-  overflow: auto;
-  margin-top: 6px;
-}
-.trophies > div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  justify-items: center;
-  min-height: 46px;
-}
-.trophies > div + div {
-  border-top: 1px solid var(--line);
-}
-.trophies small {
-  justify-self: end;
-  font-size: 14px;
-}
-.shareID {
-  padding: 0 5px;
-}
-.shareID button {
-  min-width: 60%;
-}
 .titleChip.fx7 {
   background: linear-gradient(115deg, #123378, #285fb4, #0c284d);
   color: #cffaff;
   border: 1px solid #82d7ff;
 }
-@media (max-height: 760px) {
-  .folio {
-    padding: 5px 0;
-    gap: 6px;
-  }
-  .folio section:not(.skyID) {
-    padding: 10px;
-  }
-  .scenery {
-    height: 65px;
-  }
-  .pilot .face {
-    height: 65px;
-    width: 65px;
-    margin-top: -20px;
-  }
-  .equipped {
-    padding: 5px 12px;
-  }
-  .folioRanks {
-    margin-top: 6px;
-    padding-top: 5px;
-  }
-  .trophies {
-    max-height: 85px;
-  }
-  .trophies > div {
-    min-height: 40px;
-  }
+body[data-page="trader"] main.wrap {
+  padding: 0;
 }
-.folio .skyID {
+.folio {
   position: relative;
-}
-.coverPick {
-  position: absolute;
-  bottom: auto;
-  top: 9px;
-  left: 10px;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#041538 35%, #081c3c 68%, #030b1d);
   color: white;
-  padding: 6px 11px;
-  font-size: 13px;
-  background: #061530aa;
-  border: 1px solid #bddfff66;
+  text-align: center;
+  min-height: calc(100dvh - var(--bottom) - 60px);
+  padding: 12px 15px 14px;
+  border: 1px solid #568aca70;
 }
-.pilot .link {
-  margin-left: auto;
+.folio .arena {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(228px, 35dvh, 355px);
+  background:
+    linear-gradient(transparent 40%, #041538a6 69%, #041538 98%),
+    url(alpine.webp) center/cover;
+  z-index: -2;
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+.folio .snow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 32%;
+  z-index: -1;
+  pointer-events: none;
+}
+.folio .folioTop,
+.mainHonor,
+.caseHead,
+.folioActions,
+.shelfNav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.folioTop span {
+  font: bold 12px Arial;
+  letter-spacing: 1.4px;
+  color: #e0efff;
+  margin-right: auto;
+}
+.folio .glass,
+.folioTop a {
+  background: #05143990;
+  border: 1px solid #bceaff60;
+  color: #fff;
+  padding: 7px 12px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.frameArt {
+  margin: 0 auto 8px;
+  height: clamp(105px, 16dvh, 166px);
+  width: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  filter: drop-shadow(0 5px 12px #020a28);
+}
+.frameArt img {
+  position: absolute;
+  height: 100%;
+  width: auto;
+}
+.frameArt .face {
+  height: 81%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.frameArt b {
+  position: absolute;
+  bottom: 0;
+  color: #36230c;
+  font: 900 14px Arial;
+  min-width: 73px;
+  padding: 4px 10px;
+  border: 1px solid #ffeab7;
+  clip-path: polygon(0 0, 100% 0, 91% 50%, 100% 100%, 0 100%, 9% 50%);
+  background: linear-gradient(#fffaec, #e6b65a 80%, #ffebae);
+}
+.pilot > svg {
+  width: 64px;
+  height: 64px;
+  margin-top: 14%;
+}
+.folio h1 {
+  color: white;
+  margin: 0;
+  font-size: clamp(22px, 3.5dvh, 34px);
+  line-height: 1.2;
+  text-shadow: 0 2px 10px #05102b;
+  overflow-wrap: anywhere;
+}
+.folio small {
+  color: #b1c8ed;
+  font-size: 14px;
+}
+.mainHonor {
+  justify-content: center;
+  margin: 7px 0 13px;
+  gap: 16px;
+}
+.titlePlate {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 15px;
+  color: #ffe5a7;
+  padding: 3px 14px 3px 8px;
+  background: linear-gradient(120deg, #4e331d, #171732);
+  border: 1px solid #edbe6c99;
+}
+.folio h2 {
+  font-size: 17px;
+  margin: 0;
+  color: #e6f3ff;
+}
+.folioStats h2 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+}
+.folioStats h2:before,
+.folioStats h2:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #6aaeff 88%, #ffce74);
+}
+.folioStats h2:after {
+  transform: rotate(180deg);
+}
+.duo,
+.folioRanks {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  margin: 12px 0;
+}
+.duo b,
+.folioRanks b {
+  display: block;
+  font: bold 28px Arial;
+  margin-top: 3px;
+}
+.duo div + div b {
+  color: #5aefb9;
+}
+.folioRanks {
+  grid-template-columns: repeat(3, 1fr);
+  padding: 12px 0 16px;
+  border-block: 1px solid #699ce43b;
+}
+.folioRanks b {
+  font-size: 19px;
+}
+.folioRanks div + div,
+.duo div + div {
+  border-left: 1px solid #699ce43b;
+}
+.caseHead,
+.folioActions {
+  justify-content: space-between;
+}
+.caseHead .link {
+  padding: 4px;
+  color: #90c7ff;
+  font-size: 14px;
+}
+.trophies {
+  display: flex;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px 0;
+}
+.insigniaSlot {
+  flex: 0 0 33.3333%;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 8px;
+  scroll-snap-align: start;
+  background: radial-gradient(ellipse at 50% 36%, #187af442, transparent 70%);
+  padding: 6px 0;
+  font-size: 14px;
   white-space: nowrap;
-  color: #b4deff;
-  padding: 5px 0;
+  color: #e3eeff;
+}
+.insigniaSlot[aria-pressed="true"] {
+  background: radial-gradient(ellipse at 50% 36%, #e38e233d, transparent 72%);
+  color: #ffe2a2;
+}
+.emblem {
+  display: block;
+  width: clamp(53px, 8.4dvh, 83px);
+  aspect-ratio: 1;
+  background: url(insignia.png) 0 0/400% 200% no-repeat;
+  filter: drop-shadow(0 4px 4px #0009);
+  pointer-events: none;
+}
+.medal2 {
+  background-position: 33.333% 0;
+}
+.medal3 {
+  background-position: 66.666% 0;
+}
+.medal4 {
+  background-position: 100% 0;
+}
+.medal5 {
+  background-position: 0 100%;
+}
+.medal6 {
+  background-position: 33.333% 100%;
+}
+.medal7 {
+  background-position: 66.666% 100%;
+}
+.titlePlate .emblem {
+  width: 25px;
+}
+.insigniaSlot span {
+  width: 100%;
+  padding-top: 7px;
+  border-top: 1px solid #669fe47a;
+}
+.shelfNav {
+  justify-content: center;
+}
+.shelfNav button {
+  padding: 0 15px;
+  font-size: 24px;
+  color: #a1d6ff;
+  background: none;
+}
+.folioActions {
+  margin-top: 9px;
+}
+.shareID {
+  width: 65%;
+  font-size: 16px;
+}
+#conditionTip {
+  position: fixed;
+  z-index: 100;
+  box-shadow: 0 8px 22px #0006;
+  border: 1px solid #679edf;
+  background: #061836;
+  color: #def0ff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+}
+#conditionTip b {
+  color: #ffdd94;
+}
+.coverGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.coverGrid button {
+  border: 2px solid transparent;
+  padding: 0 0 10px;
+  overflow: hidden;
+  background: #041538;
+}
+.coverGrid button[aria-pressed="true"] {
+  border-color: #308aff;
+}
+.scenery {
+  height: 76px;
+  display: block;
+  background: url(alpine.webp) center/cover;
+  margin-bottom: 6px;
 }
 .shade1 {
   filter: hue-rotate(45deg);
@@ -3363,120 +3462,181 @@ body[data-page="trader"] #player {
 .shade3 {
   filter: hue-rotate(177deg);
 }
-.coverGrid {
+.seasonTitles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 20px 0 0;
+  grid-template-columns: repeat(3, 1fr);
+  background: linear-gradient(110deg, #061734, #133868);
+  border-radius: 12px;
 }
-.coverGrid button {
-  background: #061836;
-  padding: 0 0 10px;
-  border: 2px solid transparent;
-  overflow: hidden;
+.seasonTitles button {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 0;
+  background: none;
+  font-size: 13px;
+  color: #ffd17c;
 }
-.coverGrid [aria-pressed="true"] {
-  border-color: #2d94ff;
-}
-.coverGrid .scenery {
+.seasonTitles b {
   display: block;
-  height: 60px;
-  margin-bottom: 8px;
+  color: #fff;
 }
-.coverGrid img {
-  width: 50%;
+.seasonTitles .emblem {
+  width: clamp(27px, 8vw, 38px);
 }
-.privacyCaption {
-  text-align: center;
-}
-.folio .folioStats .numbers {
-  margin: 9px 0 0;
-}
-.folio .folioRanks {
-  margin-top: 10px;
-  padding-top: 8px;
-}
-.folio .trophies > div {
-  min-height: 42px;
-}
-.folio .trophyCase {
-  padding: 10px 15px;
-}
-.folio .folioStats {
-  padding: 12px 15px;
-}
-@media (max-width: 365px) {
-  .folio .pilot {
-    gap: 8px;
-    padding-inline: 10px;
+@media (max-height: 760px) {
+  .folio {
+    padding: 7px 10px;
   }
-  .folio .pilot h2 {
-    font-size: 17px;
+  .frameArt {
+    height: 14dvh;
+    margin-bottom: 4px;
   }
-  .folio .equipped {
-    gap: 6px;
-    padding-inline: 9px;
+  .folio .arena {
+    height: 32dvh;
   }
-  .folioTop .shareID {
-    font-size: 14px;
+  .mainHonor,
+  .duo,
+  .folioRanks {
+    margin: 5px 0;
+  }
+  .folioRanks {
+    padding: 8px 0;
+  }
+  .trophies {
+    padding: 3px 0;
+  }
+  .folioActions {
+    margin-top: 3px;
+  }
+  .duo b {
+    font-size: 24px;
+  }
+  .insigniaSlot {
+    gap: 4px;
+    font-size: 13px;
   }
 }
-
-.scenery .tokenRain img {
-  width: 19px;
-  top: -22px;
-  right: auto;
-  left: 4%;
-  animation-duration: 3.7s;
+.caseHead h2 small {
+  display: inline;
+  color: #89b4eb;
+  margin-left: 5px;
 }
-.scenery .tokenRain img:nth-child(even) {
-  left: auto;
-  right: 4%;
+.frameArt .tokenRain img {
+  height: 19px;
 }
-.scenery .tokenRain img:nth-child(4n + 1) {
-  left: 15%;
+.frameArt .tokenRain img:nth-child(4n) {
+  right: 12%;
 }
-.scenery .tokenRain img:nth-child(4n) {
-  right: 15%;
+.frameArt .tokenRain img:nth-child(4n + 1) {
+  left: 12%;
 }
-
-@media (max-height: 740px) {
-  .folio .trophies > div {
-    min-height: 37px;
+.honorList .emblem {
+  width: 36px;
+}
+.honorList button {
+  align-content: center;
+}
+.honorList [aria-disabled="true"] {
+  filter: grayscale(1);
+  opacity: 0.6;
+  cursor: help;
+}
+.honorList [aria-disabled="true"] svg {
+  height: 15px;
+  width: 15px;
+}
+.medal5,
+.medal6,
+.medal7 {
+  background-position-y: 95%;
+}
+@media (max-height: 700px) {
+  .insigniaSlot .emblem {
+    width: 43px;
   }
-  .folio .trophyCase {
-    padding-block: 6px;
+  .folio .frameArt {
+    height: 13dvh;
   }
-  .folio .trophies {
-    max-height: 76px;
+  .folio .glass {
+    padding: 5px 10px;
   }
-  .folio .folioStats {
-    padding-block: 7px;
+  .folio small {
+    font-size: 13px;
+  }
+}
+body[data-page="trader"]:has(#player) {
+  background: #030b1d;
+  padding-bottom: var(--bottom);
+}
+body[data-page="trader"] main.wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+.folio {
+  min-height: calc(100dvh - var(--bottom) - 64px);
+}
+.folio .snow {
+  opacity: 0.67;
+}
+@media (max-height: 620px) {
+  .folio {
+    padding: 4px 8px;
+  }
+  .folioTop span {
+    font-size: 11px;
+  }
+  .frameArt b {
+    font-size: 12px;
+    padding: 2px 6px;
+    min-width: 55px;
+  }
+  .folio .frameArt {
+    margin-top: -13px;
+  }
+  .folio .glass {
+    padding: 5px 7px;
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
   }
   .folio .folioRanks {
-    margin-top: 5px;
-    padding-top: 5px;
+    padding: 5px 0;
   }
-  .folio .folioStats .numbers {
-    margin-top: 4px;
+  .folio .mainHonor {
+    margin: 2px auto;
   }
-  .folio .scenery {
-    height: 56px;
+  .folio .titlePlate {
+    padding-block: 1px;
   }
-}
-@media (max-height: 610px) {
+  .folio h2 {
+    font-size: 15px;
+  }
+  .folio h1 {
+    font-size: 20px;
+  }
+  .folio .emblem:not(.titlePlate .emblem) {
+    width: 38px;
+  }
   .folio .trophies {
-    max-height: 43px;
+    padding: 0;
   }
-  .folio .scenery {
-    height: 43px;
+  .insigniaSlot {
+    padding: 1px 0;
   }
-  .folio .pilot {
-    padding-bottom: 5px;
+  .insigniaSlot span {
+    padding-top: 4px;
   }
-  .folio .coverPick {
-    left: auto;
-    right: 8px;
-    top: 4px;
+  .folio .shareID {
+    min-height: 35px;
+    padding: 6px;
+  }
+  .folio .caseHead .link {
+    padding-block: 1px;
+  }
+  .folio .duo b {
+    font-size: 21px;
   }
 }
