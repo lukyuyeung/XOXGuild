@@ -1,0 +1,184 @@
+/* Platform frame and independent desktop workspace */
+:root{--bridge-h:56px;--deskW:calc(100% - 2 * clamp(24px,calc(3.333vw - 16px),64px))}
+xox-bridge{position:fixed;inset:0 0 auto;display:block;height:var(--bridge-h);z-index:115}
+body:has(.launch:not([hidden])) xox-bridge,body:has(.gift-transition:not([hidden])) xox-bridge,body:has(#drawHost) xox-bridge{visibility:hidden}
+body:has(xox-bridge) .appTop,body:has(xox-bridge) .scene>.languageButton,body:has(xox-bridge) header>.wrap>*{display:none!important}
+body:has(#player) header,body:has(#player) header>.wrap{height:var(--bridge-h)!important;min-height:0;padding:0!important;border:0!important}
+.history52,.show52,.arrows52,.preview52{display:none}
+@media(max-width:959px){
+ :root{--bridge-h:clamp(46px,6.2dvh,58px)}
+ body:has(#player){--app-top-inset:var(--bridge-h)}
+ body:has(.scene) xox-bridge{height:var(--top);width:var(--app-width);margin:auto}
+ body:has(#player) xox-bridge{width:100%;max-width:inherit;margin:auto}
+ body:has(xox-bridge)>.appRail{pointer-events:auto}
+ body:has(xox-bridge)>.appRail div{cursor:pointer;min-height:44px;align-content:center}
+ body:has(xox-bridge)>.appRail div:nth-child(4){color:#65a5ff}
+}
+@media(min-width:960px){
+ html body:has(.scene){--room:calc(100dvh - var(--bridge-h));padding:var(--bridge-h) 0 0;min-height:100dvh;box-sizing:border-box}
+ html body:has(.scene) .scene{height:max(620px,var(--room));width:100%;max-width:none;aspect-ratio:auto}
+ html body:has(.scene) .scene .heading{font-size:clamp(26px,min(2.5vw,5.2vh),54px);line-height:1.15}
+ html body:has(.scene) .scene .heading small{font-size:clamp(15px,1vw,20px)}
+ html body:has(#player){width:var(--deskW);max-width:none;font-variant-numeric:tabular-nums;--gap52:clamp(14px,1.15vw,24px);--pad52:clamp(18px,1.4vw,30px);--surface:#fff}
+ html[data-mode=dark] body:has(#player){--surface:#15171b}
+ html body:has(#player) header{margin:0;width:100%;background:transparent}
+ html body.signed[data-page]:has(#player):has(nav a[aria-current]){
+  grid-template-columns:minmax(352px,29%) minmax(0,1fr);
+  grid-template-rows:var(--bridge-h) 50px minmax(248px,auto) auto minmax(156px,auto);
+  gap:var(--gap52);align-content:start
+ }
+ html body.signed[data-page]:has(#player) nav:not([hidden]){
+  display:flex;align-items:stretch;gap:clamp(10px,2vw,40px);justify-content:flex-start;position:static;
+  border:1px solid var(--line);border-radius:13px;padding:0 18px!important;height:50px;margin:0;
+  width:100%;background:var(--surface)!important;overflow:visible
+ }
+ html body.signed[data-page]:has(#player) nav a{
+  display:flex;justify-content:center;align-items:center;position:relative;flex:0 1 auto;width:auto;min-width:108px;height:48px;
+  padding:0 14px;color:var(--muted);font-size:15px!important;font-weight:650!important;
+  border-radius:0;background:none!important;box-shadow:none;border:0
+ }
+ html body.signed[data-page]:has(#player) nav a:is(:hover,[aria-current]){color:var(--blue)!important}
+ html body.signed[data-page]:has(#player) nav a[aria-current]:after{content:"";display:block;position:absolute;inset:auto 8px -1px;transform:none;background:var(--blue);width:auto;height:3px;border-radius:4px}
+ html body.signed[data-page] #player:not(:empty){grid-row:3;min-width:0;align-self:stretch}
+ html body.signed[data-page] #player .passport{height:100%;margin:0;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between}
+ html body.signed .passport .identity{min-width:0;gap:12px}
+ html body.signed .passport .identity>div{min-width:0}
+ html body.signed .passport .ownLink{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ html body.signed .passport .rates{gap:6px;flex-wrap:wrap}
+ html body.signed[data-page] main .grid :is(.score,.myRanks,.history52,.show52){padding:var(--pad52);border-radius:16px;min-width:0;margin:0}
+ html body.signed[data-page] main .grid :is(.score,.myRanks,.history52,.show52) :is(h2,h3){font-size:clamp(17px,1.1vw,21px);margin:0;line-height:1.35}
+ html body.signed[data-page] main .grid .numbers strong{font-size:clamp(24px,1.85vw,38px);line-height:1.2}
+ html body.signed[data-page] main .grid .numbers small{font-size:15px}
+ html body.signed[data-page] main .grid .contest{display:flex;flex-direction:column;justify-content:space-evenly;gap:12px}
+ html body.signed[data-page] main .grid .contest .numbers{margin:0}
+ html body.signed[data-page] main .grid .contest .qualify{gap:8px;display:grid;grid-template-columns:1fr 1fr 1.42fr}
+ html body.signed[data-page] main .grid .contest .qualify>div{min-width:0;line-height:1.55;padding:10px 2px}
+ html body.signed[data-page] main .grid .contest .qualify :is(b,span){font-size:clamp(12px,.78vw,15px)}
+ html body.signed[data-page] main .grid .festive{align-self:stretch;height:100%;min-height:158px;border-radius:16px}
+ html body.signed[data-page] main .grid .festive>span:not(.shower){display:block;max-width:74%;font-size:clamp(13px,.87vw,17px);line-height:1.4}
+ html body.signed[data-page] main .grid #hall{align-self:stretch;grid-row:3/6;min-width:0;border-radius:16px}
+ html body.signed[data-page] main.wrap .grid #hall .honorHead{height:78px;flex-basis:78px;min-height:78px;background-size:100% 100%}
+ html body.signed[data-page] main.wrap .grid #hall .honorHead small{font-size:13px;font-weight:700!important;letter-spacing:2px}
+ html body.signed[data-page] main.wrap .grid #hall .seats{max-width:1090px;width:94%;margin:20px auto 12px;gap:clamp(12px,1.5vw,30px);align-items:end}
+ html body.signed[data-page] main.wrap .grid #hall .plinth{margin-top:12px}
+ html body.signed[data-page] .grid #hall .standings .contestRow{grid-template-columns:9% 43% 22% 26%;padding-inline:1.4%;font-size:clamp(14px,.85vw,17px)}
+ html body.signed[data-page] .grid #hall .standings .contestRow .who,html body.signed[data-page] .grid #hall .standings .contestRow.labels>div:nth-child(2){display:grid;grid-template-columns:minmax(0,55%) minmax(0,45%);align-items:center;gap:0;text-align:left}
+ html body.signed[data-page] .grid #hall .standings .who>span{display:flex;align-items:center;gap:12px;min-width:0}
+ html body.signed[data-page] .grid #hall .standings .who>span>b{min-width:54px;text-align:left;font-size:14px}
+ html body.signed[data-page] .grid #hall .standings .who .rankLink{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%;font-size:inherit}
+ html body.signed[data-page] .grid #hall .standings .labels>div{font-size:14px;font-weight:650!important}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow:not(.labels){min-height:clamp(44px,5.1vh,60px);padding-block:4px}
+ html body.signed[data-page] .grid #hall .asof{font-size:13px;padding-block:10px}
+ html body.signed[data-page] .grid #hall .pager{display:flex;justify-content:center;gap:12px}
+ html body.signed[data-page] .grid #hall .pager select{max-width:260px}
+ html body.signed[data-page=profile]:has(#player):has(nav a[aria-current]){grid-template-rows:var(--bridge-h) 50px auto auto auto;grid-template-columns:minmax(324px,28%) minmax(0,1fr) minmax(320px,24%)}
+ html body.signed[data-page=profile] main.wrap .grid .score{grid-column:2;grid-row:3;height:auto;align-self:stretch;justify-content:space-between}
+ html body.signed[data-page=profile] main.wrap .grid .score .numbers{margin:24px 0;display:flex;gap:12px;justify-content:space-between}
+ html body.signed[data-page=profile] main.wrap .grid .numbers strong{font-size:clamp(30px,2.6vw,58px)}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks{grid-column:3;grid-row:3;display:flex;flex-direction:column;gap:14px;align-self:stretch;justify-content:space-evenly}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks a{font-size:15px;padding:13px 0;display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks a strong{grid-column:1/-1;text-align:right}
+ html body.signed[data-page=profile] main.wrap .grid .locker{grid-row:4;grid-column:1;display:flex;gap:14px;justify-content:space-between;align-self:stretch}
+ html body.signed[data-page=profile] .grid .locker .accelerate{min-height:112px;flex:1}
+ .history52,.show52{display:block;align-self:stretch;background:var(--surface)}
+ .history52{grid-column:2;grid-row:4}
+ .show52{grid-column:3;grid-row:4}
+ .trendHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .trendHead a,.trendHead span,.trendHead small{font-size:14px;color:var(--blue)}
+ .case52{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:14px;max-height:310px;overflow:auto}
+ .case52 button{display:grid;place-items:center;height:88px;background:radial-gradient(ellipse at bottom,#437fd332,transparent 70%);border:0;border-bottom:1px solid var(--line);padding:0}
+ .case52 .engraved{width:122px;height:33px;font-size:13px}
+ .series52,.dates52{display:flex;justify-content:space-between;gap:6px}
+ .series52{margin-top:18px;justify-content:start}
+ .series52 button,.dates52 button{background:none;border:0;color:var(--muted);padding:6px 10px;font-size:13px;border-radius:7px}
+ .series52 button[aria-pressed=true]{color:var(--blue);background:var(--soft)}
+ .read52{color:var(--chart);font-weight:750;margin-top:15px}
+ .dates52 button{padding:6px 0;font-size:12px}
+ .plot52 svg{display:block;width:100%;height:clamp(138px,17vh,235px)}
+ .onboard52{display:flex;align-items:center;justify-content:center;gap:25px;min-height:245px;background:radial-gradient(ellipse at 32%,#177af32e,transparent 55%)}
+ .onboard52 img{width:33%;max-height:190px;object-fit:contain}
+ .onboard52 button{margin-top:18px}
+ html body.signed[data-page=trader] main.wrap:has(.pass46){max-width:none;width:100%;margin-top:var(--gap52);padding:0}
+ html body.signed[data-page=trader] main.wrap .folio.pass46{width:100%;max-width:none;grid-template-columns:minmax(370px,36%) minmax(0,1fr);min-height:clamp(640px,80vh,910px)}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46{padding:clamp(24px,2.8vw,56px);gap:26px;justify-content:space-evenly}
+ html body.signed[data-page=trader] main.wrap .pass46 .front46 .pilot .frameArt{width:clamp(144px,10vw,214px);height:clamp(144px,10vw,214px)}
+ html body.signed[data-page=trader] main.wrap .pass46 .tabs46 button{font-size:17px}
+ html body.signed[data-page=trader] main.wrap .pass46 .rack44 .displayPiece{min-height:95px}
+}
+@media(min-width:960px) and (max-width:1239px){
+ html body.signed[data-page=profile]:has(#player):has(nav a[aria-current]){grid-template-columns:355px minmax(0,1fr);grid-template-rows:var(--bridge-h) 50px auto auto auto}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks{grid-column:1;grid-row:4}
+ html body.signed[data-page=profile] main.wrap .grid .locker{grid-row:5}
+ html body.signed[data-page=profile] main.wrap .grid .show52{grid-column:2;grid-row:5}
+ html body.signed[data-page] .grid #hall .standings .contestRow .who{display:flex;flex-wrap:wrap;gap:2px 8px}
+ html body.signed[data-page] .grid #hall .standings .who>span{gap:5px}
+}
+@media(min-width:960px){
+ html body.signed[data-page=vip] main.wrap .grid .ladder{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-width:0;max-height:none;height:auto;margin:0;overflow:hidden}
+ .arrows52{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:15px;z-index:2}
+ html body .ladder .arrows52 button{color:white;background:#ffffff14;border:1px solid #ffffff50;border-radius:50%;width:34px;height:34px;padding:0;font:24px/1 Arial}
+ html body.signed[data-page=vip]:has(#player) main.wrap .grid .ladder .steps{
+  width:100%;margin:0;padding:22px;display:flex;flex-flow:row nowrap;gap:12px;overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding:22px;
+  min-height:307px;max-height:none;height:auto;flex:1 0 auto;container-type:normal;align-items:center;scrollbar-width:thin
+ }
+ html body.signed[data-page=vip] .grid .ladder .steps .step{
+  flex:0 0 clamp(130px,9vw,185px);height:clamp(245px,30vh,330px);min-height:0;display:flex;flex-direction:column;gap:8px;
+  padding:16px 7px;justify-content:space-between;align-items:center;position:relative;
+  background:linear-gradient(180deg,#6f9eea12,#5385d006);border-radius:14px;border:1px solid var(--line);scroll-snap-align:start
+ }
+ html body.signed[data-page=vip] .grid .ladder .steps .step.current{background:linear-gradient(160deg,#277eff30,#036dea08);border-color:#3885ff}
+ html body.signed[data-page=vip] .grid .ladder .step:after,html body.signed[data-page=vip] .grid .ladder .steps:before{display:none}
+ html body.signed[data-page=vip] .grid .ladder .step>div{font-size:15px;display:flex;align-items:center;gap:6px}
+ html body.signed[data-page=vip] .grid .ladder .step>div b{font-size:22px}
+ html body.signed[data-page=vip] .grid .ladder .step u{position:relative;display:block;background:var(--line);width:calc(100% + 30px);height:2px;flex:none;inset:auto}
+ html body.signed[data-page=vip] .grid .ladder .step:is(.past,.current) u{background:#3385ff}
+ html body.signed[data-page=vip] .grid .ladder .step u:after{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#6c829e;border:2px solid var(--surface);content:"";margin:0;clip-path:none}
+ html body.signed[data-page=vip] .grid .ladder .step:is(.past,.current) u:after{background:#3988ff;box-shadow:0 0 12px #238effaa}
+ html body.signed[data-page=vip] .grid .ladder .step .prize{display:flex;flex-direction:column;justify-content:center;gap:9px;font-size:15px;width:100%;min-height:0;flex:1;line-height:1.2;padding:3px 0;text-align:center}
+ html body.signed[data-page=vip] .grid .ladder .step .prize span{display:block;white-space:normal;overflow:visible}
+ html body.signed[data-page=vip] .grid .ladder .step .prize .art{width:100%;height:clamp(80px,11vh,135px);min-width:0;flex:0 1 auto;transition:transform .24s}
+ .ladder .step .prize:hover .art{transform:translateY(-5px)}
+ .preview52{display:block;padding:18px 24px 25px;margin:0;background:none!important;box-shadow:none!important;border:0;border-top:1px solid var(--line);border-radius:0}
+ .preview52>small{color:var(--muted)}
+ .prizes52{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+ .prizes52 button{background:var(--soft);color:var(--ink);border:1px solid transparent;padding:14px 3px;display:grid;place-items:center;gap:7px;font-size:17px}
+ .prizes52 button:hover{border-color:var(--blue)}
+ .prizes52 button span{display:flex;align-items:center;justify-content:center;width:100%}
+ .prizes52 img{object-fit:contain;width:46%;height:clamp(54px,5vw,105px)}
+ .prizes52 img:only-child{width:84%}
+ .prizes52 small{font-size:13px;color:var(--muted)}
+}
+@media(prefers-reduced-motion:reduce){.ladder .step .prize:hover .art{transform:none}}
+@media(max-width:1239px){
+ html body.signed[data-page] .grid #hall .standings .contestRow.labels>div:nth-child(2){display:block}
+ .contestRow.labels>div:nth-child(2) span+span:before{content:" · "}
+}
+/* Cumulative XP stays in flow even with long names and large balances. */
+@media(min-width:960px){
+ html body.signed[data-page] #player .passport .lifetime{position:static;display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:none;width:100%;font-size:14px;margin:4px 0;line-height:1.4}
+ html body.signed[data-page] #player .passport .lifetime b{font-size:15px}
+ html body.signed[data-page] #player .passport .identity{width:100%;margin-bottom:8px}
+ html body.signed[data-page] #player .passport .portrait{flex-shrink:0}
+ html body.signed[data-page] #player .passport .goal{gap:8px;flex-wrap:wrap}
+ html body.signed[data-page] #player .passport .xp{gap:6px;flex-wrap:wrap}
+ html body.signed[data-page] #hall .standings .est{display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+ html body.signed[data-page] .grid #hall .standings .who>span{flex-direction:row;max-width:100%}
+ html body.signed[data-page] .grid #hall .standings .who .rankRibbon{justify-content:flex-start;max-width:100%}
+ html body.signed[data-page] .grid #hall .standings .contestRow.labels span{white-space:nowrap}
+ html body.signed[data-page] .grid #hall .standings .est .peek{font-size:clamp(13px,.85vw,16px)}
+ html body.signed[data-page=profile] main.wrap .grid .score .numbers>div{min-width:0}
+ html body.signed[data-page=profile] main.wrap .grid .score .numbers strong{white-space:nowrap}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks a b{justify-self:end}
+ html body.signed[data-page=vip] main.wrap .grid .ladder .steps .step .prize .art{max-width:130px;background-position:center;background-size:contain;background-repeat:no-repeat}
+}
+@media(min-width:960px) and (max-width:1239px){
+ html body.signed[data-page] .grid #hall .standings .who .rankRibbon{width:100%}
+ html body.signed[data-page] .grid #hall .standings .who .rankLink{max-width:125px}
+ html body.signed[data-page] .grid #hall .standings .contestRow.labels>div{font-size:12px}
+ html body.signed[data-page] .grid #hall .standings .contestRow{font-size:13px;grid-template-columns:9% 38% 24% 29%}
+ html body.signed[data-page] main.wrap .grid #hall .seats{width:100%}
+}
+body:has(.launch:not([hidden]))>.appRail,body:has(.gift-transition:not([hidden]))>.appRail{visibility:hidden}
+@media(min-width:1240px){
+ html body.signed[data-page] .grid #hall .standings .who .rankRibbon .engraved{font-size:clamp(12px,.75vw,15px)}
+}

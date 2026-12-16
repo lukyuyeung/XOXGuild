@@ -912,6 +912,8 @@ Object.assign(copy,{
 });
 Object.assign(copy,{"已收藏稱號":"titles collected","圖片僅供參考 · 私人試玩":"Illustration · Preview only","圖片僅供參考":"Illustration only","交易員身份":"TRADER ID"});
 Object.assign(copy,{"稱號鑑賞":"Title showcase","重播特效":"Replay effects"});
+Object.assign(copy,{"交易表現":"Trading performance","可獲獎品":"Available rewards","我的排名":"My rank"});
+Object.assign(copy,{"預計稱號":"Est. title","交易員":"Trader"});
 const CJK=/[\u4e00-\u9fff]/;
 const parts = Object.keys(copy).filter(t=>CJK.test(t)).sort((a,b)=>b.length-a.length);
 const phrases = new RegExp(parts.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
