@@ -1,10 +1,21 @@
+// Standalone QA fixtures are ephemeral and never read or modify the user's reward queue.
+const fullSample = location.pathname.endsWith("/race.html") && new URLSearchParams(location.search).get("sample")==="full";
+function sampleMemory(){
+  return {getItem(k){return this[k]??null},setItem(k,v){this[k]=String(v)},removeItem(k){delete this[k]}};
+}
+function campaignStore(kind){
+  if(fullSample)return sampleMemory();
+  try{return window[kind]}catch{return sampleMemory()}
+}
+const campaignLocal=campaignStore("localStorage");
+const campaignSession=campaignStore("sessionStorage");
 // Local prototype only. Live rewards must come from an authenticated, idempotent API.
 const rewardState = (() => {
   let key = "xox.overdrive.v1";
   try {
     const starter =
-      sessionStorage.xoxStarter === "yes" &&
-      JSON.parse(localStorage.xoxStarterDemo || "{}");
+      campaignSession.xoxStarter === "yes" &&
+      JSON.parse(campaignLocal.xoxStarterDemo || "{}");
     if (starter?.isolated && starter.uid) key += "." + starter.uid;
   } catch {}
 
@@ -19,14 +30,14 @@ const rewardState = (() => {
   }
   function read() {
     try {
-      return JSON.parse(localStorage.getItem(key) || "{}");
+      return JSON.parse(campaignLocal.getItem(key) || "{}");
     } catch {
       return {};
     }
   }
   function save(data) {
     try {
-      localStorage.setItem(key, JSON.stringify(data));
+      campaignLocal.setItem(key, JSON.stringify(data));
     } catch {}
   }
   function issue(
@@ -64,9 +75,9 @@ const rewardState = (() => {
         receipts: [prize, ...state.receipts.filter((r) => r.id !== prize.id)],
       });
       if (prize.origin === "vip8") {
-        const user = JSON.parse(localStorage.xoxDemo2 || "{}");
+        const user = JSON.parse(campaignLocal.xoxDemo2 || "{}");
         user.claimed = true;
-        localStorage.xoxDemo2 = JSON.stringify(user);
+        campaignLocal.xoxDemo2 = JSON.stringify(user);
       }
     }
   }

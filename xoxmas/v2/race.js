@@ -53,13 +53,23 @@ const defaults = {
   history: [],
 };
 const demo = { ...defaults };
+if(fullSample){
+  const recent=[[4,0],[6,3]];
+  Object.assign(demo,{
+    name:"Nova Trader",auth:true,openStats:true,face:3,portraitFrame:6,honor:5,
+    vip:8,xp:300000,claimed:true,featured:[5,2,1],
+    spent:recent.reduce((sum,[i])=>sum+Number(invitePools[i].cost),0),
+    history:recent.map(([i,j])=>invitePools[i].name+"盲盒　−"+invitePools[i].cost+" 分 · "+invitePools[i].items[j].description)
+  });
+  document.body.classList.add("sample53");
+}
 try {
   Object.assign(
     demo,
     JSON.parse(
-      (sessionStorage.xoxStarter === "yes"
-        ? localStorage.xoxStarterDemo
-        : localStorage.xoxDemo2) || "{}",
+      (campaignSession.xoxStarter === "yes"
+        ? campaignLocal.xoxStarterDemo
+        : campaignLocal.xoxDemo2) || "{}",
     ),
   );
 } catch {}
@@ -74,7 +84,7 @@ if (demo.auth) {
 }
 const save = () => {
   try {
-    localStorage[first ? "xoxStarterDemo" : "xoxDemo2"] = JSON.stringify(demo);
+    campaignLocal[first ? "xoxStarterDemo" : "xoxDemo2"] = JSON.stringify(demo);
   } catch {}
 };
 const fmt = (n) => n.toLocaleString("en-US");
@@ -161,6 +171,12 @@ const people = [
   "Zen",
   "Pine",
 ];
+if(fullSample){
+  people[3]="NorthernLights_88";
+  people[6]="星際交易員 Nova";
+  people[9]="OceanCapital";
+  people[10]="Skyline Research";
+}
 const scores = [
   92, 78, 65, 58, 52, 44, 36, 32, 29, 26, 23, 19, 16, 12, 10, 8, 7, 6, 4, 2,
 ];
@@ -532,7 +548,7 @@ function locate(inv, uid) {
   );
 }
 function rankLink(r, label) {
-  return `<button class="rankLink" data-member="${r}" data-uid="${participantId(page === "invite", r)}">${label}</button>`;
+  return `<button class="rankLink" title="${label}" data-member="${r}" data-uid="${participantId(page === "invite", r)}">${label}</button>`;
 }
 function playerRoute() {
   const m = location.hash.match(
@@ -798,7 +814,8 @@ function hall() {
         gift = invitePrize(r),
         title = awardsFor(inv, r)[0];
       return `<div class="seat place${r}"><div class="halo"><img src="pfp-${[0, 3, 1, 5][r]}.webp" alt=""><i class="medalRim" style="--rim:url(${crestFile(unlockedTier(t.vip))})"></i><b>${r}</b></div>
- <div class="podName">${rankLink(r, t.name)}</div><span class="podLevel">VIP ${t.vip}</span>
+ <div class="podName">${rankLink(r, t.name)}</div>
+ <span class="podLevel">VIP ${t.vip}<span class="podScore53">${inv?scores[r-1]+" 分":fmt(t.volume)+" USDT"}</span></span>
  <div class="plinth"><div class="podReward">${inv ? `<button class="peek" data-preview="${gift.index}">${gift.label}</button>` : `<strong>${t.amount}</strong> <small>USDT</small>`}</div>
  <div class="podTitle">${chip(title)}</div></div></div>`;
     })
@@ -814,14 +831,14 @@ function hall() {
         title = awardsFor(inv, r)[0];
       return `<div role="row" class="contestRow ${mine ? "isSelf" : ""}">
  <div role="cell">${r}${drift(r)}</div><div role="cell" class="who"><span><b>VIP ${mine ? level : t.vip}</b> ${rankLink(r, (mine ? "我 · " : "") + name)}</span><small class="rankRibbon">${chip(title)}</small></div>
- <div role="cell">${inv ? (mine ? points() : scores[r - 1]) + " 分" : volume}</div>
+ <div role="cell" class="metric53">${inv ? (mine ? points() : scores[r - 1]) : volume}</div>
  <div role="cell" class="est">${inv ? `<button class="peek" data-preview="${gift.index}">${gift.label}</button><small>佣金 ${gift.rate}</small>` : t.amount}</div></div>`;
     })
     .join("");
   return `<section class="ranking hall ${firstPage ? "podium" : "subpage"}" id="hall" aria-label="${pages[page]}榮譽榜">
  <div class="honorHead"><small>${inv ? "INVITATION SPRINT" : "VIP LEVEL-UP SPRINT"} · TOP ${count * 10}</small><h2>${inv ? "邀請榮譽榜" : "榮譽榜"}</h2></div>
  ${firstPage ? `<div class="seats">${seats}</div>` : ""}
- <div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader"><span>交易員</span><span>預計稱號</span></div><div role="columnheader">${inv ? "邀請積分" : "交易額 (USDT)"}</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
+ <div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader"><span class="traderLabel53"><b>VIP</b>交易員</span><span class="titleLabel53">預計稱號</span></div><div role="columnheader">${inv ? "邀請積分" : "交易額 (USDT)"}</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
  <div class="asof">${inv ? "按積分排名 · 無固定 USDT 獎金　" : "升跌比較上期　"}示例 · 12/28 UTC</div><div class="pager"><button data-do="prev" ${firstPage ? "disabled" : ""}>上一頁</button><select aria-label="查看名次" id="jumpRank">${Array.from({ length: count }, (_, i) => `<option value="${i + 1}" ${i + 1 === rankPage ? "selected" : ""}>第 ${10 * i + 1}–${10 * i + 10} 名</option>`).join("")}</select><button data-do="next" ${rankPage === count ? "disabled" : ""}>下一頁</button></div></section>`;
 }
 function turnRank(n) {
@@ -1132,6 +1149,7 @@ function render() {
         `<a href="#${k}" ${(k === "profile" && inventory().some((r) => !r.claim)) || (k === "vip" && ready) ? 'class="notice"' : ""} ${k === page ? 'aria-current="page"' : ""}>${n}</a>`,
     )
     .join("");
+  if(fullSample && demo.auth)$("nav").insertAdjacentHTML("beforeend",'<span class="sampleTag53">示意資料</span>');
   $("header button").innerHTML = "規則";
   $("main").innerHTML = demo.auth
     ? `<div class="grid">${{ profile, vip, trade, invite }[page]()}</div>`
@@ -1307,7 +1325,7 @@ document.addEventListener("click", async (e) => {
       case "signin": {
         let resume = "";
         try {
-          if (localStorage.xoxStarterDemo)
+          if (campaignLocal.xoxStarterDemo)
             resume = btn(
               "resumeStarter",
               "繼續使用上次註冊的帳戶",
@@ -1377,9 +1395,9 @@ document.addEventListener("click", async (e) => {
         showLevelPoster(award);
         return;
       case "resumeStarter":
-        sessionStorage.xoxStarter = "yes";
+        campaignSession.xoxStarter = "yes";
         return switchAccount({
-          ...JSON.parse(localStorage.xoxStarterDemo || "{}"),
+          ...JSON.parse(campaignLocal.xoxStarterDemo || "{}"),
           auth: true,
         });
       case "signup": {
@@ -1387,7 +1405,7 @@ document.addEventListener("click", async (e) => {
         if (demo.auth || !e.target.isConnected) return;
         let invitedBy = null;
         try {
-          invitedBy = sessionStorage.xoxRef || null;
+          invitedBy = campaignSession.xoxRef || null;
         } catch {}
         const user = {
           auth: true,
@@ -1408,25 +1426,25 @@ document.addEventListener("click", async (e) => {
           spent: 0,
         };
         try {
-          const prior = JSON.parse(localStorage.xoxStarterDemo || "null");
+          const prior = JSON.parse(campaignLocal.xoxStarterDemo || "null");
           if (prior?.uid)
-            localStorage["xoxStarterArchive." + prior.uid] =
+            campaignLocal["xoxStarterArchive." + prior.uid] =
               JSON.stringify(prior);
-          sessionStorage.xoxStarter = "yes";
+          campaignSession.xoxStarter = "yes";
         } catch {}
         return switchAccount(user);
       }
       case "auth": {
-        const user = JSON.parse(localStorage.xoxDemo2 || "{}");
+        const user = JSON.parse(campaignLocal.xoxDemo2 || "{}");
         if (!seasonalWindow(user.campaignSignup || defaults.campaignSignup))
           return toast("只限活動期間開立的新帳戶");
-        sessionStorage.removeItem("xoxStarter");
+        campaignSession.removeItem("xoxStarter");
         return switchAccount({ ...user, auth: true, joined: true });
       }
       case "logout":
-        sessionStorage.removeItem("xoxStarter");
+        campaignSession.removeItem("xoxStarter");
         return switchAccount({
-          ...JSON.parse(localStorage.xoxDemo2 || "{}"),
+          ...JSON.parse(campaignLocal.xoxDemo2 || "{}"),
           auth: false,
         });
       case "privacy46":
@@ -1531,6 +1549,13 @@ window.onhashchange = () => {
   scrollTo(0, 0);
 };
 render();
+// A direct sample deep link starts on the standings. Subsequent tab changes keep the usual flow.
+if(fullSample && ["trade","invite"].includes(page) && matchMedia("(max-width:959px)").matches){
+  const board=$("#hall");
+  requestAnimationFrame(()=>{
+    if(board?.isConnected)turnRank(rankPage);
+  });
+}
 function restoreDraw() {
   const waiting = rewardState.read().pending;
   if (
@@ -1764,7 +1789,7 @@ function editPlayer(showTitles = false, mode = 0) {
       photo: selected === -1 ? photo : null,
     };
     try {
-      localStorage[first ? "xoxStarterDemo" : "xoxDemo2"] =
+      campaignLocal[first ? "xoxStarterDemo" : "xoxDemo2"] =
         JSON.stringify(update);
     } catch {
       $("#hint").textContent = "儲存空間不足，請清理後再試";

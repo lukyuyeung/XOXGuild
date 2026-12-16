@@ -53,6 +53,10 @@
     const destination = new URL(target,location.href);
     const locale=new URLSearchParams(location.search).get("lang");
     if(locale)destination.searchParams.set("lang",locale);
+    if(destination.pathname.endsWith("/race.html") && page!=="entry" && new URLSearchParams(location.search).get("sample")==="full"){
+      destination.searchParams.delete("review");
+      destination.searchParams.set("sample","full");
+    }
     f.src=destination.href;
   </script>
 </html>
