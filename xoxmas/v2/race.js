@@ -764,7 +764,6 @@ function hall() {
  <div class="honorHead"><small>${inv ? "INVITATION SPRINT" : "VIP LEVEL-UP SPRINT"} · TOP ${count * 10}</small><h2>${inv ? "邀請榮譽榜" : "榮譽榜"}</h2></div>
  ${firstPage ? `<div class="seats">${seats}</div>` : ""}
  <div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader">交易員 · 預計稱號</div><div role="columnheader">${inv ? "邀請積分" : "交易額 (USDT)"}</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
- ${firstPage ? `<button class="leaders" data-do="leaders">前三名${inv ? "積分" : "交易額"}及獎勵明細　›</button>` : ""}
  <div class="asof">${inv ? "按積分排名 · 無固定 USDT 獎金　" : "升跌比較上期　"}示例 · 12/28 UTC</div><div class="pager"><button data-do="prev" ${firstPage ? "disabled" : ""}>上一頁</button><select aria-label="查看名次" id="jumpRank">${Array.from({ length: count }, (_, i) => `<option value="${i + 1}" ${i + 1 === rankPage ? "selected" : ""}>第 ${10 * i + 1}–${10 * i + 10} 名</option>`).join("")}</select><button data-do="next" ${rankPage === count ? "disabled" : ""}>下一頁</button></div></section>`;
 }
 function turnRank(n) {
@@ -1207,19 +1206,6 @@ document.addEventListener("click", async (e) => {
     return;
   } else
     switch (key) {
-      case "leaders": {
-        const inv = page === "invite";
-        return modal(
-          "前三名 · 預計獎勵",
-          `<div class="leaderInfo">${members
-            .slice(0, 3)
-            .map((t, i) => {
-              const gift = invitePrize(t.r);
-              return `<article><strong>${t.r}　VIP ${t.vip}　${t.name}</strong><p>預計稱號　${honors[awardsFor(inv, t.r)[0]][0]}</p>${inv ? `<p>邀請積分　${scores[i]} 分</p><p>佣金率 ${gift.rate}　·　${gift.label}</p>` : `<p>交易額　${fmt(t.volume)} USDT</p><p>預計獎金　${t.amount} USDT</p>`}</article>`;
-            })
-            .join("")}</div>`,
-        );
-      }
       case "prev":
         return turnRank(rankPage - 1);
       case "next":

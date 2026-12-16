@@ -233,27 +233,10 @@ body.signed .folio .arena.shade4 {
   min-height: 27px;
   font-weight: 400;
 }
-#hall .leaders {
-  font-size: 13px;
-  min-height: 28px;
-  background: none;
-  color: #8cbbff;
-  padding: 3px 0;
-  text-align: center;
-  width: 100%;
-}
 #hall .asof {
   padding: 1px 0 4px;
   text-align: center;
   font-size: 11px;
-}
-.leaderInfo article {
-  border-top: 1px solid #8999aa47;
-  padding: 13px 0;
-}
-.leaderInfo article p {
-  margin: 3px 0;
-  font-size: 14px;
 }
 body.signed #hall .seat .halo {
   padding: 0;
@@ -357,7 +340,7 @@ body.signed #hall .honorHead small {
   font-size: 11px;
   letter-spacing: 1.25px;
 }
-html[data-mode="light"] #hall :is(.est, .leaders, .who b) {
+html[data-mode="light"] #hall :is(.est, .who b) {
   color: #045bbc;
 }
 html[data-mode="light"] #hall .who small {
