@@ -582,9 +582,10 @@ function traderPage(d, visitor=false) {
   ];
   $("main").innerHTML = `<div class="folio pass46">
  <section class="front46"><div class="arena shade${d.cover}"></div>${particles("snow", 20)}
- <div class="folioTop"><span>XOX　/　26–27</span>${tool}</div>
+ <div class="folioTop"><span>交易員身份</span>${tool}</div>
  <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="${crestFile(d.ownAccount ? frameChoice("portraitFrame") : unlockedTier(vip))}" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
  <h1 translate="no">${name}</h1>
+ ${open ? `<div class="seasonIdentity"><span>XOXMAS</span><b>26 / 27</b>${visible("titles")?`<i></i>${collected.length}　已收藏稱號`:""}</div>` : ""}
  ${open ? `<div class="mainHonor">${active ? `<button data-emblem="${active}" class="titlePlate">${chip(active)}</button>` : mine ? btn("titles", "選擇稱號", "glass") : ""}${visible('guild')?'<small>公會　—</small>':''}</div>` : `<p>未公開個人檔案</p>${d.r?`<p>${d.inv ? "好友邀請衝刺" : "VIP 升級衝刺"}　#${d.r}</p>`:""}`}
  </div></section>
  ${open ? `<section class="back46">${profileTabs(d,visible)}
@@ -636,7 +637,7 @@ function traderPage(d, visitor=false) {
 function hideCondition() {
   document.getElementById("conditionTip")?.remove();
 }
-function showCondition(el) {
+function showCondition(el, inspect=false) {
   hideCondition();
   const i = +el.dataset.emblem;
   const tips = [
@@ -665,6 +666,13 @@ function showCondition(el) {
           : d?.mine
             ? "待同步"
             : "2026-12-28");
+  if(inspect){
+    modal("稱號鑑賞", `<section class="vfxStage inspect51"><div class="stageRank">XOXMAS   /   26 — 27</div>
+      <button class="stageArt" aria-label="重播特效">${chip(i)}</button>
+      <strong>${tips[i] || honors[i][1]}</strong><small class="replayNote">取得日期 ${date}（示例）</small></section>`);
+    dlg.querySelector(".stageArt").onclick=e=>{e.currentTarget.innerHTML=chip(i)};
+    return;
+  }
   tip.innerHTML = `${chip(i)}<div>${tips[i] || honors[i][1]}</div><small>取得日期 ${date}（示例）</small>`;
 
   document.body.append(tip);
@@ -700,7 +708,7 @@ document.addEventListener("focusin", (e) => {
 });
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-emblem]");
-  if (el) showCondition(el);
+  if (el) showCondition(el,el.matches(".displayPiece,.titlePlate"));
   else hideCondition();
 });
 document.addEventListener("keydown", (e) => {
@@ -857,22 +865,21 @@ function prizeSheet(title, art, subtitle, list, actions = "") {
     `<div class="unbox"><div class="unboxArt">${particles("snow", 18)}${art}<div><small>${subtitle}</small><b>${title}</b><span>每盒隨機獲得一份</span></div></div><ul>${list}</ul>${actions}</div>`,
   );
 }
+function previewAtmosphere(grade,index=null) {
+  const hero=dlg.querySelector(".unboxArt");
+  const layer=document.createElement("aside");
+  layer.className="vapour51";
+  hero.prepend(layer);
+  const stop=Aura.idle(layer,grade,!matchMedia("(prefers-reduced-motion: reduce)").matches,index);
+  dlg.addEventListener("close",()=>{stop(false);layer.remove()},{once:true});
+}
 function vipSheet(i) {
   const tier = prizes.tiers[i],
     max = (prizes.tiers[i + 1]?.min ?? 71) - 1;
   const list = [...tier.items]
     .reverse()
-    .map(([rank, , name, value]) => {
-      const art =
-        i === 0 && !name.includes("Logitech")
-          ? `<img src="${vipPrize(1, Number(value.slice(1))).pic}" alt="">`
-          : name.includes("Logitech Pebble")
-            ? '<img src="product-9.webp" alt=""><img src="product-10.webp" alt="">'
-            : name.includes("Nintendo Switch 2")
-              ? '<img src="product-6.webp" alt="">'
-              : '<img src="fast-gift-' +
-                ({ 超級頭獎: 4, 驚喜獎: 1, 進階獎: 2, 幸運獎: 0 }[rank] ?? 3) +
-                '.webp" alt="">';
+    .map(([rank, , name, value], j) => {
+      const art = vipPictures(i,tier.items.length-1-j).map(pic=>`<img alt="" src="${pic}">`).join("");
       return `<li><div>${art}</div><span><small>${rank}</small>${nameHTML(name)}</span><b>${nameHTML(value)}</b></li>`;
     })
     .join("");
@@ -881,8 +888,9 @@ function vipSheet(i) {
     vanguard(i),
     `VIP ${tier.min}–${max} · ${tier.xp} XP 起`,
     list,
-    `<small>金額為參考價值${i === 11 ? " · VIP 71–75 獎品待確認" : ""}</small>`,
+    `<small>圖片僅供參考 · 金額為參考價值${i === 11 ? " · VIP 71–75 獎品待確認" : ""}</small>`,
   );
+  previewAtmosphere(Math.min(6, Math.round(i/2)+1),i);
 }
 function previewBox(index, exchange = false) {
   const pool = invitePools[index];
@@ -922,6 +930,7 @@ function previewBox(index, exchange = false) {
     list,
     actions,
   );
+  previewAtmosphere(pool.grade);
 }
 let hold;
 function clearHold() {
@@ -1740,6 +1749,7 @@ function prizeInfo(r) {
     box: pool?.name || vipItem.box,
     alt: item?.alternative,
     value: r.amount,
+    pictures: pool ? null : vipItem.pictures,
     pic: !pool ? vipItem.pic : id < 0 ? "token.svg" : "product-" + id + ".webp",
     date:
       r.date ||
@@ -1800,7 +1810,7 @@ function vault() {
       (b.onclick = () => {
         const r = rewards[Number(b.dataset.take)],
           data = info(r);
-        const options = data.pic.startsWith("vip-")
+        const options = data.pictures?.length===1
           ? [data.name]
           : data.name.split(" / ");
         if (data.alt) options.push(data.alt);

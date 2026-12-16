@@ -77,6 +77,7 @@ function shareCard(
   const selectedTitles = identity && permitted(labels.length-2)
     ? [...new Set([...(draft?.pins??demo.featured??[]),equipped,...honors.map((h,i)=>h[2]?i:0)])].filter(i=>i&&honors[i]?.[2]).slice(0,3) : [];
   const titleImages = selectedTitles.length ? [...new Set([...selectedTitles,equipped])].filter(Boolean) : [];
+  const paired = prize?.pictures ? prize.pictures.length>1 : prize?.name.includes(" / ");
   const pics = [
     "xox.png",
     draft?.source || faceURL(),
@@ -98,11 +99,11 @@ function shareCard(
     ...(prize
       ? [
           prize.pic,
-          ...(prize.name.includes(" / ") && !prize.pic.startsWith("vip-")
+          ...(paired
             ? [
-                prize.name.includes("Anker")
+                prize.pictures?.[1] || (prize.name.includes("Anker")
                   ? "product-10.webp"
-                  : "product-4.webp",
+                  : "product-4.webp"),
               ]
             : []),
         ]
@@ -129,6 +130,7 @@ function shareCard(
     const [personal, ref, date, volume, rank, roi] = boxes.map(
       (b,i) => permitted(i) && b.checked,
     );
+    const showTitles = identity && permitted(labels.length-2) && boxes.at(-2).checked;
     const accent = podium
       ? "#ffdda0"
       : ["#90eaff", "#d4bcff", "#98ffed", "#ffe3a8", "#ffdf93"][index % 5];
@@ -172,7 +174,7 @@ function shareCard(
       c.fillRect(0, 0, 1080, 772);
     }
     if (identity) {
-      const showTitles = permitted(labels.length-2) && boxes.at(-2).checked,
+      const
         win = permitted(labels.length-1) && boxes.at(-1).checked;
       const skin = available[index],
         honor = draft?.honor ?? worn();
@@ -265,20 +267,27 @@ function shareCard(
       if(showTitles && selectedTitles.length){
         const row=960/selectedTitles.length;
         selectedTitles.forEach((id,i)=>plate(id,60+row*(i+.5)-156,629,312,92));
-      } else words("XOXMAS   /   2026 — 2027",540,696,36,"#bdd6fb");
+      } else {
+        const beam=c.createLinearGradient(40,0,1040,0);
+        beam.addColorStop(0,"#2484ff00");beam.addColorStop(.5,"#378cff55");beam.addColorStop(1,"#2484ff00");
+        c.fillStyle=beam;c.fillRect(40,614,1000,112);
+        words(personal?"VIP  " + level + "    /    " + (document.documentElement.lang==="en"?"LIFETIME TIER":"永久保級"):"KEEP YOUR VIP TIER",540,685,41,"#ffe0a2");
+      }
       c.restore();
     } else if (prize) {
       c.drawImage(pics[0], 60, 48, 222, 72);
-      words("XOXMAS 跨年雙衝刺", 60, 209, 48, accent);
+      words("XOXMAS    /    26 — 27", 60, 183, 28, accent);
       words("私人預覽 · 示意獎品", 720, 95, 29, "white", 315);
       const art = pics[6],
         z = Math.min(450 / art.width, 420 / art.height);
       c.save();
       c.shadowColor = accent;
-      c.shadowBlur = 48;
+      c.shadowBlur = 32;
+      const light=c.createRadialGradient(808,397,10,808,397,365);
+      light.addColorStop(0,accent+"68");light.addColorStop(1,accent+"00");
+      c.fillStyle=light;c.fillRect(440,25,640,745);
       if (
-        prize.name.includes(" / ") &&
-        !prize.pic.startsWith("vip-") &&
+        paired &&
         pics[7]
       ) {
         pics.slice(6, 8).forEach((img, j) => {
@@ -286,7 +295,7 @@ function shareCard(
           c.drawImage(
             img,
             725 + j * 150 - (img.width * ratio) / 2,
-            370 + j * 155 - (img.height * ratio) / 2,
+            280 + j * 175 - (img.height * ratio) / 2,
             img.width * ratio,
             img.height * ratio,
           );
@@ -295,25 +304,26 @@ function shareCard(
         c.drawImage(
           art,
           794 - (art.width * z) / 2,
-          458 - (art.height * z) / 2,
+          373 - (art.height * z) / 2,
           art.width * z,
           art.height * z,
         );
       c.restore();
       const english=document.documentElement.lang==="en";
       const boxName=xoxText(prize.box.trim()+"盲盒");
-      words(english?"From the "+boxName:"我在"+boxName+"抽中了",60,322,42,"#d4e5ff",510);
-      const lines = prize.pic.startsWith("vip-")
-        ? [prize.name]
-        : prize.name.replace(/ 獎金.*$/, "").split(" / ");
-      const voucher=prize.pic.startsWith("vip-gift");
+      words(english?"From the "+boxName:"我在"+boxName+"抽中了",60,291,39,"#d4e5ff",510);
+      const shortName=xoxText(prize.name).split(/[（(]/)[0].replace(/ (獎金|reward|prize).*$/i,"").trim();
+      const lines=paired?shortName.split(" / "):[shortName];
+      const voucher=prize.pic.startsWith("vip-gift")||prize.pic==="lux-store.svg";
+      const cut = shortName.lastIndexOf(" ",18);
+      const splitAt=cut>4?cut:14;
       const display = voucher
         ? [prize.name.split(" 全球")[0],english?"Global gift card":"全球禮品卡"]
         : prize.pic==="vip-phone.svg" ? ["iPhone 17","256 GB"]
         : lines.length > 1
           ? ["二選一", lines[0].replace("無線滑鼠", "滑鼠"), lines[1]]
           : lines[0].length > 16
-            ? lines[0].split(/ (?=MacBook|Duo|Ultra)/)
+            ? [shortName.slice(0,splitAt),shortName.slice(splitAt).trim()]
             : lines;
       display.forEach((v, i) => {
         const size = display.length > 1 ? (i===0?61:46) : 100;
@@ -324,14 +334,14 @@ function shareCard(
         words(
           v,
           56,
-          (display.length > 1 ? 417 : 494) + 70 * i,
+          (display.length > 1 ? 374 : 454) + 70 * i,
           Math.min(size, (size * 510) / c.measureText(xoxText(v)).width),
           i === 0 && lines.length > 1 ? accent : "white",
           510,
         );
       });
-      if (prize.pic.startsWith("vip-"))
-        words("參考價值  " + fmt(prize.value) + " USD", 60, 572, 41, accent);
+      if (prize.pictures)
+        words("參考價值  " + fmt(prize.value) + " USD", 60, 569, 36, accent);
       if (prize.pic === "token.svg") words("活動獎金", 60, 572, 42, accent);
     } else {
       const im = pics[index + 2],
@@ -389,15 +399,21 @@ function shareCard(
       c.fillRect(0, 535, 1080, 545);
       c.fillStyle = "#080f19";
       c.fillRect(0, 770, 1080, 310);
-      words("VIP 永久保級", 60, 692, 64, "#ffe2a3", 465);
-      words("暫停交易，仍享升級後的優惠費率", 60, 753, 37, "#e4eaf3", 955);
-      words(document.documentElement.lang==="en"?"PERMANENT FEE SAVINGS":"KEEP YOUR VIP TIER", 542, 687, 31, "#ffe2a3", 445);
+      const en=document.documentElement.lang==="en";
+      c.fillStyle=accent;
+      c.fillRect(60,646,56,5);
+      words(en?"KEEP YOUR VIP TIER":"VIP 永久保級",60,722,en?46:59,"#ffe2a3",563);
+      words(en?"Your lower trading fees stay, even after a break.":"暫停交易，仍享升級後的優惠費率",60,773,32,"#d2e1f4",948);
+      c.save();
+      c.textAlign="right";
+      words(en?"XOX    /    26 — 27":"KEEP YOUR VIP TIER",1015,715,27,accent,387);
+      c.restore();
     }
     c.fillStyle = "#ffffff30";
     c.fillRect(60, identity ? 776 : 805, 955, 2);
     if (identity) {
-      words("VIP 永久保級",60,865,47,"#ffdc97",621);
-      words("暫停交易，仍享升級後的優惠費率",60,912,30,"#cad8eb",645);
+      words(showTitles && selectedTitles.length?"VIP 永久保級":"VIP XP ×2",60,865,47,"#ffdc97",621);
+      words(showTitles && selectedTitles.length?"暫停交易，仍享升級後的優惠費率":"2026.12.21 — 2027.01.31   UTC",60,912,30,"#cad8eb",645);
       if (date) words(time, 60, 955, 28, "#afc2df", 650);
     } else {
       if (personal) {

@@ -470,3 +470,23 @@ const prizes = {
   rewind:
     "活動期間至少提升一個正式 VIP 等級的新用戶，可按活動截止時經核實的最終 VIP 等級，回算自開戶至活動截止期間的合資格成交，包括觸發升級的成交。XOX 將按每筆成交所屬市場及 Maker／Taker 身分，比較該筆實付協議手續費與按最終 VIP 對應費率計算的手續費，並按適用的分階段解鎖安排發放，退回多付的差額。",
 };
+
+// Each row follows the published tier's item order. A pair represents alternatives.
+const vipArtwork = [
+ ["vip-gift1.svg","vip-gift5.svg","9+10","vip-tag.svg","vip-phone.svg"],
+ ["lux-store.svg","p0+p1","9+10","w19","vip-phone.svg"],
+ ["5","6","p2","1","w0"],
+ ["p2","p3","w1","p4","p5"],
+ ["w2","p5","p6","p7","p8"],
+ ["p9","p10","w3","w4","w5"],
+ ["w6","p5","w7","w8","p11"],
+ ["w9","p12","p13","p14","p15"],
+ ["w10","w11","w12","w13","w14"],
+ ["w15","w16","p16","p17","p18"],
+ ["lux-suite.svg","lux-aman.svg","p19","p20","p21"],
+ ["w17","w18","p22","p23","p24"]
+];
+function vipPictures(i,j){
+ return vipArtwork[i][j].split("+").map(k=>k.endsWith(".svg") ? k :
+  (/^\d/.test(k)?"product-":"lux-")+k+".webp");
+}

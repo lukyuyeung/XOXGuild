@@ -37,7 +37,7 @@ function vipPrize(l, amount) {
     ),
     tier = prizes.tiers[i],
     row =
-      (i === 0 && tier.items.find((r) => Number(r[3].slice(1)) === amount)) ||
+      (tier.items.find((r) => Number(r[3].replace(/[^0-9.]/g,"")) === amount)) ||
       tier.items[i === 0 ? 2 : 0];
   const slot = tier.items.indexOf(row);
   return {
@@ -45,15 +45,8 @@ function vipPrize(l, amount) {
     description: row[2],
     rank: row[0],
     amount: Number(row[3].replace(/[^0-9.]/g, "")),
-    pic: i
-      ? "vip-" + i + ".webp"
-      : [
-          "vip-gift1.svg",
-          "vip-gift5.svg",
-          "product-9.webp",
-          "vip-tag.svg",
-          "vip-phone.svg",
-        ][slot],
+    pic: vipPictures(i,slot)[0],
+    pictures: vipPictures(i,slot),
     slot,
     index: i,
   };

@@ -77,6 +77,20 @@ function render() {
  <section id="list">${!inv && n === 11 ? "<p>第 12 檔總覽列 VIP 66–75，明細列 66–70。VIP 71–75 待確認。</p>" : ""}<div class="row"><h2>可獲獎品</h2>${inv?"":"<small>單次機率</small>"}</div>${items.map(([type, odds, prize, price]) => `<article><div><small>${type}　${price}</small>${prize}</div>${inv?"":`<b>${odds}</b>`}</article>`).join("")}<p>${inv ? "每次獲得一份獎品。標明可兌換的獎品才列出替代選項。" : "每升一級獲一個對應盲盒。美元標價為獎品參考價值。"}</p></section>`;
   }
   $("#content").innerHTML = select + result;
+  if(!rank){
+    document.querySelectorAll("#list article").forEach((row,j)=>{
+      const item=inv ? invitePools[n].items[j] : null;
+      const photos=inv ? item.description.split(" / ").map(x=>["iPad Pro","16-inch MacBook Pro M5 Max","iPhone 18 Duo","Apple Watch Ultra","AirPods Max","AirPods Pro","Nintendo Switch 2","Ledger Stax","Ledger Nano X"].indexOf(x)).map(k=>k<0?"token.svg":"product-"+k+".webp") : vipPictures(n,j);
+      const art=document.createElement("span");
+      art.style.cssText="display:flex;width:20%;flex:none;align-items:center";
+      for(const src of photos){
+        const im=new Image();im.alt="";im.src=src;
+        im.style.cssText="width:"+(100/photos.length)+"%;height:60px;object-fit:contain";
+        art.append(im);
+      }
+      row.style.display="flex";row.style.gap="10px";row.style.alignItems="center";row.prepend(art);
+    });
+  }
   if (inv && !rank) {
     const showcase = $(".showcase");
     const pic = showcase.querySelector("img");

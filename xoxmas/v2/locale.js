@@ -910,6 +910,8 @@ Object.assign(copy,{
  "合資格交易量":"Eligible volume",
  "平倉後可查看交易幣種、多空比例與平均持倉時間。":"Closed trades show your market mix, long and short split, and average holding time."
 });
+Object.assign(copy,{"已收藏稱號":"titles collected","圖片僅供參考 · 私人試玩":"Illustration · Preview only","圖片僅供參考":"Illustration only","交易員身份":"TRADER ID"});
+Object.assign(copy,{"稱號鑑賞":"Title showcase","重播特效":"Replay effects"});
 const CJK=/[\u4e00-\u9fff]/;
 const parts = Object.keys(copy).filter(t=>CJK.test(t)).sort((a,b)=>b.length-a.length);
 const phrases = new RegExp(parts.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');

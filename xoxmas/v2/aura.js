@@ -84,7 +84,11 @@ const Aura = (() => {
     }
     return clouds.get(color);
   }
-  function attach(host, grade) {
+  function attach(host, grade, vipTier = null) {
+    const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const power = vipTier == null ? grade/6 : vipTier/11;
+    const motion = vipTier == null ? grade : [0,1,2,3,4,1,5,3,4,6,5,6][vipTier];
+    const tempo = .72 + power*.85;
     const canvas = document.createElement("canvas");
     canvas.className = "atmosphere";
     canvas.setAttribute("aria-hidden", "true");
@@ -188,11 +192,51 @@ const Aura = (() => {
           }
         }
       }
+      // The alloy controls motion. Only the locked prize controls the reveal colour.
+      if (now && !quiet) {
+        const time=t*tempo, force=(.42+.36*power+.22*energy)*(revealed?.48:1);
+        g.save();
+        for(let i=0;i<8+power*23;i++){
+          const a=(i*.618034+.23)%1, side=i%2?1:-1;
+          const u=(time*(.22+.21*a)+i*.4142)%1;
+          const x=side*(.11+.32*a+.026*sin(time*3+i));
+          const y=vipTier===5||vipTier===8 ? .9*u-.45 : .45-.9*u;
+          const r=.003+.007*a;
+          g.globalAlpha=force*sin(Math.PI*u);
+          g.fillStyle=g.strokeStyle=accent||((motion===5||motion===6)&&i%3===0?"#ffd891":i%2?bright:base);
+          g.lineWidth=.002;
+          g.beginPath();
+          switch(motion){
+            case 0: // updraft
+              g.moveTo(x,y);g.lineTo(x+.008*sin(i+time),y+.022*a);g.stroke();break;
+            case 1: // ice scintillation
+              g.globalAlpha*=sin(5*time+i)**6;
+              g.fillRect(x-r*2,y,r*4,.002);g.fillRect(x,y-r*3,.002,r*6);break;
+            case 2: // tumbling foil
+              g.save();g.translate(x,-y);g.rotate(time+i);
+              g.fillRect(-r,-r*.5,2*r*cos(i+time*4),r);g.restore();break;
+            case 3: // ribbons
+            case 5: // twin plumes
+              g.globalAlpha*=.29;
+              g.lineWidth=.002+a*.004;
+              g.moveTo(x,y);
+              g.bezierCurveTo(x+.07*sin(i+time),y-.08,side*(motion===5 ? (vipTier===10?.42:.08) : (vipTier===7?.18:.38)),y-.19,x,y-.31);
+              g.stroke();break;
+            case 4: // prism
+              g.moveTo(x,y-3*r);g.lineTo(x+r,y);g.lineTo(x-r,y+2*r);g.closePath();
+              g.globalAlpha*=.62;g.fill();break;
+            case 6: // depth streaks
+              {const dist=vipTier===9?.52-.4*u*u:.12+.4*u*u,dx=cos(i*2.4),dy=sin(i*2.4);
+              g.moveTo(dx*dist,dy*dist);g.lineTo(dx*(dist+.08*u),dy*(dist+.08*u));g.stroke();}
+          }
+        }
+        g.restore();
+      }
       g.globalAlpha = 1;
     };
   }
-  function idle(host, grade, playing = true) {
-    const paint = attach(host, grade);
+  function idle(host, grade, playing = true, vipTier = null) {
+    const paint = attach(host, grade, vipTier);
     let task,
       active = false;
     function loop(now) {

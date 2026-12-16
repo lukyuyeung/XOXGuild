@@ -22,7 +22,7 @@ function runCapsule(root, onExit) {
     core = $("#core"),
     coreCtx = core.getContext("2d"),
     atlas =
-      embedded && !rewardState.read().pending?.origin?.startsWith("invite-")
+      embedded && !(rewardState.read().pending?.level >= 16) && !rewardState.read().pending?.origin?.startsWith("invite-")
         ? warmedCore
         : new Image();
   core.classList.add("loading");
@@ -40,7 +40,7 @@ function runCapsule(root, onExit) {
       idleRate +
       0.042 * Math.sin(flowTime * 1.21) +
       0.018 * Math.sin(flowTime * 2.08);
-    const speed = driving ? idleRate + 3.5 * p * (0.68 + 0.32 * p) : drift;
+    const speed = driving ? idleRate + (3.15 + powerRatio*.98) * p * (0.68 + 0.32 * p) : drift;
     rate += (speed - rate) * (1 - Math.exp(-dt * (driving ? 8 : 4.5)));
     if (!reduced) spin = (spin + dt * rate) % 1;
     const position = spin * 48;
@@ -116,17 +116,19 @@ function runCapsule(root, onExit) {
   if (!reward) {
     const pick = requested === "bronze" ? "0" : opts.get("pick");
     const q = Number(opts.get("amount"));
+    const sample = requested==="vip" && opts.has("vipTier") ? prizes.tiers[Number(opts.get("vipTier"))] : null;
+    const sampleRow = sample?.items[/^[0-4]$/.test(pick)?Number(pick):0];
     const amount = requestedBox
       ? (/^[0-4]$/.test(pick) && requestedBox.items[pick]
           ? requestedBox.items[pick]
           : sampleInvitation(requestedBox)
         ).amount
       : requested === "vip"
-        ? 19
+        ? sampleRow ? Number(sampleRow[3].replace(/[^0-9.]/g,"")) : 19
         : Number.isInteger(q) && q >= 3 && q <= 99999
           ? q
           : 35;
-    reward = rewardState.issue(amount, "preview", previewKey);
+    reward = rewardState.issue(amount, "preview", previewKey, "member", sample?.min);
   }
   if (!embedded && reward.origin === "new") sessionStorage.xoxStarter = "yes";
   const redeemed =
@@ -143,15 +145,16 @@ function runCapsule(root, onExit) {
   const vipItem = vipPrize(reward.level || 1, reward.amount);
   const physical = item ? !item.cash : realBox;
   const floor = pool?.minimum ?? (physical ? 1 : 3);
-  const grade = pool?.grade ?? 1;
-  const aura = Aura.attach($(".stage"), grade);
-  const idleAura = Aura.attach($(".orbit"), grade);
+  const grade = pool?.grade ?? Math.min(6,Math.round(vipItem.index/2)+1);
+  const powerRatio = pool ? grade/6 : vipItem.index/11;
+  const aura = Aura.attach($(".stage"), grade, pool ? null : vipItem.index);
+  const idleAura = Aura.attach($(".orbit"), grade, pool ? null : vipItem.index);
   if (!embedded || atlas !== warmedCore) {
     atlas.onerror = () => {
       atlas.onerror = null;
       atlas.src = "idle-atlas.webp";
     };
-    atlas.src = pool ? "charge-" + grade + ".webp" : "core.webp";
+    atlas.src = pool || vipItem.index ? "charge-" + grade + ".webp" : "core.webp";
   }
   app.classList.toggle("physical", physical);
   if (physical) {
@@ -181,15 +184,13 @@ function runCapsule(root, onExit) {
     }
   }
   if (physical && !pool) {
+    document.title=vipItem.box+"盲盒 · XOXMAS";
+    if(vipItem.index)core.style.setProperty("--fallback","url(vip-"+vipItem.index+".webp)");
     $(".unit").textContent = "參考價值 USD";
-    if (vipItem.index || vipItem.slot !== 2) {
-      $(".products").innerHTML = `<img src="${vipItem.pic}" alt="">`;
-      $("#physical h2").textContent = vipItem.description;
-      $("#physical small").textContent = vipItem.box + "盲盒 · " + vipItem.rank;
-      $("#physical p").textContent = vipItem.index
-        ? "示例獎品 · 圖示為所屬盲盒"
-        : "私人試玩 · 不會實際派發";
-    }
+    $(".products").innerHTML = vipItem.pictures.map(src=>`<img src="${src}" alt="">`).join("");
+    $("#physical h2").textContent = vipItem.description;
+    $("#physical small").textContent = vipItem.box + "盲盒 · " + vipItem.rank;
+    $("#physical p").textContent = "圖片僅供參考 · 私人試玩";
   }
   if (pool) {
     document.title = pool.name + "盲盒 · XOX";
@@ -269,7 +270,7 @@ function runCapsule(root, onExit) {
       ? pool.maximum
       : physical
         ? Math.min(
-            99999,
+            999999,
             Math.max(
               ...prizes.tiers[vipItem.index].items.map(
                 (x) => Number(x[3].replace(/[^0-9.]/g, "")) || 0,
@@ -280,7 +281,7 @@ function runCapsule(root, onExit) {
           ? Number(params.get("max"))
           : 99;
     const ceiling =
-      Number.isInteger(max) && max >= 10 && max <= 99999 && max >= reward.amount
+      Number.isInteger(max) && max >= 10 && max <= 999999 && max >= reward.amount
         ? max
         : reward.amount > 99
           ? 99999
@@ -858,7 +859,7 @@ function runCapsule(root, onExit) {
     const pressure = smooth((p - 0.72) / 0.24);
     const hush = smooth((p - 0.958) / 0.042);
     const unlock = smooth(seconds / 0.15);
-    const split = smooth((seconds - 0.12) / (tier === 4 ? 0.69 : 0.49));
+    const split = smooth((seconds - 0.12) / (0.43 + powerRatio*.13 + (tier === 4 ? .12 : 0)));
     const shake = pressure * (1 - hush) * 3;
     metal.clearRect(0, 0, 512, 512);
     metal.drawImage(core, 0, 0);
@@ -940,10 +941,10 @@ function runCapsule(root, onExit) {
     const spread = 1 - (1 - a) ** 2;
     g.save();
     g.translate(cx, cy);
-    for (let i = 0; i < 24 + tier * 23; i++) {
+    for (let i = 0; i < 18 + tier * 21 + Math.round(22*powerRatio); i++) {
       const f = fragments[i],
         angle = f.angle;
-      const r = unit * f.speed * spread * 0.82;
+      const r = unit * f.speed * spread * (.7+.23*powerRatio);
       g.save();
       g.rotate(angle);
       g.globalAlpha = (1 - a) * 0.92;
