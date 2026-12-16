@@ -1,0 +1,84 @@
+/* Shared campaign details */
+.orbit54{height:clamp(105px,20vh,175px);display:grid;place-items:center;background:#091832 url(solstice.svg) center/cover;border-radius:15px;overflow:hidden}
+.orbit54 img{height:100%;width:62%;min-height:0;object-fit:contain;animation:float54 6s ease-in-out infinite alternate}
+@keyframes float54{from{transform:translate(-8%,4%) rotate(-3deg)}to{transform:translate(8%,-4%)}}
+body :focus-visible{outline:2px solid #649fff;outline-offset:2px}
+.stage54{display:contents}
+.standing54{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;align-items:center;font-size:14px;padding:13px 14px;margin-top:8px;background:linear-gradient(100deg,#247bfa24,#247bfa09);border-left:3px solid #368bff;border-radius:6px;color:var(--ink)}
+.standing54 span:first-child{text-align:left}
+.standing54 b{padding-inline-start:5px}
+.standing54 strong{text-align:right}
+.folioTop a.home54{display:grid;width:36px;height:36px;place-items:center;border-radius:50%;background:#06112497;color:white;border:1px solid #ffffff47;flex-shrink:0}
+.folioTop a.home54:hover{background:#185db0}
+#overlay .sharePanel .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;letter-spacing:normal;height:auto;margin:10px 0}
+#overlay .sharePanel .dots button{font:inherit;font-size:14px;letter-spacing:normal;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:20px;min-height:36px;padding:6px 11px}
+#overlay .sharePanel .dots button[aria-pressed=true]{background:#1162db;color:white;border-color:#458bfd}
+#overlay .sharePanel .checks label:not([hidden]){min-height:32px;display:flex;align-items:center;gap:5px;font-size:14px}
+#overlay .sharePanel .checks input{accent-color:#197aff;width:17px;height:17px}
+#overlay .sharePanel .actions button{line-height:1.4;white-space:normal}
+#overlay .stored{padding-block:16px}
+#levelPoster .awardRows{line-height:1.5}
+#entryPoster .perk{line-height:1.45}
+@media(min-width:960px){
+ html body:has(.scene) .scene>header{position:absolute;inset:14% auto auto 5%;width:42%;height:39%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(15px,3.6vh,44px);pointer-events:none}
+ html body:has(.scene) .scene header .wordmark{position:static;width:78%;height:auto;max-height:30%;object-fit:contain;transform:none;margin:0}
+ html body:has(.scene) .scene header h1.heading{position:static;margin:0;transform:none;width:100%;height:auto;text-align:center;letter-spacing:.05em;text-shadow:0 3px 20px #081834}
+ html body:has(.scene) .scene header h1.heading small{letter-spacing:.13em;margin-top:1.5vh}
+ html body:has(.scene) .scene #event-clock{font-variant-numeric:tabular-nums;gap:clamp(6px,1vw,18px)}
+ html body:has(.scene) .scene nav .start{max-height:9vh;top:calc(56% + min(13vh,94px))}
+ html body.signed[data-page] main.wrap .grid #hall.podium .stage54{display:block;flex:none;background:#091831 url(solstice.svg) center/100% 100% no-repeat;padding:0 16px 1px;border-radius:14px;margin:10px 0 12px;color:#fff}
+ html body.signed[data-page] main.wrap .grid #hall.podium .honorHead{background:none;height:74px;min-height:74px;padding-top:10px}
+ html body.signed[data-page] main.wrap .grid #hall.podium .honorHead :is(h2,small),html body.signed[data-page] #hall .stage54 .seat .podName .rankLink{color:#fff;text-shadow:0 2px 7px #03112d}
+ html body.signed[data-page] main.wrap .grid #hall.podium .honorHead small{color:#acccff}
+ html body.signed[data-page] #hall .stage54 .seat :is(.podLevel,.podScore53){color:#d0e1fa;border-color:#779aca77}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow:not(.labels):hover{background-color:#518ffe12}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow.labels{color:var(--ink);background-color:#688cb312;border-radius:6px}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks a{border-radius:10px;border:1px solid var(--line);padding:15px;background:linear-gradient(115deg,#478ef612,transparent);gap:8px;transition:border-color .18s}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks a:hover{border-color:#438dff}
+ html body.signed[data-page=profile] main.wrap .grid .myRanks a strong{font-size:clamp(17px,1.22vw,23px);line-height:1.4;font-variant-numeric:tabular-nums}
+ .dates52 button[aria-pressed=true]{background:#458bff26;color:var(--ink)}
+ .plot52 circle[data-point]{transition:r .15s}
+ .show52 .case52{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:0 10px}
+ .show52 .case52 button[data-emblem]{align-content:center;gap:7px;min-height:92px;border-radius:0;background:radial-gradient(ellipse at bottom,#5382ba24,transparent 68%)}
+ .show52 .case52 button small{color:var(--muted);font-weight:500;font-size:12px}
+ .show52 .case52 button.active54{grid-column:1/-1;background:radial-gradient(ellipse at bottom,#ffcc6421,transparent 65%);border-color:#c69c525c}
+ .show52 .case52 button.active54 .engraved{width:150px;height:41px;font-size:15px}
+ .show52 .case52 button:hover{background-color:#518ffe0d}
+ .ladder .steps .step.picked54{box-shadow:inset 0 -3px #499aff;background-color:#468bff16}
+ .preview52 .prizes52 button{grid-template-rows:auto auto auto 2.9em;gap:6px;min-width:0;background:linear-gradient(175deg,#629cec15,transparent);border:1px solid var(--line);border-radius:13px;align-content:start}
+ .preview52 .prizes52 button:hover{border-color:#458aff}
+ .preview52 .prizes52 button img{transition:transform .25s}
+ .preview52 .prizes52 button:hover img{transform:translateY(-3px)}
+ .preview52 .prizes52 button span.model54{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.45;color:var(--muted);font-size:14px;padding-inline:4px}
+ #overlay[open]:has(.sharePanel){width:min(940px,93vw);max-width:94vw;padding:24px}
+ #overlay .sharePanel{display:grid;grid-template-columns:1.22fr 1fr;gap:16px 28px;align-content:center;align-items:center}
+ #overlay .sharePanel>*{grid-column:2;min-width:0}
+ #overlay .sharePanel .deck{grid-column:1;grid-row:1/7;width:100%;margin:0}
+ #overlay .sharePanel #card{width:min(calc(100% - 64px),61vh);height:auto}
+ #overlay .sharePanel .dots{justify-content:flex-start}
+ #overlay .sharePanel .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #overlay .sharePanel .actions{border-top:1px solid var(--line);padding-top:20px}
+ #overlay[open]:has(.stored){width:min(860px,92vw);max-width:94vw;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #overlay:has(.stored)>*:not(.stored){grid-column:1/-1}
+ #overlay .stored{margin:0;padding:16px;border:1px solid var(--line);border-radius:15px}
+ #overlay .stored:only-of-type{grid-column:1/-1}
+}
+@media(min-width:960px) and (max-height:920px){
+ html body.signed[data-page] main.wrap .grid #hall.podium .honorHead{min-height:64px;height:64px}
+ html body.signed[data-page] main.wrap .grid #hall .stage54 .seats{margin:15px auto 10px}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow:not(.labels){min-height:46px;padding-block:5px}
+}
+@media(max-width:959px){
+ .podium .standing54{display:none}
+ .standing54{font-size:13px;padding:10px 5px;grid-template-columns:1fr 1.2fr 1.2fr}
+ .folioTop .home54+span{flex:1;min-width:0}
+ #overlay .sharePanel .dots button{font-size:13px;padding:5px 9px}
+ html body.signed[data-page] main.wrap .grid #hall .seats .seat .plinth{min-height:82px;gap:4px;padding:9px 0 4px}
+ html body.signed[data-page] main.wrap .grid #hall .seats .seat.place1 .plinth{min-height:92px}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow.labels{color:var(--ink);background:#518ffe10}
+ html body.signed[data-page] #hall .seat .podLevel{line-height:1.5}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow:not(.labels){min-height:55px}
+ #player .passport .identity{min-width:0}
+ .urlLine input{min-width:0;text-overflow:ellipsis}
+}
+@media(prefers-reduced-motion:reduce){.orbit54 img{animation:none}.preview52 .prizes52 button:hover img{transform:none}}

@@ -139,7 +139,7 @@ function vip() {
       const l = i + 1,
         t = tier(l),
         n = prizes.tiers[t].name;
-      if(l>70)return `<div class="step pending50"><div>VIP <b>${l}</b></div><u></u><span>獎品待確認</span><small class="passStatus">${icon("lock")}</small></div>`;
+      if(l>70)return `<div class="step pending50" tabindex="0"><div>VIP <b>${l}</b></div><u></u><span>獎品待確認</span><small class="passStatus">${icon("lock")}</small></div>`;
       const opened = l <= level,
         state = opened ? "已開啟" : "未解鎖";
       return `<div class="step ${l === level ? "current" : l < level ? "past" : ""}" ${l === level ? 'aria-current="step"' : ""}>
@@ -428,7 +428,7 @@ function desktopStats(){
     ${first?`<div class="onboard52"><img src="poster.webp" alt=""><div><small>VIP XP ×2</small><h3>${level===0?"先鋒盲盒":"聖誕升級禮"}</h3>${btn("seePerks","升級禮遇 ›","soft")}</div></div>`:
     '<div class="series52"><button data-line="0">交易量</button><button data-line="1">總回報率</button><button data-line="2">我的排名</button></div><div class="plot52"></div>'}
   </section>
-  <section class="show52"><div class="trendHead"><h3>稱號收藏 <small>${collection.length}</small></h3><a href="#trader/me">交易員身份 ›</a></div><div class="case52">${collection.length?collection.map(i=>`<button data-emblem="${i}">${chip(i)}</button>`).join(""):btn("seePerks","升級禮遇 ›","soft")}</div></section>`;
+  <section class="show52"><div class="trendHead"><h3>稱號收藏 <small>${collection.length}</small></h3><a href="#trader/me">交易員身份 ›</a></div><div class="case52">${collection.length?[...collection].sort((a,b)=>Number(b===worn())-Number(a===worn())).map(i=>`<button data-emblem="${i}" class="${i===worn()?"active54":""}">${chip(i)}<small>${i===worn()?"已佩戴":i===5?"XOXMAS 26 / 27":"VIP "+({1:1,2:5,3:16,16:30,17:50,18:75}[i]??level)}</small></button>`).join(""):btn("seePerks","升級禮遇 ›","soft")}</div></section>`;
 }
 function line52(k){
   const host=$(".plot52");
@@ -446,18 +446,27 @@ function line52(k){
   ${[12,56,101,146,190].map(v=>`<path d="M9 ${v}H681" stroke="currentColor" opacity=".12"/>`).join("")}
   <path d="${curve} V190 H${x(firstIndex)} Z" fill="url(#fill52)"/>
   <path d="${curve}" stroke="${color}" stroke-width="3" fill="none" stroke-linejoin="round"/>
-  ${series.map((v,i)=>v===null?"":`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}"/>`).join("")}</svg>
+  ${series.map((v,i)=>v===null?"":`<circle data-point="${i}" cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}"/>`).join("")}</svg>
   <div class="dates52">${series.map((v,i)=>`<button aria-label="12/${21+i} · ${fmtY(v)}">12/${21+i}</button>`).join("")}</div>`;
-  function read(i){host.querySelector(".read52").textContent="12/"+(21+i)+"　"+fmtY(series[i])+(k===0?" USDT":"")}
+  function read(i){
+    host.querySelectorAll("[data-point]").forEach(dot=>{
+      const chosen=Number(dot.dataset.point)===i;
+      dot.setAttribute("r",chosen?7:3);
+      dot.setAttribute("stroke",chosen?"#fff":"none");
+      dot.setAttribute("stroke-width","2");
+    });
+    host.querySelectorAll(".dates52 button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+    host.querySelector(".read52").textContent="12/"+(21+i)+"　"+fmtY(series[i])+(k===0?" USDT":"")}
   read(7);
   host.querySelectorAll("button").forEach((b,i)=>b.onfocus=b.onclick=()=>read(i));
   host.onpointermove=e=>read(Math.max(0,Math.min(7,Math.round(7*(e.clientX-host.getBoundingClientRect().left)/host.clientWidth))));
   host.onpointerleave=()=>read(7);
 }
-function gallery52(){
-  const i=Math.max(0,tier(level||1)),t=prizes.tiers[i];
-  return `<section class="preview52"><div class="trendHead"><h3>${t.name[0]}</h3>${btn("box"+i,"可獲獎品 ›","link")}</div>
-  <div class="prizes52">${t.items.map(([rank,,,price],j)=>btn("box"+i,`<span>${vipPictures(i,j).map(pic=>`<img src="${pic}" alt="">`).join("")}</span><small>${rank}</small><b>${price}</b>`)).join("")}</div><small>圖片僅供參考 · 金額為參考價值</small></section>`;
+function gallery52(i=level>70?-1:Math.max(0,tier(level||1))){
+  if(i===-1)return '<section class="preview52" data-series="-1"><div class="trendHead"><h3>VIP 71–75</h3><small>獎品待確認</small></div></section>';
+  const t=prizes.tiers[i];
+  return `<section class="preview52" data-series="${i}"><div class="trendHead"><h3>${t.name[0]} <small>VIP ${t.min}–${(prizes.tiers[i+1]?.min??71)-1}</small></h3>${btn("box"+i,"可獲獎品 ›","link")}</div>
+  <div class="prizes52">${t.items.map(([rank,,,price],j)=>btn("box"+i,`<span>${vipPictures(i,j).map(pic=>`<img src="${pic}" alt="">`).join("")}</span><small>${rank}</small><b>${price}</b><span class="model54">${nameHTML(t.items[j][2])}</span>`)).join("")}</div><small>圖片僅供參考 · 金額為參考價值</small></section>`;
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-line],[data-move]");
@@ -644,7 +653,7 @@ function traderPage(d, visitor=false) {
   ];
   $("main").innerHTML = `<div class="folio pass46">
  <section class="front46"><div class="arena shade${d.cover}"></div>${particles("snow", 20)}
- <div class="folioTop"><span>交易員身份</span>${tool}</div>
+ <div class="folioTop">${mine?'<a class="home54" href="#profile" aria-label="我的檔案"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></a>':""}<span>交易員身份</span>${tool}</div>
  <div class="pilot">${open ? `<div class="frameArt">${active === 6 ? `<span class="tokenRain" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<img src="token.svg" alt="" style="animation-delay:-${i * 0.43}s">`).join("")}</span>` : ""}${avatar(face)}<img class="wing" src="${crestFile(d.ownAccount ? frameChoice("portraitFrame") : unlockedTier(vip))}" alt=""><b>VIP ${vip}</b></div>` : icon("lock")}
  <h1 translate="no">${name}</h1>
  ${open ? `<div class="seasonIdentity"><span>XOXMAS</span><b>26 / 27</b>${visible("titles")?`<i></i>${collected.length}　已收藏稱號`:""}</div>` : ""}
@@ -808,6 +817,9 @@ function hall() {
   const inv = page === "invite",
     count = inv ? 2 : 10,
     firstPage = rankPage === 1;
+  const selfRank=inv?(points()?15:0):(!first&&demo.joined?18:0);
+  const rankSummary = selfRank && rankPage!==Math.ceil(selfRank/10) ?
+    `<div class="standing54"><span>我的排名 <b>#${selfRank}</b></span><span>${inv?points()+" 分":activityVolume()+" USDT"}</span><strong>${inv?invitePrize(selfRank).label:members[selfRank-1].amount+" USDT"}</strong></div>`:"";
   const seats = [2, 1, 3]
     .map((r) => {
       const t = members[r - 1],
@@ -836,10 +848,10 @@ function hall() {
     })
     .join("");
   return `<section class="ranking hall ${firstPage ? "podium" : "subpage"}" id="hall" aria-label="${pages[page]}榮譽榜">
- <div class="honorHead"><small>${inv ? "INVITATION SPRINT" : "VIP LEVEL-UP SPRINT"} · TOP ${count * 10}</small><h2>${inv ? "邀請榮譽榜" : "榮譽榜"}</h2></div>
+ <div class="stage54"><div class="honorHead"><small>${inv ? "INVITATION SPRINT" : "VIP LEVEL-UP SPRINT"} · TOP ${count * 10}</small><h2>${inv ? "邀請榮譽榜" : "榮譽榜"}</h2></div>
  ${firstPage ? `<div class="seats">${seats}</div>` : ""}
- <div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader"><span class="traderLabel53"><b>VIP</b>交易員</span><span class="titleLabel53">預計稱號</span></div><div role="columnheader">${inv ? "邀請積分" : "交易額 (USDT)"}</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
- <div class="asof">${inv ? "按積分排名 · 無固定 USDT 獎金　" : "升跌比較上期　"}示例 · 12/28 UTC</div><div class="pager"><button data-do="prev" ${firstPage ? "disabled" : ""}>上一頁</button><select aria-label="查看名次" id="jumpRank">${Array.from({ length: count }, (_, i) => `<option value="${i + 1}" ${i + 1 === rankPage ? "selected" : ""}>第 ${10 * i + 1}–${10 * i + 10} 名</option>`).join("")}</select><button data-do="next" ${rankPage === count ? "disabled" : ""}>下一頁</button></div></section>`;
+ </div><div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader"><span class="traderLabel53"><b>VIP</b>交易員</span><span class="titleLabel53">預計稱號</span></div><div role="columnheader">${inv ? "邀請積分" : "交易額 (USDT)"}</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
+ ${rankSummary}<div class="asof">${inv ? "按積分排名 · 無固定 USDT 獎金　" : "升跌比較上期　"}示例 · 12/28 UTC</div><div class="pager"><button data-do="prev" ${firstPage ? "disabled" : ""}>上一頁</button><select aria-label="查看名次" id="jumpRank">${Array.from({ length: count }, (_, i) => `<option value="${i + 1}" ${i + 1 === rankPage ? "selected" : ""}>第 ${10 * i + 1}–${10 * i + 10} 名</option>`).join("")}</select><button data-do="next" ${rankPage === count ? "disabled" : ""}>下一頁</button></div></section>`;
 }
 function turnRank(n) {
   rankPage = Math.max(1, Math.min(page === "invite" ? 2 : 10, n));
@@ -1163,6 +1175,28 @@ function render() {
   }
   if (page==="vip" && demo.auth && matchMedia("(min-width:960px)").matches){
     const rail=$(".steps"), current=rail.querySelector(".current");
+    let timer;
+    const updateTier=(row)=>{
+      const i=row?.matches(".pending50")?-1:Number(row?.querySelector(".prize")?.dataset.do?.slice(3));
+      if(!Number.isInteger(i)||!rail.isConnected)return;
+      const old=$(".preview52");
+      if(old && i!==Number(old.dataset.series))old.outerHTML=gallery52(i);
+      rail.querySelector(".picked54")?.classList.remove("picked54");
+      row.classList.add("picked54");
+    };
+    const centerTier=()=>{
+      const x=rail.getBoundingClientRect().left+rail.clientWidth/2;
+      const row=[...rail.children].find(el=>{
+        const r=el.getBoundingClientRect();return r.left-6<=x&&r.right+6>x;
+      });
+      updateTier(row);
+    };
+    rail.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(centerTier,125)},{passive:true});
+    rail.addEventListener("focusin",e=>updateTier(e.target.closest(".step")));
+    rail.addEventListener("pointerover",e=>{
+      if(e.pointerType==="mouse" && e.target.closest(".prize,.pending50"))updateTier(e.target.closest(".step"));
+    });
+    updateTier(current||rail.firstElementChild);
     if(current)rail.scrollLeft=current.offsetLeft-rail.firstElementChild.offsetLeft-2*(current.offsetWidth+12);
   } else if (page === "vip" && demo.auth)
     $(".steps").scrollTop =

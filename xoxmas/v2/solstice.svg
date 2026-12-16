@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 320" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071323"/><stop offset=".63" stop-color="#112c4a"/><stop offset="1" stop-color="#0b1729"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#488de0" stop-opacity=".27"/><stop offset="1" stop-color="#287dee" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal"><stop stop-color="#ab7e43"/><stop offset=".44" stop-color="#feeac1"/><stop offset="1" stop-color="#966c3c"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#fffce7"/><stop offset=".12" stop-color="#fff1bd" stop-opacity=".86"/><stop offset=".33" stop-color="#ffbc40" stop-opacity=".32"/><stop offset="1" stop-color="#ffd587" stop-opacity="0"/></radialGradient>
+  <g id="lamp"><circle r="14" fill="url(#light)"/><circle r="2.8" fill="#fff2c8"/></g>
+  <g id="star"><circle r="35" fill="url(#light)" opacity=".5"/><path d="M0-20L4-5 15 0 4 4 0 20-4 4-15 0-4-5Z" fill="url(#metal)"/><path d="M0-18L0 0-14 0-4-5ZM0 18V0H14L4 4Z" fill="#ffefc5"/></g>
+  <g id="side">
+   <path d="M-5 118Q157 53 278-8M62 89V147M157 48V67M221 20V42" stroke="url(#metal)" fill="none"/>
+   <use xlink:href="#star" x="62" y="147"/><use xlink:href="#lamp" x="157" y="67"/><use xlink:href="#lamp" x="221" y="42"/>
+   <path d="M-20 24 Q199 114 408 -15" stroke="#edc377" stroke-width=".9" opacity=".7" fill="none"/>
+   <use xlink:href="#lamp" x="23" y="40"/><use xlink:href="#lamp" x="80" y="54"/><use xlink:href="#lamp" x="145" y="60"/><use xlink:href="#lamp" x="206" y="57"/><use xlink:href="#lamp" x="266" y="44"/><use xlink:href="#lamp" x="323" y="28"/><use xlink:href="#lamp" x="372" y="6"/>
+   <path d="M0 254Q144 194 371 231T601 270" fill="none" stroke="#a8cfff" opacity=".16"/>
+  </g>
+  <pattern id="stars" width="173" height="119" patternUnits="userSpaceOnUse"><g fill="#d7f2ff"><circle cx="80" cy="28" r="1.5"/><circle cx="15" cy="65" r="1"/><circle cx="109" cy="114" r="1"/><circle cx="158" cy="15" r="1"/><path d="M127 53l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z"/></g></pattern>
+ </defs>
+ <rect width="1200" height="320" fill="url(#sky)"/><ellipse cx="600" cy="222" rx="512" ry="286" fill="url(#haze)"/>
+ <rect width="1200" height="306" fill="url(#stars)" opacity=".34"/>
+ <use xlink:href="#side"/><use xlink:href="#side" transform="translate(1200 0) scale(-1 1)"/>
+ <g stroke="url(#metal)" fill="none"><path d="M435 34H492M708 34H765"/><path d="M4 315H1196" opacity=".35"/></g>
+</svg>

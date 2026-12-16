@@ -46,7 +46,7 @@ function shareCard(
             : "分享戰績",
       `<div class="sharePanel">
  <div class="deck"><button aria-label="上一張">‹</button><canvas id="card" width="1080" height="1080" aria-label="分享卡"></canvas><button aria-label="下一張">›</button></div>
- <div class="dots"></div><div class="checks">${labels.map((x, i) => `<label ${prize && i >= 3 && i < 6 ? "hidden" : ""}><input type="checkbox" ${permitted(i)?"":"disabled"} ${checked(i) ? "checked" : ""}>${x}</label>`).join("")}</div>
+ <div class="dots" aria-live="polite"></div><div class="checks">${labels.map((x, i) => `<label ${prize && i >= 3 && i < 6 ? "hidden" : ""}><input type="checkbox" ${permitted(i)?"":"disabled"} ${checked(i) ? "checked" : ""}>${x}</label>`).join("")}</div>
  <div class="actions">${["複製圖片", "保存圖片", "複製連結", "其他分享"].map((s, i) => `<button disabled>${i===2 || i===3 ? actionArt(i===2?"link":"share") : `<svg viewBox="0 0 24 24"><path d="${["M8 8h12v13H8zM4 16V3h12", "M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4", "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2", "M5 12h1m5 0h1m5 0h1"][i]}"/></svg>`}${s}</button>`).join("")}</div>
  <small id="notice" role="note">${identity?"未公開的戰績與稱號不會出現在檔案卡":("左右滑動換款 · "+(unlock ? unlock + " 解鎖" : "已解鎖鉑金框"))}</small>${prize ? btn("vault", "返回獎品倉庫", "link wide") : ""}</div>`,
     );
@@ -462,10 +462,16 @@ function shareCard(
       boxes[6].disabled = !personal;
       boxes[6].parentElement.style.opacity = personal ? 1 : 0.45;
     }
-    $(".dots").textContent =
-      themes[index] +
-      "   " +
-      themes.map((_, i) => (index === i ? "●" : "○")).join(" ");
+    const selector=canvas.closest(".sharePanel").querySelector(".dots");
+    if(!selector.childElementCount){
+      themes.forEach((name,i)=>{
+        const b=document.createElement("button");
+        b.textContent=name;
+        b.onclick=()=>{index=i;draw()};
+        selector.append(b);
+      });
+    }
+    [...selector.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
   }
   const change = (d) => {
     index = (index + d + themes.length) % themes.length;
@@ -482,6 +488,12 @@ function shareCard(
       });
     return;
   }
+  canvas.tabIndex=0;
+  canvas.onkeydown=e=>{
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+      e.preventDefault();change(e.key==="ArrowRight"?1:-1);
+    }
+  };
   $(".deck button").onclick = () => change(-1);
   $(".deck button:last-child").onclick = () => change(1);
   canvas.onpointerdown = (e) => {
@@ -496,7 +508,7 @@ function shareCard(
     .then(() => {
       loaded = true;
       draw();
-      actions.forEach((b) => (b.disabled = false));
+      if(canvas.isConnected)actions.forEach((b) => (b.disabled = false));
     })
     .catch(() => (notice.textContent = "圖片未能載入，請重試"));
   const blob = () => new Promise((res) => canvas.toBlob(res, "image/png"));

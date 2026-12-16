@@ -61,6 +61,22 @@
   @media(max-width:1130px){.line{gap:12px;font-size:13px}.line .cta{padding:0 12px}.fest img{width:86px}.line .account:after{display:none}}
   @media(max-width:959px){.line .desk{display:none}.line{font-size:13px;gap:10px;padding:0 12px}.home img{width:48px}.fest img{width:85px}.fest i{display:none}.line .small{min-width:20px}.drop.feature:not(:empty){grid-template-columns:1fr 1fr;gap:2px}.scene{padding:12px}.scene strong{font-size:18px}.scene img{width:96px}.actions button{padding:10px 6px}.drop{padding:6px}}
   @media(max-width:365px){.line{gap:7px;padding:0 8px}.fest img{width:70px}.home img{width:44px}.line .bell{display:none}}
+  .line .fest{padding:0 7px;gap:10px}
+  .line .fest:before{inset:0 -4px;background:linear-gradient(#07327715,#1154b25c);border-bottom:2px solid #75b4ff}
+  .line .fest em{color:#ffe6ae;position:relative;font:750 10px Manrope,Arial;letter-spacing:.08em}
+  .line .fest img{filter:drop-shadow(0 2px 8px #5582d740)}
+  .drop.feature .scene{background:linear-gradient(90deg,#021536f5 0%,#021536af 57%,#06132e25),url(fast-tree.webp) right 95%/43% auto no-repeat,url(station.png) center/cover}
+  .drop.feature .scene strong{max-width:78%;overflow-wrap:anywhere}
+  .actions small{font-variant-numeric:tabular-nums;color:#d3e4ff}
+  @media(max-width:1240px){.line .fest em{display:none}.line .fest{padding:0}}
+  @media(max-width:959px){.line .fest{margin-inline:0}.line .account{gap:0}}
+  @media(max-width:410px){.line .bell{display:none}.line{padding-inline:8px;gap:8px}}
+  @media(prefers-reduced-motion:no-preference){
+    .line .fest i{animation:lamp54 2.4s ease-in-out infinite alternate}
+    .drop:not(:empty){animation:open54 .16s ease-out}
+    @keyframes open54{from{opacity:0;translate:0 -5px}}
+    @keyframes lamp54{to{box-shadow:0 0 0 4px #36e6aa25,0 0 12px #37fbae}}
+  }
   `;
   function close(){
     clearTimeout(timer);
@@ -74,7 +90,7 @@
     root.innerHTML=`<style>${css}</style><div class="line" role="navigation" aria-label="XOX">
       <a class="home" href="index.html#home"><img src="xox.png" alt="XOX"></a>
       ${["trade","markets","earn","portfolio"].map(k=>button(k,l[k],"desk section")).join("")}
-      ${button("events",brand+(live?"<i></i>":""),"fest",l.events+" XOXMAS")}
+      ${button("events",brand+(live?"<i></i><em>LIVE</em>":"<em>"+l.events+"</em>"),"fest",l.events+" XOXMAS")}
       ${button("more",l.more,"desk section")}<span class="spacer"></span>
       ${button("deposit",l.deposit,"desk cta")}
       ${auth?button("vault",icon("vault")+(n?"<b>"+n+"</b>":""),"small",l.vault)+button("bell",icon("bell"),"small bell",l.bell)+button("account",'<span class="face">'+avatar()+'<img src="'+crestFile(frameChoice("portraitFrame"))+'" alt=""></span><span class="desk">VIP '+level+'</span>',"account",l.account):button("join",t("參加","Join"),"small")}
