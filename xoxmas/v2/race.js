@@ -441,14 +441,30 @@ function line52(k){
   const curve=series.map((v,i)=>v===null?"":(i===firstIndex?"M":"L")+x(i)+" "+y(v)).join("");
   document.querySelectorAll(".series52 button").forEach((el,j)=>el.setAttribute("aria-pressed",k===j));
   host.style.setProperty("--chart",color);
-  host.innerHTML=`<div class="read52"></div><svg viewBox="0 0 690 202" preserveAspectRatio="none" aria-hidden="true">
+  host.innerHTML=`<div class="chartHead56"><div class="read52"></div><div class="change56"></div></div>
+  <div class="chartBody56"><div class="axis56">${(k===2?[1,25,50,75,100]:[4,3,2,1,0].map(j=>j*scale/4)).map(v=>`<span>${k===0&&v?v/1000+"k":fmtY(v)}</span>`).join("")}</div><svg viewBox="0 0 690 202" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="fill52" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${color}" stop-opacity=".32"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
   ${[12,56,101,146,190].map(v=>`<path d="M9 ${v}H681" stroke="currentColor" opacity=".12"/>`).join("")}
   <path d="${curve} V190 H${x(firstIndex)} Z" fill="url(#fill52)"/>
-  <path d="${curve}" stroke="${color}" stroke-width="3" fill="none" stroke-linejoin="round"/>
-  ${series.map((v,i)=>v===null?"":`<circle data-point="${i}" cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}"/>`).join("")}</svg>
+  <path d="${curve}" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round"/>
+  <path class="guide56" stroke="${color}" stroke-opacity=".65" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+  ${series.map((v,i)=>v===null?"":`<circle data-point="${i}" cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}"/>`).join("")}</svg></div>
   <div class="dates52">${series.map((v,i)=>`<button aria-label="12/${21+i} · ${fmtY(v)}">12/${21+i}</button>`).join("")}</div>`;
+  let selected=7, shown=-1;
   function read(i){
+    if(i===shown)return;
+    shown=i;
+    const diff=i<=firstIndex?null:k===2?series[i-1]-series[i]:series[i]-series[i-1];
+    const change=host.querySelector(".change56");
+    change.textContent="";
+    if(diff!==null){
+      const label=document.createElement("span"), delta=document.createElement("b");
+      label.textContent="較前一日";
+      delta.textContent=(diff>0?"+":"")+(k===1?diff.toFixed(2)+" pp":fmt(diff)+(k===0?" USDT":""));
+      delta.dataset.direction=diff<0?"down":"up";
+      change.append(label,delta);
+    }
+    host.querySelector(".guide56").setAttribute("d",`M${x(i)} 12V190`);
     host.querySelectorAll("[data-point]").forEach(dot=>{
       const chosen=Number(dot.dataset.point)===i;
       dot.setAttribute("r",chosen?7:3);
@@ -458,9 +474,21 @@ function line52(k){
     host.querySelectorAll(".dates52 button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
     host.querySelector(".read52").textContent="12/"+(21+i)+"　"+fmtY(series[i])+(k===0?" USDT":"")}
   read(7);
-  host.querySelectorAll("button").forEach((b,i)=>b.onfocus=b.onclick=()=>read(i));
-  host.onpointermove=e=>read(Math.max(0,Math.min(7,Math.round(7*(e.clientX-host.getBoundingClientRect().left)/host.clientWidth))));
-  host.onpointerleave=()=>read(7);
+  host.querySelectorAll("button").forEach((b,i)=>{
+    b.onfocus=b.onclick=()=>read(selected=i);
+    b.onkeydown=e=>{
+      if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+      e.preventDefault();
+      const j=e.key==="Home"?0:e.key==="End"?7:Math.max(0,Math.min(7,i+(e.key==="ArrowLeft"?-1:1)));
+      host.querySelectorAll("button")[j].focus();
+    };
+  });
+  const plot=host.querySelector("svg");
+  plot.onpointermove=e=>{
+    const rect=plot.getBoundingClientRect();
+    if(rect.width)read(Math.max(0,Math.min(7,Math.round(((e.clientX-rect.left)*690/rect.width-9)/96))));
+  };
+  plot.onpointerleave=()=>read(selected);
 }
 function gallery52(i=level>70?-1:Math.max(0,tier(level||1))){
   if(i===-1)return '<section class="preview52" data-series="-1"><div class="trendHead"><h3>VIP 71–75</h3><small>獎品待確認</small></div></section>';
@@ -556,8 +584,8 @@ function locate(inv, uid) {
     (r) => participantId(inv, r) === uid,
   );
 }
-function rankLink(r, label) {
-  return `<button class="rankLink" title="${label}" data-member="${r}" data-uid="${participantId(page === "invite", r)}">${label}</button>`;
+function rankLink(r, label, self=false) {
+  return `<button class="rankLink" translate="no" title="${label}" data-member="${r}" data-uid="${participantId(page === "invite", r)}">${self?'<span class="self56"></span>':""}${label}</button>`;
 }
 function playerRoute() {
   const m = location.hash.match(
@@ -842,7 +870,7 @@ function hall() {
         gift = invitePrize(r),
         title = awardsFor(inv, r)[0];
       return `<div role="row" class="contestRow ${mine ? "isSelf" : ""}">
- <div role="cell">${r}${drift(r)}</div><div role="cell" class="who"><span><b>VIP ${mine ? level : t.vip}</b> ${rankLink(r, (mine ? "我 · " : "") + name)}</span><small class="rankRibbon">${chip(title)}</small></div>
+ <div role="cell">${r}${drift(r)}</div><div role="cell" class="who"><span><b>VIP ${mine ? level : t.vip}</b> ${rankLink(r, name, mine)}</span><small class="rankRibbon">${chip(title)}</small></div>
  <div role="cell" class="metric53">${inv ? (mine ? points() : scores[r - 1]) : volume}</div>
  <div role="cell" class="est">${inv ? `<button class="peek" data-preview="${gift.index}">${gift.label}</button><small>佣金 ${gift.rate}</small>` : t.amount}</div></div>`;
     })
@@ -851,8 +879,15 @@ function hall() {
  <div class="stage54"><div class="honorHead"><small>${inv ? "INVITATION SPRINT" : "VIP LEVEL-UP SPRINT"} · TOP ${count * 10}</small><h2>${inv ? "邀請榮譽榜" : "榮譽榜"}</h2></div>
  ${firstPage ? `<div class="seats">${seats}</div>` : ""}
  </div><div class="standings" role="table" aria-label="預計獎勵"><div class="contestRow labels" role="row"><div role="columnheader">名次</div><div role="columnheader"><span class="traderLabel53"><b>VIP</b>交易員</span><span class="titleLabel53">預計稱號</span></div><div role="columnheader">${inv ? "邀請積分" : "交易額 (USDT)"}</div><div role="columnheader">${inv ? "預計獎勵" : "預計 USDT"}</div></div>${rows}</div>
- ${rankSummary}<div class="asof">${inv ? "按積分排名 · 無固定 USDT 獎金　" : "升跌比較上期　"}示例 · 12/28 UTC</div><div class="pager"><button data-do="prev" ${firstPage ? "disabled" : ""}>上一頁</button><select aria-label="查看名次" id="jumpRank">${Array.from({ length: count }, (_, i) => `<option value="${i + 1}" ${i + 1 === rankPage ? "selected" : ""}>第 ${10 * i + 1}–${10 * i + 10} 名</option>`).join("")}</select><button data-do="next" ${rankPage === count ? "disabled" : ""}>下一頁</button></div></section>`;
+ ${rankSummary}<div class="asof">${inv ? "按積分排名 · 無固定 USDT 獎金　" : "升跌比較上期　"}示例 · 12/28 UTC</div><div class="pager"><button data-do="prev" ${firstPage ? "disabled" : ""}>上一頁</button><div class="pages56">${Array.from({length:count},(_,i)=>`<button type="button" data-rank-page="${i+1}" ${i+1===rankPage?'aria-current="page"':""}>${i+1}</button>`).join("")}</div><select aria-label="查看名次" id="jumpRank">${Array.from({ length: count }, (_, i) => `<option value="${i + 1}" ${i + 1 === rankPage ? "selected" : ""}>第 ${10 * i + 1}–${10 * i + 10} 名</option>`).join("")}</select><button data-do="next" ${rankPage === count ? "disabled" : ""}>下一頁</button></div></section>`;
 }
+document.addEventListener("click",e=>{
+  const choice=e.target.closest("[data-rank-page]");
+  if(!choice)return;
+  const n=Number(choice.dataset.rankPage);
+  if(n!==rankPage)turnRank(n);
+  document.querySelector(".pages56 [aria-current]")?.focus({preventScroll:true});
+});
 function turnRank(n) {
   rankPage = Math.max(1, Math.min(page === "invite" ? 2 : 10, n));
   $("#hall").outerHTML = hall();
@@ -1184,20 +1219,48 @@ function render() {
       rail.querySelector(".picked54")?.classList.remove("picked54");
       row.classList.add("picked54");
     };
+    const edges=()=>{
+      if(!rail.isConnected)return;
+      $(".arrows52 [data-move='-1']").disabled=rail.scrollLeft<=1;
+      $(".arrows52 [data-move='1']").disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-1;
+    };
     const centerTier=()=>{
+      if(!rail.isConnected)return;
+      const active=document.activeElement?.closest(".step");
+      if(active&&rail.contains(active)){
+        const a=active.getBoundingClientRect(), bounds=rail.getBoundingClientRect();
+        if(a.left>=bounds.left&&a.right<=bounds.right)return updateTier(active);
+      }
       const x=rail.getBoundingClientRect().left+rail.clientWidth/2;
       const row=[...rail.children].find(el=>{
         const r=el.getBoundingClientRect();return r.left-6<=x&&r.right+6>x;
       });
       updateTier(row);
     };
-    rail.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(centerTier,125)},{passive:true});
+    rail.addEventListener("scroll",()=>{edges();clearTimeout(timer);timer=setTimeout(centerTier,125)},{passive:true});
     rail.addEventListener("focusin",e=>updateTier(e.target.closest(".step")));
     rail.addEventListener("pointerover",e=>{
       if(e.pointerType==="mouse" && e.target.closest(".prize,.pending50"))updateTier(e.target.closest(".step"));
     });
+    rail.addEventListener("keydown",e=>{
+      if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)||e.altKey||e.metaKey)return;
+      const currentRow=e.target.closest(".step")||rail.querySelector(".picked54")||rail.firstElementChild;
+      const next=e.key==="Home"?rail.firstElementChild:e.key==="End"?rail.lastElementChild:
+        e.key==="ArrowLeft"?currentRow.previousElementSibling:currentRow.nextElementSibling;
+      e.preventDefault();
+      if(!next)return;
+      (next.querySelector(".prize")||next).focus({preventScroll:true});
+      next.scrollIntoView({inline:"nearest",block:"nearest"});
+    });
     updateTier(current||rail.firstElementChild);
-    if(current)rail.scrollLeft=current.offsetLeft-rail.firstElementChild.offsetLeft-2*(current.offsetWidth+12);
+    if(current)rail.scrollLeft=current.offsetLeft-rail.firstElementChild.offsetLeft-(rail.clientWidth-current.offsetWidth)/2;
+    edges();
+    const observer=new ResizeObserver(edges);
+    observer.observe(rail);
+    const watcher=new MutationObserver(()=>{
+      if(!rail.isConnected){observer.disconnect();watcher.disconnect();clearTimeout(timer)}
+    });
+    watcher.observe($("main"),{childList:true});
   } else if (page === "vip" && demo.auth)
     $(".steps").scrollTop =
       $(".step").offsetHeight *

@@ -59,6 +59,15 @@
   .scene span{font-size:12px;color:#c8daff}.scene .enter{margin-top:6px;padding:8px 14px;border-radius:8px;background:#086bfd;color:white}
   .actions{align-self:center;min-width:0}.actions progress{width:90%;margin:0 5%;height:7px;accent-color:#408fff}
   @media(max-width:1130px){.line{gap:12px;font-size:13px}.line .cta{padding:0 12px}.fest img{width:86px}.line .account:after{display:none}}
+  @media(min-width:960px) and (max-width:1199px){
+    .line{gap:clamp(8px,1vw,12px);padding:0 14px;font-size:14px}
+    .line .account .desk,.line .account:after{display:none}
+    .line .home img{width:59px}
+    .line .cta{padding-inline:11px}
+    .line .fest img{width:86px}
+    .line .section{gap:3px}
+    .line .section:after{display:none}
+  }
   @media(max-width:959px){.line .desk{display:none}.line{font-size:13px;gap:10px;padding:0 12px}.home img{width:48px}.fest img{width:85px}.fest i{display:none}.line .small{min-width:20px}.drop.feature:not(:empty){grid-template-columns:1fr 1fr;gap:2px}.scene{padding:12px}.scene strong{font-size:18px}.scene img{width:96px}.actions button{padding:10px 6px}.drop{padding:6px}}
   @media(max-width:365px){.line{gap:7px;padding:0 8px}.fest img{width:70px}.home img{width:44px}.line .bell{display:none}}
   .line .fest{padding:0 7px;gap:10px}

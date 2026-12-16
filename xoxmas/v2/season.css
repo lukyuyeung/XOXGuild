@@ -82,3 +82,158 @@ body :focus-visible{outline:2px solid #649fff;outline-offset:2px}
  .urlLine input{min-width:0;text-overflow:ellipsis}
 }
 @media(prefers-reduced-motion:reduce){.orbit54 img{animation:none}.preview52 .prizes52 button:hover img{transform:none}}
+
+/* Desktop terminal: respond to the usable width of each panel. */
+#hall .pager .pages56{display:none}
+@media(min-width:960px){
+ html body.signed[data-page]:has(#player) nav:not([hidden]){
+  position:sticky;top:var(--bridge-h);z-index:24;gap:clamp(12px,1.65vw,34px);
+  box-shadow:0 6px 18px #02081508
+ }
+ html body.signed[data-page]:has(#player) nav a{font-size:clamp(15px,.9vw,18px)!important}
+ html body.signed[data-page]:has(#player) nav a[aria-current]:after{height:2px;inset-inline:14px}
+ .sampleTag53{border-left:1px solid var(--line);padding-left:18px;letter-spacing:.02em}
+ html body.signed[data-page] #player .passport .identity{padding-right:0;flex-wrap:nowrap}
+ html body.signed[data-page] #player .passport .identity>div{flex:1}
+ html body.signed[data-page] #player .passport .rates{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:10px}
+ html body.signed[data-page] #player .passport .rates span{display:flex;justify-content:end;gap:4px;flex-wrap:wrap;line-height:1.45}
+ html body.signed[data-page] main .grid .contest{padding:var(--pad52);align-self:stretch;justify-content:center;gap:clamp(16px,2.3vh,30px)}
+ html body.signed[data-page] main .grid .contest .numbers{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+ html body.signed[data-page] main .grid .contest .numbers small{display:block;margin-bottom:7px;line-height:1.4}
+ html body.signed[data-page] main .grid .contest .numbers strong{white-space:normal;line-height:1.28}
+ html body.signed[data-page] main .grid .contest .qualify{grid-template-columns:1fr;gap:0;border-block:1px solid var(--line)}
+ html body.signed[data-page] main .grid .contest .qualify>div{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;
+  padding:12px 0;background:none;border-radius:0;min-height:46px
+ }
+ html body.signed[data-page] main .grid .contest .qualify>div+div{border-top:1px solid var(--line)}
+ html body.signed[data-page] main .grid .contest .qualify>div :is(b,span){display:flex;align-items:center;gap:9px;font-size:clamp(14px,.85vw,17px);margin:0;line-height:1.45}
+ html body.signed[data-page] main .grid .contest .qualify>div b{margin-left:auto}
+ .contest .chase,.contest .referralHead{flex-wrap:wrap;gap:8px}
+ html body.signed[data-page] main .grid .referrals .urlLine{display:flex;gap:8px}
+ .referrals .urlLine input{flex:1;min-width:0;text-overflow:ellipsis}
+ .referrals .urlLine button{flex:none}
+ html body.signed[data-page] main .grid .referrals .refStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;align-items:start}
+ .referrals .refStats>:not(.exchange){min-width:0;white-space:normal;text-align:center;line-height:1.5}
+ html body.signed[data-page] main .grid .referrals .refStats .exchange{grid-column:1/-1;display:flex;flex-flow:row wrap;align-items:center;gap:16px;justify-content:space-between}
+ .refStats .exchange [data-do=shop]{min-height:40px;flex:1}
+ .refStats .exchange [data-do=history]{font-size:14px}
+ html body.signed[data-page] main.wrap .grid #hall{scroll-margin-top:126px}
+ html body.signed[data-page] main.wrap .grid #hall .stage54 .honorHead{margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+ html body.signed[data-page] main.wrap .grid #hall .stage54 .honorHead h2{margin:0;line-height:1.24;font-size:clamp(23px,2.2cqw,32px)}
+ html body.signed[data-page] main.wrap .grid #hall .stage54 .honorHead small{line-height:1.3}
+ html body.signed[data-page] main.wrap .grid #hall .stage54 .seats{margin-top:26px}
+ html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat{min-width:0;row-gap:5px}
+ html body.signed[data-page] #hall .stage54 .seats .seat .plinth .podReward .peek{white-space:normal;overflow-wrap:anywhere;line-height:1.4;text-align:center}
+ html body.signed[data-page] #hall .stage54 .seats .seat .plinth .podReward{flex-wrap:wrap;align-items:baseline}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow{
+  grid-template-columns:8% minmax(0,1fr) 20% 25%;padding-inline:1cqw;font-size:clamp(14px,1.25cqw,17px)
+ }
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow.labels>div{
+  white-space:normal;line-height:1.4;font-size:14px;font-weight:600!important
+ }
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .rankLink{max-width:100%;padding-block:4px}
+ #hall .rankLink:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+ html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .est{white-space:normal;line-height:1.4}
+ #hall .contestRow.isSelf{background:linear-gradient(95deg,#1674ff2b,#1674ff10);box-shadow:inset 3px 0 #338aff}
+ html body.signed[data-page] main.wrap .grid #hall .pager{align-items:center;flex-wrap:wrap;margin-top:6px}
+ html body.signed[data-page] main.wrap .grid #hall .pager>button{width:auto;flex:0 0 auto;padding-inline:18px;min-height:40px;font-size:14px}
+ html body.signed[data-page] main.wrap .grid #hall .asof{line-height:1.45}
+ .history52{container:history / inline-size}
+ .history52 .chartHead56{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+ .history52 .read52{margin:0;font-size:clamp(16px,3cqw,22px);line-height:1.4}
+ .history52 .change56{color:var(--muted);font-size:13px;display:flex;gap:7px;min-height:20px}
+ .change56 b[data-direction=up]{color:#0e966e}
+ .change56 b[data-direction=down]{color:#cf424f}
+ html[data-mode=dark] .change56 b[data-direction=up]{color:#54dbaf}
+ html[data-mode=dark] .change56 b[data-direction=down]{color:#ff868e}
+ .chartBody56{display:grid;grid-template-columns:48px minmax(0,1fr);margin-top:8px}
+ .chartBody56 svg{width:100%;cursor:crosshair;overflow:visible}
+ .chartBody56 .axis56{display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding-block:calc(clamp(138px,17vh,235px)*.059 - 7px);color:var(--muted);font-size:12px;line-height:14px}
+ .plot52 .dates52{margin-left:36px;gap:0}
+ .plot52 .dates52 button{font-size:12px;min-height:32px;white-space:nowrap;padding:4px 1px}
+ .history52 .series52 button{font-size:14px;line-height:1.45;padding:7px 10px}
+ .history52 .series52{flex-wrap:wrap}
+ .show52 .trendHead{flex-wrap:wrap}
+ html body.signed[data-page=vip] main.wrap .grid .ladder{grid-row:3/6;justify-content:flex-start}
+ .ladder .preview52{container:rewards / inline-size}
+ .preview52 .prizes52 button b{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+ .preview52 .prizes52 button{grid-template-rows:auto auto auto auto;align-items:start}
+ .preview52 .prizes52 button span.model54{min-height:2.9em}
+}
+@media(min-width:960px){
+ @container board (min-width:780px){
+  html body.signed[data-page] main.wrap .grid #hall .pager .pages56{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+  html body.signed[data-page] main.wrap .grid #hall .pager #jumpRank{display:none}
+  html body.signed[data-page] main.wrap .grid #hall .pager .pages56 button{display:grid;place-items:center;width:38px;height:38px;min-width:0;min-height:0;padding:0;background:transparent;border:1px solid transparent;color:var(--muted);font-size:14px;border-radius:10px}
+  html body.signed[data-page] main.wrap .grid #hall .pager .pages56 button:is(:hover,[aria-current]){background:#307dff1c;border-color:#307dff4d;color:var(--blue)}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .who,html body.signed[data-page] main.wrap .grid #hall .standings .contestRow.labels>div:nth-child(2){
+   display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,14cqw,175px);gap:8px;align-items:center;padding-inline:6px
+  }
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .who>span,html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .traderLabel53{display:grid;grid-template-columns:clamp(62px,6.2cqw,92px) minmax(0,1fr);gap:0;text-align:left;padding-left:0;align-items:center}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .traderLabel53 b{display:block}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .titleLabel53{display:block;text-align:center}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .who .rankRibbon{display:flex;justify-content:center;margin:0}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow:not(.labels){min-height:clamp(50px,5.1vh,62px);padding-block:6px}
+ }
+ @container board (max-width:779.99px){
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow{grid-template-columns:10% 38% 23% 29%}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow:not(.labels){min-height:64px}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .who>span{gap:8px}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .who>span>b{font-size:13px}
+  html body.signed[data-page] main.wrap .grid #hall .standings .contestRow .who .rankRibbon .engraved{font-size:13px;height:25px}
+ }
+ @container board (min-width:910px) and (max-width:1099px){
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat .plinth{grid-template-columns:100%;grid-template-rows:auto auto;gap:4px;padding:10px 4px 5px}
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat .plinth .podTitle{min-height:42px;border:0}
+ }
+ @container board (min-width:1100px){
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:18px;align-items:center;text-align:left}
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat .halo{grid-column:1;grid-row:1/3;margin:0 0 4px 1.7cqw}
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat :is(.podName,.podLevel){grid-column:2;justify-self:start;text-align:left}
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat .podName{align-self:end}
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat .podName .rankLink{margin:0}
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat .podLevel{align-self:start;flex-wrap:wrap;row-gap:3px}
+  html body.signed[data-page] main.wrap .grid #hall .stage54 .seats .seat .plinth{grid-column:1/-1;grid-row:3}
+ }
+ @container rewards (max-width:680px){
+  .preview52 .prizes52{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .preview52 .prizes52 button{grid-column:span 2}
+  .preview52 .prizes52 button:nth-child(n+4){grid-column:span 3}
+ }
+ @container history (max-width:385px){
+  .plot52 .dates52{margin-left:0}
+  .plot52 .dates52 button{font-size:12px}
+ }
+}
+.self56:before{content:"我 · "}
+html:lang(en) .self56:before{content:"Me · "}
+@media(min-width:960px){
+ html body.signed[data-page=trader] main.wrap .folio.pass46:not(:has(.back46)){
+  grid-template-columns:minmax(0,1fr);width:min(100%,640px);margin-inline:auto;min-height:clamp(440px,64dvh,690px)
+ }
+ html body.signed[data-page=trader] main.wrap .pass46 .front46 .folioTop{gap:10px;flex-wrap:wrap;padding:5px}
+ html body.signed[data-page=trader] main.wrap .pass46 .front46 .folioTop a.home54{padding:0}
+ html body.signed[data-page=trader] main.wrap .pass46 .front46 h1{overflow-wrap:anywhere;line-height:1.25}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46{min-width:0;gap:clamp(22px,3.5vh,38px);justify-content:center}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .figures46:not(:empty){padding:20px 0}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .figures46>div{gap:8px}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .ranks46{padding-block:16px}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .caseHead{margin-bottom:14px}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .trophies.gallery44{border:none;box-shadow:none;border-radius:10px}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .gallery44 .rack44{--shelf:clamp(100px,11vh,130px)}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .gallery44 .displayPiece .engraved{width:min(90%,190px);font-size:clamp(13px,1vw,17px)}
+ html body.signed[data-page=trader] main.wrap .pass46 .back46 .gallery44 .displayPiece[aria-pressed=true]:after{left:50%;transform:translateX(-50%);width:min(70%,150px);bottom:13%}
+}
+@media(min-width:960px){
+ html body.signed[data-page] main.wrap .grid button.festive{container-type:inline-size;isolation:isolate;height:auto;margin:0}
+ html body.signed[data-page] main.wrap .grid button.festive :is(.pine,.present){object-fit:contain;object-position:bottom right;top:auto}
+ html body.signed[data-page] main.wrap .grid button.festive .pine{right:-2%;bottom:0;width:36%;max-height:100%}
+ html body.signed[data-page] main.wrap .grid button.festive .present{right:19%;bottom:4%;width:15%;max-height:38%}
+ html body.signed[data-page] main.wrap .grid button.festive>span:not(.snow){max-width:69%;white-space:normal;line-height:1.48;text-wrap:pretty}
+ html body.signed[data-page] main.wrap .grid button.festive strong{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;max-width:72%;font-size:clamp(25px,8.3cqw,44px);line-height:1.25;margin-block:9px}
+ html body.signed[data-page] main.wrap .grid .contest{margin:0}
+ .ladder .arrows52 button:disabled{opacity:.4;cursor:default}
+ html body .ladder .arrows52 button:not(:disabled):hover{background:#ffffff32;border-color:#ffffffa0}
+ .ladder .steps .step:focus-within{outline:2px solid #549fff;outline-offset:2px}
+}
