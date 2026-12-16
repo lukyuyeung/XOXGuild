@@ -50,8 +50,10 @@ const rewardState = (() => {
     const { pending, receipts = [] } = read();
     if (pending && (origin === "preview" || pending.origin !== "preview"))
       return pending;
+    const now=Date.now();
     const prize = {
-      id: Date.now().toString(36),
+      id: now.toString(36)+"-"+crypto.getRandomValues(new Uint32Array(1))[0].toString(36),
+      date: stamp(now),
       amount,
       origin,
       owner,
@@ -72,7 +74,7 @@ const rewardState = (() => {
     const state = read();
     if (state.pending?.id === prize.id) {
       save({
-        receipts: [prize, ...state.receipts.filter((r) => r.id !== prize.id)],
+        receipts: state.receipts.some(r=>r.id===prize.id) ? state.receipts : [{...prize,stage:"revealed"}, ...state.receipts],
       });
       if (prize.origin === "vip8") {
         const user = JSON.parse(campaignLocal.xoxDemo2 || "{}");
@@ -116,6 +118,7 @@ const rewardState = (() => {
       r = state.receipts?.find((x) => x.id === id);
     if (
       !r ||
+      typeof choice !== "string" || !choice.trim() ||
       r.claim ||
       r.origin === "preview" ||
       (r.owner || (r.origin === "new" ? "starter" : "member")) !== owner

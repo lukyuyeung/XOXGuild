@@ -72,11 +72,11 @@ function shareCard(
       (boxes[1].checked?" My invite code is "+code+".":"")+"\n"+url()
     :
     (prize ? "XOXMAS 示意獎品 · " + prize.name + "。" : "") +
-    `一齊參加 XOXMAS 跨年雙衝刺！活動期間合資格交易享雙倍 VIP XP，升級後永久保留手續費優惠，還可解鎖先鋒盲盒。${boxes[1].checked ? "我的邀請碼 " + code + "。" : ""}\n${url()}`;
+    `一齊參加 XOXMAS 跨年雙衝刺！限 2026/12/21 至 2027/01/31（UTC）期間新開立的 XOX 帳戶參加。活動期間合資格交易享雙倍 VIP XP，升級後永久保留手續費優惠，還可解鎖先鋒盲盒。${boxes[1].checked ? "我的邀請碼 " + code + "。" : ""}\n${url()}`;
   const equipped = draft?.honor ?? worn();
   const selectedTitles = identity && permitted(labels.length-2)
-    ? [...new Set([...(draft?.pins??demo.featured??[]),equipped,...honors.map((h,i)=>h[2]?i:0)])].filter(i=>i&&honors[i]?.[2]).slice(0,3) : [];
-  const titleImages = selectedTitles.length ? [...new Set([...selectedTitles,equipped])].filter(Boolean) : [];
+    ? [...new Set([...(draft?.pins??demo.featured??[]),...honors.map((h,i)=>h[2]?i:0)])].filter(i=>i&&i!==equipped&&honors[i]?.[2]).slice(0,3) : [];
+  const titleImages = identity && permitted(labels.length-2) ? [...selectedTitles,equipped].filter(i=>i && honors[i]?.[2]) : [];
   const paired = prize?.pictures ? prize.pictures.length>1 : prize?.name.includes(" / ");
   const pics = [
     "xox.png",
@@ -265,8 +265,8 @@ function shareCard(
       });
       if(!stats.length)words("HOLIDAY   DOUBLE   SPRINT",540,535,46,"#e6efff");
       if(showTitles && selectedTitles.length){
-        const row=960/selectedTitles.length;
-        selectedTitles.forEach((id,i)=>plate(id,60+row*(i+.5)-156,629,312,92));
+        const row=Math.min(368,960/selectedTitles.length);
+        selectedTitles.forEach((id,i)=>plate(id,540+row*(i+.5-selectedTitles.length/2)-156,629,312,92));
       } else {
         const beam=c.createLinearGradient(40,0,1040,0);
         beam.addColorStop(0,"#2484ff00");beam.addColorStop(.5,"#378cff55");beam.addColorStop(1,"#2484ff00");
@@ -312,7 +312,7 @@ function shareCard(
       const english=document.documentElement.lang==="en";
       const boxName=xoxText(prize.box.trim()+"盲盒");
       words(english?"From the "+boxName:"我在"+boxName+"抽中了",60,291,39,"#d4e5ff",510);
-      const shortName=xoxText(prize.name).split(/[（(]/)[0].replace(/ (獎金|reward|prize).*$/i,"").trim();
+      const shortName=xoxText(prize.name).split(/[（(]/)[0].replace(/ (獎金|reward|prize|bonus).*$/i,"").trim();
       const lines=paired?shortName.split(" / "):[shortName];
       const voucher=prize.pic.startsWith("vip-gift")||prize.pic==="lux-store.svg";
       const cut = shortName.lastIndexOf(" ",18);
@@ -341,7 +341,8 @@ function shareCard(
         );
       });
       if (prize.pictures)
-        words("參考價值  " + fmt(prize.value) + " USD", 60, 569, 36, accent);
+        words("參考價值  " + fmt(prize.value) + " USD", 60, 569, 36, accent,510);
+      else if(prize.alt) words(xoxText(prize.alt),60,569,36,accent,510);
       if (prize.pic === "token.svg") words("活動獎金", 60, 572, 42, accent);
     } else {
       const im = pics[index + 2],
@@ -403,10 +404,10 @@ function shareCard(
       c.fillStyle=accent;
       c.fillRect(60,646,56,5);
       words(en?"KEEP YOUR VIP TIER":"VIP 永久保級",60,722,en?46:59,"#ffe2a3",563);
-      words(en?"Your lower trading fees stay, even after a break.":"暫停交易，仍享升級後的優惠費率",60,773,32,"#d2e1f4",948);
+      words(en?"Keep your lower fees, even after a break.":"暫停交易，仍享升級後的優惠費率",60,773,32,"#d2e1f4",948);
       c.save();
       c.textAlign="right";
-      words(en?"XOX    /    26 — 27":"KEEP YOUR VIP TIER",1015,715,27,accent,387);
+      words(en?"XOXMAS    /    26 — 27":"KEEP YOUR VIP TIER",1015,715,27,accent,387);
       c.restore();
     }
     c.fillStyle = "#ffffff30";
