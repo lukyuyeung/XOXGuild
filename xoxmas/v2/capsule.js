@@ -1,6 +1,6 @@
 // Built from overdrive.js. Warm the animation while the trader signs up.
 const warmedCore = new Image();
-warmedCore.fetchPriority="low";
+warmedCore.fetchPriority = "low";
 warmedCore.src = "idle-atlas.webp";
 warmedCore.decode?.().catch(() => {
   warmedCore.src = "core.webp";
@@ -70,6 +70,28 @@ function runCapsule(root, onExit) {
       512,
     );
   }
+  const style = document.createElement("style");
+  style.textContent = `
+  #app header .languageButton{position:absolute;left:3%}
+  #app[data-phase="stop"] #core{mask-image:none;transition:none}
+  #app.emerging[data-phase="stop"] #prize:not([hidden]),
+  #app.emerging[data-phase="stop"] #physical[hidden]{
+    display:flex!important;position:absolute;inset:0;margin:auto;align-items:center;justify-content:center;z-index:3;
+    opacity:1;transform:scale(1);transition:none;animation:extract48 .64s cubic-bezier(.19,.85,.23,1) both
+  }
+  #app.emerging[data-phase="stop"] #physical[hidden]{height:72%;width:100%;bottom:20%}
+  #app.emerging[data-phase="stop"] #physical[hidden]>:not(.products){display:none}
+  #app .products img{animation:none}
+  #app[data-phase="done"] #physical h2,#app[data-phase="done"] #physical p{animation:caption48 .42s both ease-out}
+  @keyframes caption48{from{opacity:0;transform:translateY(8px)}}
+  #app[data-phase="stop"] #breakthrough{display:none}
+  #app .products{height:100%}
+  #app[data-phase="done"] #physical p:after{content:none}
+  #app[data-phase="done"] .unit{letter-spacing:.16em;text-indent:.16em}
+  @keyframes extract48{from{opacity:0;transform:scale(.08) translateY(30%)}65%{opacity:1;transform:scale(1.035)}to{transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){#app *{animation:none!important;transition:none!important}}
+  `;
+  app.append(style);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PI = Math.PI,
     clamp = (x) => Math.min(1, Math.max(0, x)),
@@ -429,6 +451,7 @@ function runCapsule(root, onExit) {
     auto.textContent = auto.disabled ? "充能中…" : "自動充能";
   }
   function boot() {
+    app.classList.remove("emerging");
     prepare();
     p = 0;
     held = automatic = false;
@@ -483,7 +506,9 @@ function runCapsule(root, onExit) {
     rate = idleRate;
     if (reward.stage === "revealed") {
       finish(false);
-    } else if (reward.stage === "opened") {
+    } else if (reward.stage === "opened" || redeemed) {
+      if (redeemed && reward.stage !== "opened")
+        rewardState.set(reward, "opened");
       $("#intro").style.display = "none";
       change("idle");
     }
@@ -624,7 +649,9 @@ function runCapsule(root, onExit) {
       const count = v + 10 * Math.ceil((from + 6 + i * 1.2 - v) / 10);
       return { from, count };
     });
-    tone(270, 0.74, 0.05, 990);
+    tone(870, 0.065, 0.045, 125);
+    tone(98, 0.39, 0.085, 28);
+    tone(330, 0.78, 0.028, 1320);
   }
   function finish(burst = true) {
     if (phase === "done") return;
@@ -634,6 +661,15 @@ function runCapsule(root, onExit) {
     core.style.removeProperty("opacity");
     core.style.removeProperty("transform");
     change("done");
+    if (!reduced && burst)
+      $("#drums").animate(
+        [
+          { transform: "scale(.72)", opacity: 0.35 },
+          { transform: "scale(1.04)", offset: 0.58 },
+          { transform: "scale(1)" },
+        ],
+        { duration: 430, easing: "ease-out" },
+      );
     if (reward.origin !== "preview") {
       rewardState.collect(reward);
       const actions = document.createElement("div");
@@ -652,7 +688,9 @@ function runCapsule(root, onExit) {
       $("#toRace").onclick = () => go("back", "race.html#profile");
     }
     $("#label").textContent = item
-      ? item.rank + " · " + (physical ? "實物獎品" : "USDT")
+      ? physical
+        ? item.rank + " · 實物獎品"
+        : item.rank
       : physical
         ? vipItem.rank
         : names[tier] + "獎金";
@@ -680,6 +718,27 @@ function runCapsule(root, onExit) {
     if (!W || !H) return;
     const done = phase === "done",
       rest = phase === "idle" || p === 0;
+    if (done || (phase === "stop" && now - start > 780 + (width - 1) * 88)) {
+      ctx.clearRect(0, 0, W, H);
+      const text = reward.amount.toLocaleString("en-US");
+      ctx.save();
+      ctx.font = "800 100px Manrope, Arial, sans-serif";
+      const fs = Math.min(
+        H * 0.94,
+        (100 * W * 0.94) / ctx.measureText(text).width,
+      );
+      ctx.font = "800 " + fs + "px Manrope, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const shine = ctx.createLinearGradient(0, H * 0.22, 0, H * 0.94);
+      shine.addColorStop(0, "white");
+      shine.addColorStop(0.52, "#f4faff");
+      shine.addColorStop(1, colors[tier]);
+      ctx.fillStyle = shine;
+      ctx.fillText(text, W / 2, H * 0.54, W * 0.96);
+      ctx.restore();
+      return;
+    }
     const target = digits(reward.amount);
     cols = width;
     const step = Math.min(W / cols, H * 0.76),
@@ -776,6 +835,148 @@ function runCapsule(root, onExit) {
     g.fillRect(x - r, y - r, 2 * r, 2 * r);
     g.globalAlpha = 1;
   }
+  // Local hardware coordinates in the upright, 512px atlas cell.
+  const shell = document.createElement("canvas");
+  shell.width = shell.height = 512;
+  const metal = shell.getContext("2d");
+  const lid = new Path2D(
+    "M132 20H380V140 Q366 191 244 194 L235 218 212 216 204 188 Q143 177 132 140Z",
+  );
+  const foot = new Path2D(
+    "M132 353 Q152 399 208 402 L212 395 235 396 242 412 Q351 417 380 350 V480 H132Z",
+  );
+  const seam = new Path2D(
+    "M148 156 Q172 184 206 185 M244 193 Q340 195 365 156 M146 368 Q157 394 206 403 M242 413 Q340 416 366 371",
+  );
+  const smooth = (t) => clamp(t) ** 2 * (3 - 2 * clamp(t));
+  function hardware(now) {
+    if (reduced || !atlas.naturalWidth || !p || phase === "done") return;
+    const c = coreCtx,
+      opening = phase === "stop";
+    if (!opening && p < 0.72) return;
+    const seconds = opening ? (now - start) / 1000 : 0;
+    const pressure = smooth((p - 0.72) / 0.24);
+    const hush = smooth((p - 0.958) / 0.042);
+    const unlock = smooth(seconds / 0.15);
+    const split = smooth((seconds - 0.12) / (tier === 4 ? 0.69 : 0.49));
+    const shake = pressure * (1 - hush) * 3;
+    metal.clearRect(0, 0, 512, 512);
+    metal.drawImage(core, 0, 0);
+    c.clearRect(0, 0, 512, 512);
+    c.save();
+    c.translate(
+      256 + shake * Math.sin(now * 0.096),
+      256 + shake * Math.cos(now * 0.073),
+    );
+    c.rotate(0.51 - 0.25 * split - 0.07 * hush);
+    const scale = 1 - 0.1 * hush - 0.15 * split;
+    c.scale(scale, scale);
+    c.translate(-256, -256);
+    function part(path, offset, alpha) {
+      c.save();
+      if (path) c.clip(path);
+      c.globalAlpha = alpha;
+      c.translate(256, 256 + offset);
+      c.rotate(-0.51);
+      c.drawImage(shell, -256, -256);
+      c.restore();
+    }
+    // Retract both halves of the glass into their corresponding end caps.
+    const gap = 9 * unlock + 125 * split;
+    const fade = 1 - smooth((seconds - 0.45) / 0.35);
+    for (const sign of [-1, 1]) {
+      c.save();
+      const y = sign < 0 ? 194 : 413;
+      c.translate(0, y + sign * gap);
+      c.scale(1, Math.max(0.001, 1 - smooth((seconds - 0.07) / 0.37)));
+      c.translate(0, -y);
+      c.beginPath();
+      c.rect(0, sign < 0 ? 0 : 275, 512, sign < 0 ? 275 : 237);
+      c.clip();
+      part(null, 0, 1 - smooth(seconds / 0.27));
+      if (opening) {
+        c.globalCompositeOperation = "lighter";
+        const spark = c.createRadialGradient(256, 275, 0, 256, 275, 132);
+        spark.addColorStop(0, "#fff");
+        spark.addColorStop(0.56, colors[tier]);
+        spark.addColorStop(1, "transparent");
+        c.fillStyle = spark;
+        c.globalAlpha = unlock;
+        c.fillRect(110, 140, 292, 270);
+      }
+      c.restore();
+      c.save();
+      c.translate(0, sign * gap);
+      part(sign < 0 ? lid : foot, 0, fade);
+      c.beginPath();
+      c.rect(120, sign < 0 ? 120 : 330, 272, 120);
+      c.clip();
+      c.globalCompositeOperation = "lighter";
+      c.globalAlpha = pressure * fade;
+      c.shadowColor = colors[tier];
+      c.shadowBlur = 11;
+      c.strokeStyle = colors[tier];
+      c.lineWidth = 5;
+      c.stroke(seam);
+      c.strokeStyle = "white";
+      c.lineWidth = 1.8;
+      c.stroke(seam);
+      c.restore();
+    }
+    c.restore();
+  }
+  function releaseFX(t, unit) {
+    const col = colors[tier],
+      top = tier === 4;
+    const a = clamp((t - 0.12) / (top ? 0.82 : 0.64));
+    const bloom = Math.sin(Math.PI * a) ** 2;
+    glow(cx, cy, unit * (0.18 + 0.52 * a), col, 0.84 * bloom);
+    glow(cx, cy, unit * (0.09 + 0.25 * a), "#fff", bloom);
+    if (top) glow(cx, cy, h * 1.15, "#fff9e6", bloom * 0.89);
+    const ignition = Math.sin(Math.PI * clamp(t / 0.42));
+    glow(cx, cy, unit * 0.39, col, ignition * 0.94);
+    glow(cx, cy, unit * 0.2, "#ffffff", ignition * 0.94);
+    if (t < 0.12) return;
+    const spread = 1 - (1 - a) ** 2;
+    g.save();
+    g.translate(cx, cy);
+    for (let i = 0; i < 24 + tier * 23; i++) {
+      const f = fragments[i],
+        angle = f.angle;
+      const r = unit * f.speed * spread * 0.82;
+      g.save();
+      g.rotate(angle);
+      g.globalAlpha = (1 - a) * 0.92;
+      g.fillStyle = i % 3 === 0 ? "white" : col;
+      if (tier === 1) {
+        g.translate(r, 0);
+        g.rotate(angle + a * 4);
+        g.beginPath();
+        g.moveTo(-9, 0);
+        g.lineTo(0, -3);
+        g.lineTo(9, 0);
+        g.lineTo(0, 3);
+        g.closePath();
+        g.fill();
+      } else if (tier === 2) {
+        for (let k = 0; k < 3; k++) {
+          g.globalAlpha = (1 - a) * (0.9 - 0.26 * k);
+          g.fillRect(r * (1 - k * 0.14), 0, unit * 0.079, f.size * 0.6);
+        }
+      } else {
+        g.translate(r, 0);
+        if (tier >= 3) g.rotate(4 * a + angle);
+        g.fillRect(
+          0,
+          0,
+          (tier === 0 ? 20 : 11) * f.speed,
+          f.size * (tier >= 3 ? 1.2 : 0.5),
+        );
+      }
+      g.restore();
+    }
+    g.restore();
+  }
   function effects(now) {
     g.clearRect(0, 0, w, h);
     if (phase === "receipt" || reduced) return;
@@ -785,7 +986,7 @@ function runCapsule(root, onExit) {
     g.globalCompositeOperation = "lighter";
     if (phase === "done") {
       if (elapsed < 2.6) {
-        for (let i = 0; i < 15; i++) {
+        for (let i = 0; i < (tier >= 3 ? 15 : 0); i++) {
           const angle = (2 * PI * i) / 15 + 0.1 * elapsed;
           g.save();
           g.translate(cx, cy);
@@ -805,14 +1006,8 @@ function runCapsule(root, onExit) {
         const r = elapsed * 1.65;
         if (r < 1.2) {
           glow(cx, cy, w * 0.85, colors[tier], 1 - r);
-          g.beginPath();
-          g.arc(cx, cy, w * r, 0, 2 * PI);
-          g.strokeStyle = colors[tier];
-          g.lineWidth = 6 * clamp(1 - r);
-          g.globalAlpha = clamp(1 - r);
-          g.stroke();
         }
-        for (const f of fragments) {
+        for (const f of fragments.slice(0, 18 + tier * 23)) {
           const t = elapsed - f.delay;
           if (t < 0) continue;
           const d = w * f.speed * (1 - Math.exp(-t * 3.5)),
@@ -820,9 +1015,21 @@ function runCapsule(root, onExit) {
           const x = cx + Math.cos(a) * d,
             y = cy + Math.sin(a) * d + t * t * h * 0.31 - t * h * 0.29;
           g.save();
-          g.translate(x, y);
+          let opacity = 1;
+          if (tier === 4) {
+            const lane = (f.angle * 0.191) % 1;
+            const edge = Math.min(lane, 1 - lane);
+            const fall = t * 0.65 - f.delay * 5;
+            opacity =
+              1 -
+              0.92 *
+                smooth((edge - 0.08) / 0.1) *
+                (1 - smooth((fall - 0.37) / 0.11));
+            g.translate(w * lane, h * fall);
+          } else g.translate(x, y);
           g.rotate(a + t * 4);
-          g.globalAlpha = clamp((2.45 - t) * 1.1);
+          g.globalAlpha =
+            opacity * clamp((2.45 - t) * 1.1) * (0.35 + 0.14 * tier);
           g.fillStyle = f.speed > 0.87 ? "#ffffff" : colors[tier];
           g.fillRect(
             0,
@@ -897,13 +1104,13 @@ function runCapsule(root, onExit) {
         g.restore();
       }
       if (phase === "stop") {
-        const u = clamp((now - start) / (860 + (cols - 1) * 88));
-        glow(cx, cy, unit * (0.51 - 0.37 * u), c, 0.28 + 0.7 * u);
-        core.style.transform = "scale(" + (1 - 0.36 * u ** 4) + ")";
-        core.style.opacity = 1 - 0.97 * u ** 4;
-      } else {
-        core.style.removeProperty("transform");
-        core.style.removeProperty("opacity");
+        const t = (now - start) / 1000;
+        releaseFX(t, unit);
+        if (t > 0.33) app.classList.add("emerging");
+      } else if (p > 0.955) {
+        g.globalCompositeOperation = "source-over";
+        g.fillStyle = "rgba(0,4,14," + smooth((p - 0.955) / 0.045) * 0.48 + ")";
+        g.fillRect(0, 0, w, h);
       }
     }
     g.restore();
@@ -923,14 +1130,15 @@ function runCapsule(root, onExit) {
     if (phase === "charge" || phase === "rewind") {
       p = clamp(p + dt * (held || automatic ? 1 / 5 : -0.53));
       advance(now);
-      turns = 96 * p;
+      turns = 28 * p + 68 * p * p;
       if (p <= 0) change("idle");
       if (p >= 1) {
         cols = digits(reward.amount).length;
         stop(now);
       }
     }
-    if (phase === "stop" && now - start > 860 + (cols - 1) * 88) finish();
+    if (phase === "stop" && now - start > Math.max(1020, 860 + (cols - 1) * 88))
+      finish();
     const count = Math.floor(p * 5);
     if (lit !== count) {
       if (count > lit && count > 0 && phase === "charge")
@@ -971,6 +1179,7 @@ function runCapsule(root, onExit) {
         paint(now);
         lastPaint = now;
       }
+      hardware(now);
       effects(now);
     } else g.clearRect(0, 0, w, h);
     anim = requestAnimationFrame(tick);
