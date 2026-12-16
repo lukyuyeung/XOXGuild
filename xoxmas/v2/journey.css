@@ -1,0 +1,353 @@
+/* Shared artwork and typography for account, reward and transaction dialogs. */
+#overlay .scene50 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+  padding: 14px;
+  color: white;
+  text-align: left;
+  border: 1px solid #527aa8;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 15% 85%, #1059aa, transparent 65%),
+    linear-gradient(120deg, #102951, #07172c);
+}
+#overlay .scene50 img {
+  width: 29%;
+  max-width: 106px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 50%;
+}
+#overlay .scene50 div {
+  display: grid;
+  gap: 4px;
+  line-height: 1.25;
+}
+#overlay .scene50 small,
+#overlay .scene50 span {
+  font-size: 14px;
+  color: #cbe1ff;
+}
+#overlay .scene50 span {
+  color: #ffe1a4;
+  font-weight: 700;
+}
+#overlay .scene50 strong {
+  font-size: clamp(18px, 5.5vw, 25px);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#overlay .practice {
+  padding: 5px 0 0;
+}
+#overlay .practice .row {
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+#overlay .practice progress {
+  display: block;
+  height: 9px;
+  margin: 9px 0 12px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#overlay .practice progress::-webkit-progress-bar {
+  background: var(--soft);
+}
+#overlay .practice progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #086aff, #4fc6ff);
+}
+#overlay .practice p {
+  margin: 8px 0 12px;
+}
+#overlay .balance50 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+}
+#overlay .balance50 b {
+  font-size: 23px;
+  color: var(--blue);
+}
+#overlay .balance50 small {
+  color: var(--muted);
+}
+#overlay .log50 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+#overlay .log50 img {
+  width: 65px;
+}
+#overlay .log50 strong {
+  display: block;
+}
+#overlay .shop .grade50 {
+  --tint: #81dfff;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  gap: 3px;
+  padding: 9px 1px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    color-mix(in srgb, var(--tint) 29%, #081832),
+    #081427 68%
+  );
+  border: 1px solid color-mix(in srgb, var(--tint) 57%, #142338);
+  border-radius: 15px;
+  color: #fff;
+  font-size: 14px;
+}
+#overlay .shop .g6 {
+  --tint: #fbb58b;
+}
+#overlay .shop .g5 {
+  --tint: #c9d6ef;
+}
+#overlay .shop .g4 {
+  --tint: #ffd174;
+}
+#overlay .shop .g2 {
+  --tint: #639dff;
+}
+#overlay .shop .g1 {
+  --tint: #d79bff;
+}
+#overlay .shop .grade50 img {
+  width: 86%;
+  height: clamp(62px, 11svh, 100px);
+  object-fit: contain;
+}
+#overlay .shop .grade50 small {
+  color: var(--tint);
+  font-size: 14px;
+}
+#overlay .shop .short50 small {
+  color: #b6c1d4;
+}
+#overlay .option:has(input:checked) {
+  outline: 1px solid var(--blue);
+  background: var(--soft);
+}
+#overlay .option {
+  padding: 11px 8px;
+  border-radius: 10px;
+}
+#overlay .ack50 {
+  color: var(--blue);
+  padding: 9px 12px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+#overlay .vaultTabs {
+  display: grid;
+  grid-template-columns: 0.62fr 1.3fr 1fr 1.1fr;
+  gap: 4px;
+}
+#overlay .vaultTabs button {
+  font-size: 13px;
+  min-height: 39px;
+}
+#overlay .stored[hidden] {
+  display: none !important;
+}
+#overlay .stored b {
+  overflow-wrap: anywhere;
+}
+#hall {
+  scroll-margin-top: calc(var(--navHeight) + 8px);
+}
+@media (max-width: 959px) {
+  body.signed[data-page] #player .passport .goal,
+  body.signed[data-page] #player .passport .xp,
+  body.signed[data-page] #player .passport .rates,
+  body.signed[data-page="invite"] main .grid .referrals .numbers {
+    display: flex !important;
+  }
+  body.signed[data-page] #player .passport progress {
+    display: block !important;
+  }
+  body.signed[data-page] #player .passport {
+    min-height: 0;
+  }
+  body.signed[data-page] .grid .referrals {
+    height: auto;
+  }
+  body.signed[data-page] .passport .identity h2 a {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  body.signed[data-page] .passport .identity > div {
+    min-width: 0;
+  }
+}
+@media (max-width: 365px) {
+  #overlay .vaultTabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  #overlay .actions button {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  #overlay .actions {
+    align-items: start;
+  }
+  #overlay .scene50 {
+    padding: 10px;
+    gap: 9px;
+  }
+  body.signed[data-page] #player .passport .rates {
+    font-size: 12px;
+  }
+}
+@media (max-width: 959px) and (max-height: 700px) {
+  body.signed[data-page="vip"] main.wrap .grid .ladder .steps {
+    min-height: 160px;
+  }
+  body.signed[data-page] #player .passport {
+    padding: 9px 11px;
+  }
+  body.signed[data-page] #player .passport .goal {
+    margin-top: 5px;
+  }
+  body.signed[data-page] #player .passport .rates {
+    padding-top: 5px;
+    margin-top: 4px;
+  }
+}
+#overlay .practice .row strong {
+  font-size: 17px;
+  line-height: 1.35;
+}
+#overlay .practice .row span {
+  font-size: 14px;
+}
+#overlay .ack50 {
+  margin: 5px 0;
+  font-size: 14px;
+}
+@media (max-width: 959px) and (max-height: 700px) {
+  body.signed[data-page="vip"]:has(#player) main .grid .ladder {
+    flex: 1 0 222px;
+    min-height: 222px;
+  }
+  body.signed[data-page="vip"]:has(#player) main .grid .ladder .steps {
+    min-height: 165px;
+    flex: 1 0 165px;
+  }
+}
+@media (max-width: 365px) {
+  body.signed[data-page="invite"] .grid .referrals .refStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  body.signed[data-page="invite"] .grid .referrals .refStats .exchange {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+  }
+  body.signed[data-page="invite"] .grid .referrals .refStats .exchange button {
+    min-width: 42%;
+  }
+}
+#overlay .log50 strong {
+  font-size: 18px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#overlay .log50 small {
+  color: var(--muted);
+}
+#overlay .log50 + button {
+  margin-top: 14px;
+}
+#overlay .vaultHead small {
+  line-height: 1.45;
+}
+#overlay .actions button {
+  white-space: normal;
+}
+#overlay .scene50 img:not([src^="pfp-"]) {
+  border-radius: 0;
+}
+#overlay .scene50 img[src="poster.webp"] {
+  mix-blend-mode: screen;
+}
+#overlay .scene50 img[src^="invite-"] {
+  object-fit: contain;
+}
+#overlay .practice .row {
+  gap: 6px;
+}
+#overlay .sharePanel .checks label:has(input:disabled) {
+  opacity: 0.55;
+}
+#overlay .sharePanel .checks label[hidden] {
+  display: none !important;
+}
+#overlay .shop button.grade50:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+#overlay .unbox .unboxArt b {
+  overflow-wrap: anywhere;
+}
+.pass46 .empty46.dnaEmpty50 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  max-width: 380px;
+  margin: 8px auto;
+  padding: 10px;
+}
+.dnaEmpty50 svg {
+  width: 65px;
+  flex: none;
+}
+.dnaEmpty50 strong {
+  display: block;
+  color: #f5f9ff;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.dnaEmpty50 small {
+  display: block;
+  line-height: 1.5;
+}
+@media (max-width: 365px) {
+  #overlay .actions button {
+    min-width: 0;
+    padding-inline: 0;
+  }
+  #overlay .actions {
+    gap: 3px;
+  }
+  body.signed[data-page] .grid .referrals .refStats b {
+    white-space: nowrap;
+  }
+}
+body.signed .pass46 .dnaEmpty50 svg {
+  width: 60px;
+  height: 60px;
+}
+#overlay .practice .row strong {
+  letter-spacing: 0;
+}
+.ladder .step.pending50 > span {
+  font-size: 14px;
+  color: var(--muted);
+  padding-left: 10px;
+}

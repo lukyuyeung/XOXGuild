@@ -8,6 +8,11 @@ const rewardState = (() => {
     if (starter?.isolated && starter.uid) key += "." + starter.uid;
   } catch {}
 
+  // A direct scenario must never advance or replace an account draw.
+  if (location.pathname.endsWith("/reveal.html") &&
+      ["amount","invite","box","pick"].some(k => new URLSearchParams(location.search).has(k)))
+    key = "xox.overdrive.scenario";
+
   function useAccount(user) {
     key =
       "xox.overdrive.v1" + (user.isolated && user.uid ? "." + user.uid : "");

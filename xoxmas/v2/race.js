@@ -80,6 +80,9 @@ const save = () => {
 const fmt = (n) => n.toLocaleString("en-US");
 const bar = (n, total) =>
   `<progress value="${n}" max="${total}" aria-label="完成度"></progress>`;
+function showcase50(art,caption,main,detail=""){
+  return `<section class="scene50"><img src="${art}" alt=""><div><small>${caption}</small><strong>${main}</strong>${detail ? `<span>${detail}</span>`:""}</div></section>`;
+}
 function modal(title, body) {
   dlg.innerHTML = `<div class="row"><h2 id="title">${title}</h2><button aria-label="關閉" data-do="close">${icon("close")}</button></div>${body}`;
   if (!dlg.open) dlg.showModal();
@@ -126,6 +129,7 @@ function vip() {
       const l = i + 1,
         t = tier(l),
         n = prizes.tiers[t].name;
+      if(l>70)return `<div class="step pending50"><div>VIP <b>${l}</b></div><u></u><span>獎品待確認</span><small class="passStatus">${icon("lock")}</small></div>`;
       const opened = l <= level,
         state = opened ? "已開啟" : "未解鎖";
       return `<div class="step ${l === level ? "current" : l < level ? "past" : ""}" ${l === level ? 'aria-current="step"' : ""}>
@@ -776,8 +780,8 @@ function turnRank(n) {
   const y =
     $("#hall").getBoundingClientRect().top +
     scrollY -
-    $("nav").offsetHeight -
-    4;
+    $("nav").offsetHeight - (parseFloat(getComputedStyle($("nav")).top)||0) -
+    6;
   window.scrollTo({ top: y, behavior: "instant" });
 }
 new ResizeObserver(() =>
@@ -1196,13 +1200,15 @@ document.addEventListener("click", async (e) => {
       showExchange(rewardState.read().pending);
       return;
     }
-    rewardState.issue(prize.amount, "invite-" + i, "", owner());
+    const issued = rewardState.issue(prize.amount, "invite-" + i, "", owner());
+    if (issued.id !== rewardState.read().pending?.id)
+      return modal("兌換未完成","<p>未能儲存獎品，沒有扣除積分。請開啟瀏覽器儲存功能再試。</p>");
     demo.spent += Number(pool.cost);
     demo.history.unshift(
       pool.name + "盲盒　−" + pool.cost + " 分 · " + prize.description,
     );
     save();
-    showExchange(rewardState.read().pending);
+    showExchange(issued);
     return;
   } else
     switch (key) {
@@ -1221,6 +1227,8 @@ document.addEventListener("click", async (e) => {
         return editPlayer(true);
       case "affiliate":
         return affiliate();
+      case "seePerks":
+        dlg.close();location.hash="vip";return;
       case "vault":
         return vault();
 
@@ -1249,6 +1257,7 @@ document.addEventListener("click", async (e) => {
         } catch {}
         return modal(
           "登入 XOX",
+          showcase50("pfp-0.webp","XOXMAS","VIP 8","跨年雙衝刺") +
           "<p>繼續查看預覽帳戶的戰績與獎品。<br>私人試玩，不會建立真實帳戶或下單。</p>" +
             btn("auth", "進入 VIP 8 預覽帳戶", "wide") +
             resume,
@@ -1258,7 +1267,7 @@ document.addEventListener("click", async (e) => {
         if (!demo.auth || !practice) return;
         return modal(
           "模擬第 " + (fills + 1) + " 筆成交",
-          `<div class="practice"><small>私人試玩 · 不會下單或扣款</small><h2>${fmt(nextFill)} <small>USDT</small></h2>合資格交易量 × 2<b>+${fmt(nextFill * 2)} VIP XP</b>${bar(xp + nextFill * 2, target)}<p>累積 XP　${fmt(xp)} → ${fmt(xp + nextFill * 2)}</p><p>${xp + nextFill * 2 === target ? "達標後按 VIP 等級旁的升級鍵領取先鋒盲盒。" : "再成交 300 USDT 就能升至 VIP 1。"}</p></div>${btn("fill", "確認模擬成交", "wide")}`,
+          `${showcase50("poster.webp","合資格交易量",fmt(nextFill)+" USDT","+"+fmt(nextFill*2)+" VIP XP")}<div class="practice"><div class="row"><strong>VIP ${level} → VIP ${level+1}</strong><span>${fmt(xp+nextFill*2)} / ${fmt(target)} XP</span></div>${bar(xp + nextFill * 2, target)}<small>私人試玩 · 不會下單或扣款</small><p>${xp + nextFill * 2 === target ? "達標後按 VIP 等級旁的升級鍵領取先鋒盲盒。" : "再成交 300 USDT 就能升至 VIP 1。"}</p></div>${btn("fill", "確認模擬成交", "wide")}`,
         );
       case "fill":
         if (
@@ -1371,13 +1380,13 @@ document.addEventListener("click", async (e) => {
       case "shop":
         return modal(
           "兌換盲盒",
-          `<p>可用 ${available()} 分 · 兌換不影響排名</p><div class="shop">${prizes.boxes
+          `<div class="balance50"><b>${available()} 分</b><span>可用積分</span><small>兌換不影響排名</small></div><div class="shop">${prizes.boxes
             .map(([n, c], j) =>
               j
                 ? btn(
                     "redeem" + j,
-                    `${invitation(j)}${n}<small>${c} 分</small>`,
-                    "soft",
+                    `<img src="invite-${6-j}.webp" alt=""><span>${n}</span><small>${c} 分</small>`,
+                    "soft grade50 g"+j+(+c>available()?" short50":""),
                   )
                 : "",
             )
@@ -1414,8 +1423,12 @@ document.addEventListener("click", async (e) => {
         return modal(
           "兌換紀錄",
           demo.history.length
-            ? demo.history.map((s) => `<p>${nameHTML(s)}</p>`).join("")
-            : "<p>還沒有兌換紀錄</p>",
+            ? demo.history.map((s) => {
+                const [cost,...item]=s.split(" · ");
+                const pool=invitePools.find(b=>cost.startsWith(b.name));
+                return `<div class="log50"><img src="invite-${pool?.grade??0}.webp" alt=""><div><small>${nameHTML(cost)}</small><strong>${nameHTML(item.join(" · "))}</strong></div></div>`;
+              }).join("") + btn("vault","前往倉庫","wide")
+            : showcase50("invite-0.webp","XOXMAS","還沒有兌換紀錄") + btn("shop","兌換盲盒","wide"),
         );
 
       default:
@@ -1755,9 +1768,10 @@ function vault() {
  <details><summary>獎品紀錄</summary><p>來源　${data.source}<br>獲獎　${data.date} UTC<br>${r.claim ? "申請編號　" + nameHTML(r.ref || r.id) + "<br>申請項目　" + nameHTML(r.claim) + "<br>申請　" + (r.applied || "未記錄") + (r.sent ? "<br>派發　" + r.sent : "") + (r.done ? "<br>完成　" + r.done : "") : "尚未提交領取申請"}</p></details>
  <div class="prizeButtons"><button class="soft" data-prize="${i}">${actionArt("share")}分享</button>${r.claim ? "" : '<button data-take="' + i + '">領取</button>'}</div></article>`;
      })
-     .join("") || "<p>暫無獎品</p>"
+     .join("") || showcase50("poster.webp","VIP "+(level+1),"暫無獎品","升級後開啟盲盒，獎品會存入這裡。")+btn("seePerks","升級禮遇","wide")
  }`,
   );
+  if(!rewards.length)return;
   $(".vaultHead").insertAdjacentHTML(
     "afterend",
     `<div class="vaultTabs">${["全部", "待領取", "處理中", "已完成"].map((x, i) => `<button aria-pressed="${i === 0}">${x}</button>`).join("")}</div><p id="emptyVault" hidden>此分類暫無獎品</p>`,
@@ -1792,7 +1806,7 @@ function vault() {
         if (data.alt) options.push(data.alt);
         modal(
           "確認領取",
-          `<img class="claimHero" src="${data.pic}" alt=""><p>${data.box}盲盒</p>${options.map((x, i) => `<label class="option"><input type="radio" name="option" value="${i}" ${i === 0 ? "checked" : ""}> ${x}</label>`).join("")}<p>確認帳戶 · ${nameHTML()}</p><small>此預覽只記錄申請。正式領取須經 XOX 安全驗證。</small><button class="wide" id="confirmClaim">確認申請</button>${btn("vault", "返回倉庫", "link wide")}`,
+          `${showcase50(data.pic,data.box+"盲盒",data.name)}${options.map((x, i) => `<label class="option"><input type="radio" name="option" value="${i}" ${i === 0 ? "checked" : ""}> ${x}</label>`).join("")}<p>確認帳戶 · ${nameHTML()}</p><small>此預覽只記錄申請。正式領取須經 XOX 安全驗證。</small><button class="wide" id="confirmClaim">確認申請</button>${btn("vault", "返回倉庫", "link wide")}`,
         );
         $("#confirmClaim").onclick = () => {
           const ok = rewardState.claim(
@@ -1803,6 +1817,10 @@ function vault() {
           render();
           vault();
           if (!ok) $("#title").textContent = "未能重複申請";
+          else {
+            $(".vaultHead").insertAdjacentHTML("afterend",'<p class="ack50" aria-live="polite">申請已送出，可在處理中查看進度。</p>');
+            dlg.querySelectorAll(".vaultTabs button")[2].click();
+          }
         };
       }),
   );

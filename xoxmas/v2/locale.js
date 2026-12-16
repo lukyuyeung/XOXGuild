@@ -900,6 +900,16 @@ const copy={
 copy["從開戶至活動截止，逐筆依原市場及掛單或吃單身分按 VIP 7 費率重算，包括升級當筆。 核實後分階段解鎖。"]="VIP 7 rates apply by market and maker/taker role from signup to event close, including the upgrade trade. Rebates unlock in stages after review.";
 const rewindKey=Object.keys(copy).find(k=>k.startsWith("活動期間至少提升"));
 copy[rewindKey.replace("退回多付的差額","返還多付差額的 150%")]=copy[rewindKey].replace("Rebates unlock in stages.","We refund 150% of the difference in stages.");
+Object.assign(copy,{
+ "獎品待確認":"Prize pending","活動排名":"Event rankings","未公開本期戰績":"Performance is private",
+ "兌換未完成":"Redemption incomplete",
+ "未能儲存獎品，沒有扣除積分。請開啟瀏覽器儲存功能再試。":"No points were deducted. Enable browser storage and try again.",
+ "申請已送出，可在處理中查看進度。":"Request submitted. Track it under Pending.",
+ "升級後開啟盲盒，獎品會存入這裡。":"Level up and open a box to add your first prize.",
+ "兌換不影響排名":"Your rank stays the same",
+ "合資格交易量":"Eligible volume",
+ "平倉後可查看交易幣種、多空比例與平均持倉時間。":"Closed trades show your market mix, long and short split, and average holding time."
+});
 const CJK=/[\u4e00-\u9fff]/;
 const parts = Object.keys(copy).filter(t=>CJK.test(t)).sort((a,b)=>b.length-a.length);
 const phrases = new RegExp(parts.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');

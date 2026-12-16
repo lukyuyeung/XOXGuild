@@ -23,7 +23,9 @@ function shareCard(
   if (frame) labels.push(metals[frame] + "框");
   if (identity) labels.push("稱號", "勝率");
   const permitted = (i) => {
+    if(first && (i===4 || i===5 || (identity && i===labels.length-1)))return false;
     if (!identity) return true;
+    if(i===4)return !!demo.openStats && demo.visibility?.rank!==false;
     const field = i===3 ? "volume" : i===5 ? "roi" : i===labels.length-1 ? "rate" : i===labels.length-2 ? "titles" : "";
     if (!field) return true;
     return !!demo.openStats && demo.visibility?.[field]!==false;
@@ -298,18 +300,23 @@ function shareCard(
           art.height * z,
         );
       c.restore();
-      words("我在 " + prize.box + " 盲盒抽中了", 60, 331, 46, "white", 524);
+      const english=document.documentElement.lang==="en";
+      const boxName=xoxText(prize.box.trim()+"盲盒");
+      words(english?"From the "+boxName:"我在"+boxName+"抽中了",60,322,42,"#d4e5ff",510);
       const lines = prize.pic.startsWith("vip-")
         ? [prize.name]
         : prize.name.replace(/ 獎金.*$/, "").split(" / ");
-      const display =
-        lines.length > 1
+      const voucher=prize.pic.startsWith("vip-gift");
+      const display = voucher
+        ? [prize.name.split(" 全球")[0],english?"Global gift card":"全球禮品卡"]
+        : prize.pic==="vip-phone.svg" ? ["iPhone 17","256 GB"]
+        : lines.length > 1
           ? ["二選一", lines[0].replace("無線滑鼠", "滑鼠"), lines[1]]
           : lines[0].length > 16
             ? lines[0].split(/ (?=MacBook|Duo|Ultra)/)
             : lines;
       display.forEach((v, i) => {
-        const size = display.length > 1 ? 48 : 100;
+        const size = display.length > 1 ? (i===0?61:46) : 100;
         c.font =
           "bold " +
           size +
@@ -317,7 +324,7 @@ function shareCard(
         words(
           v,
           56,
-          (display.length > 1 ? 437 : 494) + 76 * i,
+          (display.length > 1 ? 417 : 494) + 70 * i,
           Math.min(size, (size * 510) / c.measureText(xoxText(v)).width),
           i === 0 && lines.length > 1 ? accent : "white",
           510,
