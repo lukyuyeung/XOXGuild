@@ -69,7 +69,14 @@
   .drop.feature .scene strong{max-width:78%;overflow-wrap:anywhere}
   .actions small{font-variant-numeric:tabular-nums;color:#d3e4ff}
   @media(max-width:1240px){.line .fest em{display:none}.line .fest{padding:0}}
-  @media(max-width:959px){.line .fest{margin-inline:0}.line .account{gap:0}}
+  @media(max-width:959px){.line .fest{display:none}.line .account{gap:0}
+    .drop.fromRail:not(:empty){position:fixed;top:auto;bottom:var(--railHeight);left:50%!important;transform:translateX(-50%);width:var(--railWidth);max-height:calc(100dvh - var(--railHeight) - 60px);overflow:auto;border-radius:18px 18px 0 0;padding:12px;box-shadow:0 -18px 46px #0006}
+    .fromRail .actions button,.fromRail .scene .enter{white-space:normal;text-align:left;min-height:44px;line-height:1.35}
+    .fromRail .scene strong{max-width:100%;font-size:16px}
+    .fromRail .scene img{max-width:100%}
+    .fromRail .scene{min-width:0}
+    .fromRail .actions{overflow-wrap:anywhere}
+    .drop.fromRail.feature:not(:empty){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}}
   @media(max-width:410px){.line .bell{display:none}.line{padding-inline:8px;gap:8px}}
   @media(prefers-reduced-motion:no-preference){
     .line .fest i{animation:lamp54 2.4s ease-in-out infinite alternate}
@@ -80,6 +87,7 @@
   `;
   function close(){
     clearTimeout(timer);
+    rail?.querySelectorAll("[aria-expanded]").forEach(el=>el.setAttribute("aria-expanded","false"));
     root.querySelector(".drop")?.replaceChildren();
     root.querySelectorAll("[aria-expanded]").forEach(b=>b.setAttribute("aria-expanded","false"));
   }
@@ -105,7 +113,8 @@
         const name=[t("首頁","Home"),l.markets,l.trade,l.events,l.account][i];
         if(i===3||i===4)el.innerHTML=icon(i===3?"vault":"user")+name;
         el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label",name);
-        el.onclick=()=>action(["home","markets","trade","events","account"][i]);
+        if(i)el.setAttribute("aria-expanded","false");
+        el.onclick=()=>action(["home","markets","trade","events","account"][i],el);
         el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}};
       });
     }
@@ -125,6 +134,11 @@
     }else if(k==="account"||k==="more")d.innerHTML=(auth?links(["profile"])+button("trader",t("交易員身份","Trader ID"))+links(["vault","invite"])+button("affiliate","XOX Affiliate"):button("join",t("登記或登入","Join or sign in")))+ (race?links(["rules"]):"")+'<a href="https://docs.xox.exchange/" target="_blank" rel="noopener">XOX Docs</a>';
     else if(k==="bell")d.innerHTML='<h3>'+l.bell+'</h3>'+button("vault",l.vault+" · "+pending())+button("vip",ready?t("可以升級","Upgrade ready"):l.vip);
     else if(destinations[k])d.innerHTML="<h3>"+l[k]+"</h3>"+destinations[k].split("|").map(x=>"<small>"+x+"</small>").join("")+"<small>"+t("導覽預覽 · 未連接交易平台","Navigation preview · Platform not connected")+"</small>";
+    if(rail?.contains(anchor)){
+      d.classList.add("fromRail");
+      d.style.setProperty("--railHeight",rail.offsetHeight+"px");
+      d.style.setProperty("--railWidth",rail.offsetWidth+"px");
+    }
     anchor?.setAttribute("aria-expanded","true");
     const x=anchor?.getBoundingClientRect().left??8;
     d.style.left=Math.max(5,Math.min(x-9,document.documentElement.clientWidth-d.offsetWidth-6))+"px";
@@ -154,7 +168,7 @@
   });
   root.addEventListener("focusout",e=>{if(!root.contains(e.relatedTarget))close()});
   bar.onpointerleave=e=>{if(e.pointerType==="mouse")timer=setTimeout(close,240)};
-  document.addEventListener("pointerdown",e=>{if(!e.composedPath().includes(bar))close()});
+  document.addEventListener("pointerdown",e=>{if(!e.composedPath().includes(bar)&&!rail?.contains(e.target))close()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
   window.addEventListener("xoxlanguage",draw);
   window.addEventListener("resize",close);
